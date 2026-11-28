@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-merah: #db1514;
+  --color-merah-tua: #a30d0c;
+  --color-biru: #0090ff;
+  --color-biru-tua: #0059b3;
+  --color-kuning: #ffc414;
+  --color-hijau: #1e8a5a;
+  --color-tinta: #141414;
+  --color-arang: #48515a;
+  --color-perak: #c3cad2;
+  --color-abu: #eef1f4;
+  --color-marun: #7a2230;
+  --color-gading: #fff7df;
+  --color-latar: var(--latar);
+  --color-seberang: var(--seberang);
+
+  --font-judul: var(--font-gabarito);
+  --font-isi: var(--font-jakarta);
+  --font-struk: var(--font-mono);
+
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  --ease-pantul: cubic-bezier(0.34, 1.45, 0.5, 1);
+  --ease-keluar: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root {
+  color-scheme: light;
+  --latar: #db1514;
+  --seberang: #0090ff;
+}
+:root[data-latar="genap"] {
+  --latar: #0090ff;
+  --seberang: #db1514;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 24px;
+  }
+  body {
+    font-family: var(--font-isi), system-ui, sans-serif;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-tinta);
+    background: #fff;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-judul), system-ui, sans-serif;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+  text[font-family="Gabarito"] {
+    font-family: var(--font-gabarito);
+  }
+  text[font-family="Jakarta"] {
+    font-family: var(--font-jakarta);
+  }
+  text[font-family="Mono"] {
+    font-family: var(--font-mono);
+  }
+  text[font-family="Spidol"] {
+    font-family: var(--font-spidol);
+  }
+  text[font-family="Ketik"] {
+    font-family: var(--font-ketik);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
