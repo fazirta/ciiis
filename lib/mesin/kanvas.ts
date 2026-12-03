@@ -15,6 +15,8 @@ const POLA_TAG = /<(\/?)([a-zA-Z]+)((?:\s+[\w:-]+="[^"]*")*)\s*(\/?)>|([^<]+)/g;
 const POLA_ATTR = /([\w:-]+)="([^"]*)"/g;
 const POLA_UBAH = /(translate|rotate|scale)\(([^)]*)\)/g;
 
+const PRESISI = 16;
+
 const ingatan = new Map<string, Simpul[]>();
 const jalur = new Map<string, Path2D>();
 
@@ -77,7 +79,8 @@ export async function muatHuruf(svg: string) {
   await Promise.all(
     Array.from(perlu, (p) => {
       const [tebal, nama] = p.split("|");
-      return document.fonts.load(`${tebal} 24px ${keluargaHuruf(nama)}`, "Aa1").catch(() => []);
+      const utama = keluargaHuruf(nama).split(",")[0];
+      return document.fonts.load(`${tebal} 24px ${utama}`, "Aa1").catch(() => []);
     }),
   );
 }
@@ -112,19 +115,20 @@ function ubah(ctx: Ctx, t: string | undefined) {
 
 function lukisTeks(ctx: Ctx, n: Simpul, g: Gaya) {
   const a = n.attr;
-  const ukuran = angka(a["font-size"], 12);
+  const ukuran = angka(a["font-size"], 12) * PRESISI;
   const susun = (u: number) =>
     `${a["font-weight"] ?? 500} ${u}px ${keluargaHuruf(a["font-family"] ?? "Jakarta")}`;
   ctx.font = susun(ukuran);
   ctx.textAlign = a["text-anchor"] === "middle" ? "center" : a["text-anchor"] === "end" ? "right" : "left";
   ctx.textBaseline = "alphabetic";
-  const maks = angka(a["data-maks"], Infinity);
+  const maks = angka(a["data-maks"], Infinity) * PRESISI;
   const lebar = ctx.measureText(n.teks).width;
   if (lebar > maks) ctx.font = susun((ukuran * maks) / lebar);
-  const x = angka(a.x);
-  const y = angka(a.y);
+  const x = angka(a.x) * PRESISI;
+  const y = angka(a.y) * PRESISI;
+  ctx.scale(1 / PRESISI, 1 / PRESISI);
   if (g.stroke !== "none") {
-    ctx.lineWidth = g.tebal;
+    ctx.lineWidth = g.tebal * PRESISI;
     ctx.lineJoin = "round";
     ctx.strokeStyle = g.stroke;
     ctx.strokeText(n.teks, x, y);

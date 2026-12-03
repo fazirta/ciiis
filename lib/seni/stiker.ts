@@ -145,7 +145,7 @@ export const DAFTAR_STIKER: readonly JenisStiker[] = [
   s("damai", "Damai", "kata", PROP.damai()),
   s("revisi", "Revisi", "kata", PROP.revisi()),
 
-  s("senang", "Senang", "muka", muka(TITIK, garis("M-7.5 5q7.500 8 15 0", 3))),
+  s("senang", "Senang", "muka", muka(TITIK, garis("M-7.5 5q7.5 8 15 0", 3))),
   s(
     "ngakak",
     "Ngakak",
@@ -161,7 +161,7 @@ export const DAFTAR_STIKER: readonly JenisStiker[] = [
     "muka",
     muka(
       garis("M-12 -2q4 -5 8 0", 2.8) + `<circle cx="7.5" cy="-3" r="2.7" fill="${C.tinta}"/>`,
-      `${garis("M-8 5q8 5 16 0", 3)}<path d="M0 7.5h7v5a3.500 3.5 0 0 1 -7 0Z" fill="#F0777B"/>`,
+      `${garis("M-8 5q8 5 16 0", 3)}<path d="M0 7.5h7v5a3.5 3.5 0 0 1 -7 0Z" fill="#F0777B"/>`,
     ),
   ),
   s("datar", "Datar", "muka", muka(TITIK, garis("M-7 8H7", 3), "#8FD0FF")),

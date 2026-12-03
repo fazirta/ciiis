@@ -18,6 +18,8 @@
   --color-gading: #fff7df;
   --color-latar: var(--latar);
   --color-seberang: var(--seberang);
+  --color-pada-latar: var(--pada-latar);
+  --color-pada-seberang: var(--pada-seberang);
 
   --font-judul: var(--font-gabarito);
   --font-isi: var(--font-jakarta);
@@ -38,10 +40,14 @@
   color-scheme: light;
   --latar: #db1514;
   --seberang: #0090ff;
+  --pada-latar: #fff;
+  --pada-seberang: #141414;
 }
 :root[data-latar="genap"] {
   --latar: #0090ff;
   --seberang: #db1514;
+  --pada-latar: #141414;
+  --pada-seberang: #fff;
 }
 
 @layer base {
@@ -81,6 +87,9 @@
     outline-offset: 3px;
     box-shadow: 0 0 0 3px #fff;
   }
+  svg text {
+    text-rendering: geometricPrecision;
+  }
   text[font-family="Gabarito"] {
     font-family: var(--font-gabarito);
   }
@@ -95,6 +104,39 @@
   }
   text[font-family="Ketik"] {
     font-family: var(--font-ketik);
+  }
+}
+
+@layer components {
+  .hidup .mata {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kedip 4.6s var(--jeda, 1s) infinite;
+  }
+}
+
+@keyframes kedip {
+  0%,
+  96%,
+  100% {
+    transform: none;
+  }
+  98% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes kilat {
+  from {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes masuk {
+  from {
+    scale: 0.92;
+    opacity: 0;
   }
 }
 

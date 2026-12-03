@@ -29,29 +29,28 @@ const RAMBUT = "#2B1A15";
 
 const MUKA = {
   mata: `<circle cx="-8.5" cy="-32" r="2.7"/><circle cx="8.5" cy="-32" r="2.7"/>`,
-  merem: garis("M-12.5 -31.5q4 -4.5 8 0M4.500 -31.5q4 -4.5 8 0", 2.7),
+  merem: garis("M-12.5 -31.5q4 -4.5 8 0M4.5 -31.5q4 -4.5 8 0", 2.7),
   datar: `<circle cx="-8.5" cy="-32" r="2.7"/><circle cx="8.5" cy="-32" r="2.7"/>`,
   lemes:
-    garis("M-12.7 -32.5H-4.3M4.300 -32.5H12.700", 2.6) +
-    `<path d="M-11 -32.5a2.700 2.7 0 0 0 5 0zM6 -32.5a2.700 2.7 0 0 0 5 0z"/>`,
+    garis("M-12.7 -32.5H-4.3M4.3 -32.5H12.7", 2.6) +
+    `<path d="M-11 -32.5a2.7 2.7 0 0 0 5 0zM6 -32.5a2.7 2.7 0 0 0 5 0z"/>`,
   binar: `<circle cx="-8.5" cy="-32" r="4.6"/><circle cx="8.5" cy="-32" r="4.6"/><g fill="#fff"><circle cx="-7" cy="-33.6" r="1.6"/><circle cx="10" cy="-33.6" r="1.6"/></g>`,
   melotot: `<g fill="#fff" stroke="${C.tinta}" stroke-width="1.5"><circle cx="-8.5" cy="-32.5" r="5"/><circle cx="8.5" cy="-32.5" r="5"/></g><circle cx="-8.5" cy="-32.5" r="1.9"/><circle cx="8.5" cy="-32.5" r="1.9"/>`,
   kedip: garis("M-12.5 -31.5q4 -4.5 8 0", 2.7) + `<circle cx="8.5" cy="-32" r="2.7"/>`,
 };
 const MULUT = {
-  senyum: garis("M-6.5 -23.5q6.500 7 13 0", 2.9),
-  ketawa: `<path d="M-9 -25.5H9A9 9.5 0 0 1 -9 -25.5Z" fill="#7C1420"/><path d="M-6.5 -25.5H6.500V-23H-6.5Z" fill="#fff"/><path d="M-4.5 -18.3Q0 -22 4.5 -18.3Q0 -15 -4.5 -18.3Z" fill="#F0777B"/>`,
+  senyum: garis("M-6.5 -23.5q6.5 7 13 0", 2.9),
+  ketawa: `<path d="M-9 -25.5H9A9 9.5 0 0 1 -9 -25.5Z" fill="#7C1420"/><path d="M-6.5 -25.5H6.5V-23H-6.5Z" fill="#fff"/><path d="M-4.5 -18.3Q0 -22 4.5 -18.3Q0 -15 -4.5 -18.3Z" fill="#F0777B"/>`,
   melet:
-    garis("M-7 -24.5q7 5 14 0", 2.9) +
-    `<path d="M0 -22.3h6.400v4.200a3.200 3.2 0 0 1 -6.4 0Z" fill="#F0777B"/>`,
+    garis("M-7 -24.5q7 5 14 0", 2.9) + `<path d="M0 -22.3h6.4v4.2a3.2 3.2 0 0 1 -6.4 0Z" fill="#F0777B"/>`,
   kaget: `<ellipse cx="0" cy="-21.5" rx="4.2" ry="5.2" fill="#7C1420"/>`,
-  lurus: garis("M-5.5 -21H5.500", 2.9),
+  lurus: garis("M-5.5 -21H5.5", 2.9),
   miring: garis("M-6 -20.5Q0 -23.5 6 -22", 2.9),
-  ngiler: `<path d="M-7.5 -25H7.500A7.500 8 0 0 1 -7.5 -25Z" fill="#7C1420"/><path d="M4 -22.5q5.500 6.5 1.5 9q-4 0 -1.5 -9z" fill="#8FD0FF"/>`,
+  ngiler: `<path d="M-7.5 -25H7.5A7.5 8 0 0 1 -7.5 -25Z" fill="#7C1420"/><path d="M4 -22.5q5.5 6.5 1.5 9q-4 0 -1.5 -9z" fill="#8FD0FF"/>`,
   gigit:
     `<rect x="-7" y="-24.5" width="14" height="6.5" rx="2" fill="#fff" stroke="${C.tinta}" stroke-width="2"/>` +
-    garis("M-2.3 -24V-18.5M2.300 -24V-18.5", 1.2),
-  manyun: garis("M-2.5 -25q4.500 1.5 0 3.3q4.500 1.5 0 3.3", 2.5),
+    garis("M-2.3 -24V-18.5M2.3 -24V-18.5", 1.2),
+  manyun: garis("M-2.5 -25q4.5 1.5 0 3.3q4.5 1.5 0 3.3", 2.5),
 };
 const EKSPRESI = {
   senyum: ["mata", "senyum"],
@@ -72,8 +71,8 @@ const EKSPRESI = {
 } as const satisfies Record<string, readonly [keyof typeof MUKA, keyof typeof MULUT]>;
 export type Muka = keyof typeof EKSPRESI;
 function rambut(g: Gaya, w: string, aks: string): [belakang: string, depan: string] {
-  const cap = `<path d="M-24.5 -29A24.500 24.5 0 0 1 24.5 -29Q21 -40 9 -41Q-8 -42 -24.5 -29Z" fill="${w}"/>`;
-  const poni = `<path d="M-24.5 -30A24.500 24.5 0 0 1 24.5 -30Q22 -37.5 17 -38.5Q0 -36 -17 -38.5Q-22 -37.5 -24.5 -30Z" fill="${w}"/>`;
+  const cap = `<path d="M-24.5 -29A24.5 24.5 0 0 1 24.5 -29Q21 -40 9 -41Q-8 -42 -24.5 -29Z" fill="${w}"/>`;
+  const poni = `<path d="M-24.5 -30A24.5 24.5 0 0 1 24.5 -30Q22 -37.5 17 -38.5Q0 -36 -17 -38.5Q-22 -37.5 -24.5 -30Z" fill="${w}"/>`;
   switch (g) {
     case "pendek":
       return ["", cap];
@@ -85,7 +84,7 @@ function rambut(g: Gaya, w: string, aks: string): [belakang: string, depan: stri
     case "panjang":
       return [
         `<path d="M-28 -30A28 28 0 0 1 28 -30L31 18Q0 30 -31 18Z" fill="${w}"/>`,
-        `<path d="M-24.5 -28A24.500 24.5 0 0 1 24.5 -28Q18 -42 2 -45Q-14 -42 -24.5 -28Z" fill="${w}"/>`,
+        `<path d="M-24.5 -28A24.5 24.5 0 0 1 24.5 -28Q18 -42 2 -45Q-14 -42 -24.5 -28Z" fill="${w}"/>`,
       ];
     case "kuncir":
       return [
@@ -110,13 +109,13 @@ function rambut(g: Gaya, w: string, aks: string): [belakang: string, depan: stri
     case "hijab":
       return [
         `<path d="M0 -60C-33 -60 -34 -30 -31 -8C-29 4 29 4 31 -8C34 -30 33 -60 0 -60Z" fill="${aks}"/>`,
-        `<path fill-rule="evenodd" d="M0 -60C-33 -60 -34 -30 -31 -8C-36 6 -32 18 -29 24Q0 38 29 24C32 18 36 6 31 -8C34 -30 33 -60 0 -60ZM0 -51.5C13 -51.5 19.5 -42 19.5 -31C19.500 -18 11 -9.5 0 -9.5C-11 -9.5 -19.5 -18 -19.5 -31C-19.5 -42 -13 -51.5 0 -51.5Z" fill="${aks}"/>` +
+        `<path fill-rule="evenodd" d="M0 -60C-33 -60 -34 -30 -31 -8C-36 6 -32 18 -29 24Q0 38 29 24C32 18 36 6 31 -8C34 -30 33 -60 0 -60ZM0 -51.5C13 -51.5 19.5 -42 19.5 -31C19.5 -18 11 -9.5 0 -9.5C-11 -9.5 -19.5 -18 -19.5 -31C-19.5 -42 -13 -51.5 0 -51.5Z" fill="${aks}"/>` +
           garis("M-22 -6Q2 14 29 4", 2.2, "rgba(0,0,0,.18)"),
       ];
     case "peci":
       return [
         "",
-        `<path d="M-24.5 -29A24.500 24.5 0 0 1 24.5 -29L22.500 -40H-22.5Z" fill="${w}"/><path d="M-23 -39L-20 -58Q0 -63 20 -58L23 -39Q0 -45 -23 -39Z" fill="#17171A"/>` +
+        `<path d="M-24.5 -29A24.5 24.5 0 0 1 24.5 -29L22.5 -40H-22.5Z" fill="${w}"/><path d="M-23 -39L-20 -58Q0 -63 20 -58L23 -39Q0 -45 -23 -39Z" fill="#17171A"/>` +
           garis("M-20 -57.5Q0 -52 20 -57.5", 1.6, "rgba(255,255,255,.22)"),
       ];
     case "toga":
@@ -131,7 +130,7 @@ function rambut(g: Gaya, w: string, aks: string): [belakang: string, depan: stri
       return [
         "",
         cap +
-          `<path d="M-24.5 -38A24.500 22 0 0 1 24.5 -38Z" fill="${aks}"/><path d="M4 -42H33A5 5 0 0 1 33 -35.5H4Z" fill="${aks}"/>`,
+          `<path d="M-24.5 -38A24.5 22 0 0 1 24.5 -38Z" fill="${aks}"/><path d="M4 -42H33A5 5 0 0 1 33 -35.5H4Z" fill="${aks}"/>`,
       ];
     case "bando":
       return [
@@ -193,19 +192,10 @@ export type OpsiOrang = Tokoh & {
   tangan?: NamaTangan | Tangan | "";
 };
 
-export function orang(o: OpsiOrang) {
-  const {
-    x = 0,
-    y = 0,
-    s = 1,
-    r = 0,
-    kulit = K.b,
-    baju = C.tinta,
-    gaya,
-    muka = "senyum",
-    tangan,
-    aks = C.kuning,
-  } = o;
+export type OpsiIsi = Omit<OpsiOrang, "x" | "y" | "s" | "r">;
+
+export function isiOrang(o: OpsiIsi) {
+  const { kulit = K.b, baju = C.tinta, gaya, muka = "senyum", tangan, aks = C.kuning } = o;
   const [belakang, depan] = rambut(gaya, o.rambut ?? RAMBUT, aks);
   const [mata, mulut] = EKSPRESI[muka];
   const motif =
@@ -220,8 +210,12 @@ export function orang(o: OpsiOrang) {
     : "";
   const lengan =
     typeof tangan === "function" ? tangan(baju, kulit) : tangan ? TANGAN[tangan](baju, kulit) : "";
-  return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${belakang}<path d="M-23 200V23A23 23 0 0 1 23 23V200Z" fill="${baju}"/>${motif}<circle cy="-30" r="24" fill="${kulit}"/><g fill="#F0777B" opacity=".42"><circle cx="-14.5" cy="-24.5" r="4"/><circle cx="14.5" cy="-24.5" r="4"/></g><g fill="${C.tinta}">${MUKA[mata]}</g>${MULUT[mulut]}${depan}${kacamata}${lengan}</g>`;
+  return `${belakang}<path d="M-23 200V23A23 23 0 0 1 23 23V200Z" fill="${baju}"/>${motif}<circle cy="-30" r="24" fill="${kulit}"/><g fill="#F0777B" opacity=".42"><circle cx="-14.5" cy="-24.5" r="4"/><circle cx="14.5" cy="-24.5" r="4"/></g><g class="mata" fill="${C.tinta}">${MUKA[mata]}</g>${MULUT[mulut]}${depan}${kacamata}${lengan}`;
 }
+
+export const orang = ({ x = 0, y = 0, s = 1, r = 0, ...o }: OpsiOrang) =>
+  `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${isiOrang(o)}</g>`;
+
 const krem = "#F4F1EA";
 export const GENG = {
   kampus: [
@@ -320,14 +314,9 @@ export type OpsiAdegan = {
   zoom?: number;
 };
 export const lebarAdegan = (w: number, h: number) => (120 * w) / h;
-export function fotoContoh({
-  w = 160,
-  h = 120,
-  geng = "kampus",
-  pose = 0,
-  bg = C.biru,
-  zoom = 1,
-}: OpsiAdegan = {}) {
+export type Letak = { ke: number; x: number; y: number; r: number; s: number; tokoh: OpsiIsi };
+
+export function susunGeng({ w = 160, h = 120, geng = "kampus", pose = 0, zoom = 1 }: OpsiAdegan): Letak[] {
   const g: readonly Tokoh[] = typeof geng === "string" ? GENG[geng] : geng;
   const n = Math.min(3, g.length) as 1 | 2 | 3;
   const P = typeof pose === "number" ? POSE[n][pose % 4] : pose;
@@ -337,20 +326,24 @@ export function fotoContoh({
   const jarak = (n === 3 ? 50 : 55) * z;
   const y0 = Math.max(H - 34 * z - 4 + (1 - z) * 10, 9 + 62 * z);
   const urut = n === 3 ? [1, 0, 2] : n === 2 ? [0, 1] : [0];
-  const isi = urut
-    .map((i) => {
-      const [dx, dy, r, muka, tangan] = P[i];
-      const o = g[i];
-      return orang({
-        ...o,
-        x: W / 2 + (i - (n - 1) / 2) * jarak + dx * z,
-        y: y0 + dy * z + (o.kecil ? 20 * z : 0),
-        s: z * (o.kecil ? 0.8 : 1),
-        r,
-        muka,
-        tangan,
-      });
-    })
+  return urut.map((i) => {
+    const [dx, dy, r, muka, tangan] = P[i];
+    const o = g[i];
+    return {
+      ke: i,
+      x: W / 2 + (i - (n - 1) / 2) * jarak + dx * z,
+      y: y0 + dy * z + (o.kecil ? 20 * z : 0),
+      s: z * (o.kecil ? 0.8 : 1),
+      r,
+      tokoh: { ...o, muka, tangan },
+    };
+  });
+}
+
+export function fotoContoh({ bg = C.biru, ...o }: OpsiAdegan = {}) {
+  const W = lebarAdegan(o.w ?? 160, o.h ?? 120);
+  const isi = susunGeng(o)
+    .map(({ tokoh, x, y, s, r }) => orang({ ...tokoh, x, y, s, r }))
     .join("");
-  return `<rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="${bg}"/>${isi}`;
+  return `<rect x="-10" y="-10" width="${W + 20}" height="140" fill="${bg}"/>${isi}`;
 }

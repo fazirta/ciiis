@@ -283,7 +283,7 @@ export const PROP = {
     garis("M16 -26C30 -28 30 -8 14 -9", 4.6) +
     garis("M16 -26C30 -28 30 -8 14 -9", 1.6, "#fff") +
     isi("M-18 -34H18L15 0H-15Z", "#fff") +
-    isi("M-18 -34H18L17.500 -28H-17.5Z", "#5A3418", 2) +
+    isi("M-18 -34H18L17.5 -28H-17.5Z", "#5A3418", 2) +
     T(0, -10, "SENIN", 9.5, { f: "Gabarito", w: 900, c: C.merah }),
   rapat: () =>
     kotak(-45, -14, 90, 28, 14, C.tinta, 0) +
@@ -292,7 +292,7 @@ export const PROP = {
     garis("M-32 5L-21 -6", 2.2, C.merah) +
     bulat(0, 0, 9.5, "#fff", 0) +
     kotak(-6, -3.5, 8, 7, 1.6, C.tinta, 0) +
-    polos("M3 0L6.500 -3V3Z", C.tinta) +
+    polos("M3 0L6.5 -3V3Z", C.tinta) +
     kotak(15, -9.5, 26, 19, 9.5, C.merah, 0) +
     garis("M22 2q6 -5 12 0", 3.6, "#fff"),
   uang: () =>
@@ -327,7 +327,7 @@ export const PROP = {
     kotak(-33, -36, 66, 42, 2, "#C8975B") +
     isi("M-33 -36L0 -16L33 -36", "#D9AC74", 2.2) +
     T(0, -5, "LAMARAN KERJA", 6.8, { w: 800 }) +
-    garis("M22 -42V-26a4 4 0 0 1 -8 0V-38a2.600 2.6 0 0 1 5.2 0V-28", 1.9, "#5F6B76"),
+    garis("M22 -42V-26a4 4 0 0 1 -8 0V-38a2.6 2.6 0 0 1 5.2 0V-28", 1.9, "#5F6B76"),
   notif: (judul: string, pesan: string) =>
     kotak(-50, -13, 100, 26, 8, "#fff", 2) +
     kotak(-45, -8.5, 17, 17, 4.5, "#25C15E", 0) +
@@ -381,7 +381,7 @@ export const PROP = {
       "M-68 -4C-66 -36 -34 -54 0 -54S66 -36 68 -4Q56 -14 45.5 -4Q34 -14 22.5 -4Q11 -14 0 -4Q-11 -14 -22.5 -4Q-34 -14 -45.5 -4Q-56 -14 -68 -4Z",
       C.kuning,
     ) +
-    garis("M0 -54V-5M-22.5 -4Q-22 -38 0 -54M22.500 -4Q22 -38 0 -54", 1.8) +
+    garis("M0 -54V-5M-22.5 -4Q-22 -38 0 -54M22.5 -4Q22 -38 0 -54", 1.8) +
     garis("M0 -54V-60", 3.6),
   esKrim: () =>
     isi("M-13 -24L0 20L13 -24Z", "#E9A23B") +
@@ -411,7 +411,7 @@ export const PROP = {
     );
   },
   gelas: () => {
-    const g = `${isi("M-12 -26H12L9 14H-9Z", "#FFF4DA", 2.4)}${polos("M-10.5 -14H10.500L8.600 12H-8.6Z", "#B5622E")}${kotak(-6, -10, 7, 7, 1.5, "rgba(255,255,255,.75)", 0)}`;
+    const g = `${isi("M-12 -26H12L9 14H-9Z", "#FFF4DA", 2.4)}${polos("M-10.5 -14H10.5L8.6 12H-8.6Z", "#B5622E")}${kotak(-6, -10, 7, 7, 1.5, "rgba(255,255,255,.75)", 0)}`;
     return `<g transform="translate(-15 6) rotate(16)">${g}</g><g transform="translate(15 6) rotate(-16) scale(-1 1)">${g}</g>${garis("M0 -34V-44M-10 -31L-16 -40M10 -31L16 -40", 3.4, C.kuning)}`;
   },
   psst: () =>
