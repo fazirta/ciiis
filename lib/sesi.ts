@@ -28,7 +28,7 @@ type Sesi = {
 const idBaru = () => crypto.randomUUID();
 const BATAS_LAMPAU = 40;
 
-export const pakaiSesi = create<Sesi>()((set, get) => ({
+export const useSesi = create<Sesi>()((set, get) => ({
   id: "",
   dibuat: 0,
   siap: false,
@@ -91,13 +91,13 @@ export const pakaiSesi = create<Sesi>()((set, get) => ({
 
 let tunda: ReturnType<typeof setTimeout> | undefined;
 const tulis = () => {
-  const { id, dibuat, rancangan, siap } = pakaiSesi.getState();
+  const { id, dibuat, rancangan, siap } = useSesi.getState();
   if (!siap) return;
   if (rancangan.foto.length) void tulisSesi({ id, dibuat, rancangan });
   else void hapusSesi();
 };
 if (typeof window !== "undefined") {
-  pakaiSesi.subscribe((s, lama) => {
+  useSesi.subscribe((s, lama) => {
     if (!s.siap || s.rancangan === lama.rancangan) return;
     clearTimeout(tunda);
     tunda = setTimeout(tulis, s.rancangan.foto !== lama.rancangan.foto ? 0 : 500);

@@ -86,7 +86,7 @@ export const PROP = {
     garis("M-6 -37L20 -45", 3, "#8B98A5") +
     `<ellipse cx="-9" cy="-36" rx="6.5" ry="3.8" fill="#8B98A5"/>`,
   struk: (h = 88) =>
-    `<path d="M-15 -8V${h}l3.75 -4l3.75 4l3.75 -4l3.75 4l3.75 -4l3.75 4l3.75 -4l3.75 4V-8Z" fill="#fff" stroke="${C.tinta}" stroke-width="1.8" stroke-linejoin="round"/>${Array.from({ length: Math.floor((h - 34) / 7) }, (_, i) => garis(`M-10 ${4 + i * 7}H${[4, 1, 6, 2, 5][i % 5]}M8 ${4 + i * 7}H10`, 1.7, "#8B98A5")).join("")}${T(0, h - 17, "TOTAL", 8.5, { f: "Gabarito", w: 800, c: C.merah })}${T(0, h - 8.5, "Rp847.000", 5.2, { w: 800 })}`,
+    `<path d="M-15 -8V${h}l3.75 -4l3.75 4l3.75 -4l3.75 4l3.75 -4l3.75 4l3.75 -4l3.75 4V-8Z" fill="#fff" stroke="${C.tinta}" stroke-width="1.8" stroke-linejoin="round"/>${Array.from({ length: Math.floor((h - 34) / 7) }, (_, i) => garis(`M-10 ${4 + i * 7}H${[4, 1, 6, 2, 5][i % 5]}M8 ${4 + i * 7}H10`, 1.7, "#8B98A5")).join("")}${T(0, h - 17, "TOTAL", 8.5, { f: "Gabarito", w: 800, c: C.merah })}${T(0, h - 8.5, "Rp847.000", 4.8, { w: 800 })}`,
   revisi: () =>
     [
       [-9, 5],

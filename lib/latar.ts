@@ -19,7 +19,7 @@ const dengar = (f: () => void) => {
   pendengar.add(f);
   return () => pendengar.delete(f);
 };
-export const pakaiLatar = (): Latar =>
+export const useLatar = (): Latar =>
   useSyncExternalStore(
     dengar,
     () => (document.documentElement.dataset.latar === "genap" ? "genap" : "ganjil"),

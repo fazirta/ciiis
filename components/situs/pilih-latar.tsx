@@ -1,7 +1,7 @@
 "use client";
 
 import { Pilihan } from "@/components/ui/isian";
-import { gantiLatar, pakaiLatar } from "@/lib/latar";
+import { gantiLatar, useLatar } from "@/lib/latar";
 
 const PILIHAN = [
   { id: "ganjil", nama: "Ganjil" },
@@ -12,7 +12,7 @@ export const PilihLatar = ({ className }: { className?: string }) => (
   <Pilihan
     label="Tahun lahirmu ganjil atau genap?"
     pilihan={PILIHAN}
-    nilai={pakaiLatar()}
+    nilai={useLatar()}
     ubah={gantiLatar}
     terang
     className={className}

@@ -115,6 +115,35 @@
   }
 }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sambung-kiri,
+    .sambung-kanan {
+      animation: linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 48%;
+    }
+    .sambung-kiri {
+      animation-name: dari-kiri;
+      transform-origin: bottom right;
+    }
+    .sambung-kanan {
+      animation-name: dari-kanan;
+      transform-origin: bottom left;
+    }
+  }
+}
+
+@keyframes dari-kiri {
+  from {
+    transform: translateX(-22%) rotate(-9deg);
+  }
+}
+@keyframes dari-kanan {
+  from {
+    transform: translateX(22%) rotate(9deg);
+  }
+}
 @keyframes kedip {
   0%,
   96%,
