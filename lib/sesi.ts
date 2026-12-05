@@ -3,7 +3,7 @@ import { cariFrame, tanggalPanjang, type IdFrame } from "./frame";
 import type { FrameKustom } from "./kustom";
 import { lupakanSemua } from "./mesin/foto";
 import type { IdNaskah } from "./naskah";
-import { rancanganAwal, type Foto, type Rancangan } from "./rancangan";
+import { gambarFrame, rancanganAwal, type Foto, type Rancangan } from "./rancangan";
 import { bacaSesi, hapusSesi, tulisSesi } from "./simpanan";
 
 type Sesi = {
@@ -16,7 +16,7 @@ type Sesi = {
   ubah: (patch: Partial<Rancangan>, kunci?: string) => void;
   ubahFoto: (id: string, patch: Partial<Foto>, kunci?: string) => void;
   urungkan: () => void;
-  pilihFrame: (id: IdFrame) => void;
+  pilihFrame: (id: IdFrame, patch?: Partial<Rancangan>) => void;
   pilihKustom: (k: FrameKustom) => void;
   pilihNaskah: (id: IdNaskah | null) => void;
   isiFoto: (foto: Foto[]) => void;
@@ -27,6 +27,18 @@ type Sesi = {
 
 const idBaru = () => crypto.randomUUID();
 const BATAS_LAMPAU = 40;
+
+function ikutFrame(lama: Rancangan, patch: Partial<Rancangan>): Partial<Rancangan> {
+  if (!lama.stiker.length) return patch;
+  const a = gambarFrame(lama);
+  const b = gambarFrame({ ...lama, ...patch });
+  if (a.w === b.w && a.h === b.h) return patch;
+  const s = Math.sqrt((b.w * b.h) / (a.w * a.h));
+  return {
+    ...patch,
+    stiker: lama.stiker.map((k) => ({ ...k, x: (k.x * b.w) / a.w, y: (k.y * b.h) / a.h, s: k.s * s })),
+  };
+}
 
 export const useSesi = create<Sesi>()((set, get) => ({
   id: "",
@@ -50,11 +62,12 @@ export const useSesi = create<Sesi>()((set, get) => ({
         ? { rancangan: s.lampau[s.lampau.length - 1], lampau: s.lampau.slice(0, -1), kunciUbah: "" }
         : s,
     ),
-  pilihFrame: (id) => {
+  pilihFrame: (id, patch) => {
     const lama = get().rancangan;
-    get().ubah({ frame: id, ...(lama.foto.length ? {} : { naskah: cariFrame(id)?.naskah ?? lama.naskah }) });
+    const naskah = lama.foto.length ? lama.naskah : (cariFrame(id)?.naskah ?? lama.naskah);
+    get().ubah(ikutFrame(lama, { frame: id, naskah, ...patch }));
   },
-  pilihKustom: (kustom) => get().ubah({ frame: "kustom", kustom }),
+  pilihKustom: (kustom) => get().ubah(ikutFrame(get().rancangan, { frame: "kustom", kustom })),
   pilihNaskah: (naskah) => get().ubah({ naskah }),
   isiFoto: (foto) => set((s) => ({ rancangan: { ...s.rancangan, foto }, lampau: [], kunciUbah: "" })),
   mulaiBaru: (awal) => {

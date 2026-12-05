@@ -61,9 +61,14 @@ export async function fotoBaru(
   return { id: crypto.randomUUID(), blob, w: el.width, h: el.height, cermin, geser: TENGAH, adegan };
 }
 
-export async function fotoDariBerkas(berkas: File, adegan: Foto["adegan"]) {
-  const b = await createImageBitmap(berkas, { imageOrientation: "from-image" });
-  const f = await fotoBaru(b, b.width, b.height, false, adegan);
-  b.close();
-  return f;
+export async function fotoDariBerkas(berkas: Blob, adegan: Foto["adegan"]) {
+  const url = URL.createObjectURL(berkas);
+  try {
+    const g = new Image();
+    g.src = url;
+    await g.decode();
+    return await fotoBaru(g, g.naturalWidth, g.naturalHeight, false, adegan);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }

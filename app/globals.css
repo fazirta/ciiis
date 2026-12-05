@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@custom-variant tidur (@media (min-aspect-ratio: 1/1));
+@custom-variant short (@media (max-height: 520px));
+
 @theme {
   --color-*: initial;
   --color-white: #fff;
@@ -152,6 +155,12 @@
   }
   98% {
     transform: scaleY(0.08);
+  }
+}
+@keyframes pop {
+  from {
+    scale: 1.5;
+    opacity: 0;
   }
 }
 @keyframes kilat {

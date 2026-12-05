@@ -121,7 +121,7 @@ export function Panggung() {
               isi={
                 usai
                   ? `<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 -38A13 13 0 1 1 -12 -28M-12 -46V-37H-3"/></g>`
-                  : `<g fill="currentColor"><circle cx="-8.5" cy="-37" r="3.2"/><circle cx="8.500" cy="-37" r="3.2"/></g><path d="M-8.5 -27q8.500 9 17 0" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/>`
+                  : `<g fill="currentColor"><circle cx="-8.5" cy="-37" r="3.2"/><circle cx="8.5" cy="-37" r="3.2"/></g><path d="M-8.5 -27q8.5 9 17 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>`
               }
             />
           </button>

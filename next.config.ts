@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
   agentRules: false,
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -39,7 +40,7 @@ const nextConfig: NextConfig = {
         { key: "Content-Security-Policy", value: csp },
         {
           key: "Permissions-Policy",
-          value: "camera=(self), microphone=(), geolocation=(), browsing-topics=()",
+          value: "camera=(self), microphone=(), geolocation=()",
         },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "X-Content-Type-Options", value: "nosniff" },

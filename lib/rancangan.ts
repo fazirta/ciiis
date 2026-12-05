@@ -6,6 +6,8 @@ import type { Geser } from "./mesin/strip";
 import type { Stiker } from "./seni/stiker";
 import { lebarAdegan } from "./seni/orang";
 
+export type Klip = { w: number; h: number; gambar: Blob[] };
+
 export type Foto = {
   id: string;
   blob: Blob;
@@ -14,6 +16,7 @@ export type Foto = {
   cermin: boolean;
   geser: Geser;
   adegan: { naskah: IdNaskah; i: number } | null;
+  klip?: Klip;
 };
 
 export type Rancangan = {
