@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AdeganSvg } from "@/components/gambar";
-import type { Naskah } from "@/lib/naskah";
+import { NASKAH, type IdNaskah } from "@/lib/naskah";
 
-export function KartuNaskah({ naskah: n }: { naskah: Naskah }) {
+export function KartuNaskah({ id }: { id: IdNaskah }) {
+  const n = NASKAH[id];
   const [main, setMain] = useState(false);
   const [i, setI] = useState(0);
   useEffect(() => {

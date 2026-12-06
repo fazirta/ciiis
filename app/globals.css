@@ -111,6 +111,9 @@
 }
 
 @layer components {
+  .keluar-mesin {
+    animation: keluar-mesin 1.6s linear;
+  }
   .hidup .mata {
     transform-box: fill-box;
     transform-origin: center;
@@ -155,6 +158,31 @@
   }
   98% {
     transform: scaleY(0.08);
+  }
+}
+@keyframes keluar-mesin {
+  0% {
+    translate: 0 -104%;
+  }
+  22%,
+  27% {
+    translate: 0 -74%;
+  }
+  52%,
+  56% {
+    translate: 0 -42%;
+  }
+  80%,
+  84% {
+    translate: 0 -12%;
+  }
+}
+@keyframes bolak {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 300% 0;
   }
 }
 @keyframes pop {

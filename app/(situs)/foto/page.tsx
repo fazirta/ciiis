@@ -26,7 +26,7 @@ export default function Page() {
         </p>
         <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 md:mt-12 md:grid-cols-3 md:gap-x-5 md:gap-y-10 xl:grid-cols-4">
           {DAFTAR_NASKAH.map((n) => (
-            <KartuNaskah key={n.id} naskah={n} />
+            <KartuNaskah key={n.id} id={n.id} />
           ))}
           <Link
             href="/foto/kamera?naskah=bebas"

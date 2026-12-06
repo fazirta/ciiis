@@ -96,7 +96,7 @@ export function Geseran({
       className="grid grid-cols-[auto_1fr] items-center gap-x-4"
     >
       <Slider.Label className="text-[15px] font-bold">{label}</Slider.Label>
-      <Slider.Control className="flex h-11 w-full touch-none items-center select-none">
+      <Slider.Control className="flex h-11 w-full touch-none items-center px-3.5 select-none">
         <Slider.Track className="h-1.5 w-full rounded-full bg-perak">
           <Slider.Indicator className="rounded-full bg-tinta" />
           <Slider.Thumb

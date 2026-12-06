@@ -21,7 +21,7 @@ function Isi() {
 
 export function Kabar() {
   return (
-    <Toast.Provider toastManager={pengabar} limit={2}>
+    <Toast.Provider toastManager={pengabar} limit={1}>
       <Toast.Portal>
         <Toast.Viewport className="pointer-events-none fixed inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-60 grid gap-2">
           <Isi />
