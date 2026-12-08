@@ -10,49 +10,17 @@ import {
   isianAwal,
   type Frame,
 } from "@/lib/frame";
-import { cariFilter, penyaring } from "@/lib/mesin/filter";
+import { isiContoh, potret } from "@/lib/mesin/contoh";
 import { jadiBlob, kanvas, lukis, muatHuruf } from "@/lib/mesin/kanvas";
-import { rakitStrip, TENGAH, type FotoSiap } from "@/lib/mesin/strip";
-import { NASKAH, SAMBUNG } from "@/lib/naskah";
+import { rakitStrip } from "@/lib/mesin/strip";
+import { SAMBUNG } from "@/lib/naskah";
 import { C, T } from "@/lib/seni/dasar";
 import { LOGO_KOTAK, isiIkon, isiLogo } from "@/lib/seni/merek";
-import { fotoContoh, lebarAdegan, type OpsiAdegan } from "@/lib/seni/orang";
-
-const SKALA = 5;
-
-function potret(o: OpsiAdegan & { w: number; h: number }, filter = "asli"): FotoSiap {
-  const [el, ctx] = kanvas(o.w * SKALA, o.h * SKALA);
-  ctx.scale((o.h * SKALA) / 120, (o.h * SKALA) / 120);
-  lukis(ctx, fotoContoh(o));
-  const f = cariFilter(filter);
-  if (f.resep) {
-    const [saring, c] = kanvas(el.width, el.height);
-    c.drawImage(penyaring()!.saring(el, el.width, el.height, f), 0, 0);
-    return { gambar: saring, w: el.width, h: el.height, geser: TENGAH, cermin: false };
-  }
-  return { gambar: el, w: el.width, h: el.height, geser: TENGAH, cermin: false };
-}
+import { lebarAdegan } from "@/lib/seni/orang";
 
 async function strip(f: Frame, skala: number, ubah: Record<string, string> = {}) {
   const g = f.buat(f.warna[0], { ...isianAwal(f, "14 Februari 2027"), ...ubah }, { tanda: true });
-  const n = NASKAH[f.naskah];
-  const foto = Array.from({ length: f.jumlah }, (_, i) => {
-    const s = g.slot.find((x) => x.foto === i)!;
-    return potret(
-      {
-        w: s.w,
-        h: s.h,
-        geng: n.geng,
-        pose: n.adegan[i].pose,
-        bg: f.latarContoh[i % f.latarContoh.length],
-      },
-      f.filter,
-    );
-  });
-  return rakitStrip(
-    { frame: g, foto, prop: (s) => n.adegan[s.foto % f.jumlah].prop(lebarAdegan(s.w, s.h)) },
-    skala,
-  );
+  return rakitStrip(isiContoh(g, f), skala);
 }
 
 async function sebelahan(id: keyof typeof SAMBUNG, skala: number) {
