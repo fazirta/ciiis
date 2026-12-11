@@ -70,6 +70,7 @@ export function Pratinjau({
           kuat,
           adegan,
           naskah: null,
+          acara: null,
           stiker: [],
         },
         1000,

@@ -6,9 +6,15 @@ export function useBlobUrl(b: Blob | null | undefined) {
   const [isi, setIsi] = useState<{ b: Blob; url: string }>();
   useEffect(() => {
     if (!b) return;
+    let batal = false;
     const url = URL.createObjectURL(b);
-    queueMicrotask(() => setIsi({ b, url }));
-    return () => URL.revokeObjectURL(url);
+    queueMicrotask(() => {
+      if (!batal) setIsi({ b, url });
+    });
+    return () => {
+      batal = true;
+      URL.revokeObjectURL(url);
+    };
   }, [b]);
   return isi && isi.b === b ? isi.url : undefined;
 }

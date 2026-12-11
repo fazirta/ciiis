@@ -1,12 +1,14 @@
 import { FRAME, cariFrame, isianAwal, type GambarFrame, type IdFrame, type Slot, type Warna } from "./frame";
 import { gambarKustom, jumlahKustom, type FrameKustom } from "./kustom";
-import { NASKAH, type IdNaskah } from "./naskah";
+import { NASKAH, SAMBUNG, type IdNaskah, type IdSambung } from "./naskah";
 import { cariFilter, type IdFilter } from "./mesin/filter";
 import type { Geser } from "./mesin/strip";
 import type { Stiker } from "./seni/stiker";
 import { lebarAdegan } from "./seni/orang";
 
 export type Klip = { w: number; h: number; gambar: Blob[] };
+
+export type AdeganFoto = { naskah: IdNaskah; i: number } | { sambung: IdSambung; sisi: 0 | 1; i: number };
 
 export type Foto = {
   id: string;
@@ -15,7 +17,7 @@ export type Foto = {
   h: number;
   cermin: boolean;
   geser: Geser;
-  adegan: { naskah: IdNaskah; i: number } | null;
+  adegan: AdeganFoto | null;
   klip?: Klip;
 };
 
@@ -31,6 +33,7 @@ export type Rancangan = {
   stiker: Stiker[];
   tanda: boolean;
   tanggal: string;
+  acara: { id: string; nama: string } | null;
   foto: Foto[];
 };
 
@@ -46,6 +49,7 @@ export const rancanganAwal = (tanggal: string): Rancangan => ({
   stiker: [],
   tanda: true,
   tanggal,
+  acara: null,
   foto: [],
 });
 
@@ -74,7 +78,16 @@ export const filterAktif = (r: Pick<Rancangan, "frame" | "filter">) =>
 export function propSlot(r: Pick<Rancangan, "adegan" | "foto">, s: Slot) {
   const f = r.foto.length ? r.foto[s.foto % r.foto.length] : null;
   if (!r.adegan || !f?.adegan) return "";
-  return NASKAH[f.adegan.naskah].adegan[f.adegan.i].prop(lebarAdegan(s.w, s.h));
+  const W = lebarAdegan(s.w, s.h);
+  const a = f.adegan;
+  if ("naskah" in a) return NASKAH[a.naskah].adegan[a.i].prop(W);
+  return `<g transform="translate(${a.sisi ? 0 : W} 0)">${SAMBUNG[a.sambung].adegan[a.i].prop(W * 2)}</g>`;
+}
+
+export function arahanFoto(f: Pick<Foto, "adegan">) {
+  const a = f.adegan;
+  if (!a) return "";
+  return "naskah" in a ? NASKAH[a.naskah].adegan[a.i].arahan : SAMBUNG[a.sambung].adegan[a.i].arahan[a.sisi];
 }
 
 export const rasioFoto = (r: Bentuk) => {

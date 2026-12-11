@@ -1,16 +1,16 @@
-import { NASKAH } from "../naskah";
-import type { Klip, Rancangan } from "../rancangan";
+import { arahanFoto, type Klip, type Rancangan } from "../rancangan";
 import { C } from "../seni/dasar";
 import { logoKecil } from "../seni/merek";
 import { nadaBip, nadaCekrek } from "../suara";
 import { tunggu } from "../tunggu";
-import { isiRancangan, letakStory, lukisBerbayang, lukisLatar, type IdLatar } from "./keluaran";
+import { isiRancangan, letakStory, lukisBerbayang, lukisLatar, pecahan, type IdLatar } from "./keluaran";
 import { kanvas, keluargaHuruf, lukis, type Ctx } from "./kanvas";
 import { areaPotong, rakitStrip, TENGAH } from "./strip";
 
 const [LEBAR, TINGGI, FPS, BITRATE] = [1080, 1920, 30, 7_000_000];
 const [MAKS_KLIP, JEDA_KLIP, BEKU, TANPA_KLIP, AKHIR] = [12, 0.1, 0.8, 1.15, 2.6];
 const TENGAH_Y = 890;
+const PINGGIR = 0.16;
 
 type Jendela = { x: number; y: number; w: number; h: number; r: number };
 type Babak = {
@@ -67,21 +67,13 @@ async function siapkanFilm(r: Rancangan, latar: IdLatar): Promise<Film> {
 
   const babak: Babak[] = [];
   let t = 0;
-  for (let i = 0; i < isi.foto.length; i++) {
-    const asal = r.foto[i];
-    const s = isi.frame.slot.find((x) => x.foto === i) ?? isi.frame.slot[0];
-    const skala = Math.min(960 / s.w, 1000 / s.h);
-    const m = s.h * 0.16;
-    const [w, h] = [s.w * skala, s.h * skala];
-    const beku = await rakitStrip(
-      {
-        frame: { w: s.w + m * 2, h: s.h + m * 2, bawah: "", atas: "", slot: [{ ...s, x: m, y: m, foto: 0 }] },
-        foto: [isi.foto[i]],
-        prop: () => isi.prop?.({ ...s, foto: i }) ?? "",
-      },
-      skala,
-    );
-    const klip = await bukaKlip(asal.klip);
+  for (const p of pecahan(r, isi, (h) => h * PINGGIR)) {
+    const asal = r.foto[p.foto[0]];
+    const sendiri = p.foto.length === 1;
+    const skala = Math.min(960 / p.w, 1000 / p.h);
+    const [w, h] = [p.w * skala, p.h * skala];
+    const beku = await rakitStrip(p.isi, skala);
+    const klip = sendiri ? await bukaKlip(asal.klip) : [];
     const cekrek = t + klip.length * JEDA_KLIP;
     const usai = cekrek + (klip.length ? BEKU : TANPA_KLIP);
     babak.push({
@@ -90,10 +82,10 @@ async function siapkanFilm(r: Rancangan, latar: IdLatar): Promise<Film> {
       usai,
       klip,
       cermin: asal.cermin,
-      jendela: { x: (LEBAR - w) / 2, y: TENGAH_Y - h / 2, w, h, r: (s.r ?? 0) * skala },
-      tepi: m * skala,
+      jendela: { x: (LEBAR - w) / 2, y: TENGAH_Y - h / 2, w, h, r: p.r * skala },
+      tepi: h * PINGGIR,
       beku,
-      arahan: asal.adegan ? NASKAH[asal.adegan.naskah].adegan[asal.adegan.i].arahan : "",
+      arahan: sendiri ? arahanFoto(asal) : "",
     });
     t = usai;
   }

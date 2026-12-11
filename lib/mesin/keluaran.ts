@@ -130,18 +130,50 @@ export async function jpegCetak(r: Rancangan) {
   return jpegDpi(await jadiBlob(el, "image/jpeg", 0.94), 300);
 }
 
+export type Pecahan = { w: number; h: number; r: number; foto: number[]; isi: IsiStrip };
+
+export function pecahan(r: Pick<Rancangan, "frame">, isi: IsiStrip, tepi = (_h: number) => 0): Pecahan[] {
+  const per = r.frame === "sebelahan" ? 2 : 1;
+  return Array.from({ length: Math.ceil(isi.foto.length / per) }, (_, i) => {
+    const asal = Array.from({ length: per }, (_, n) => i * per + n).map((foto) => ({
+      ...(isi.frame.slot.find((s) => s.foto === foto) ?? isi.frame.slot[0]),
+      foto,
+    }));
+    const [x0, y0] = [Math.min(...asal.map((s) => s.x)), Math.min(...asal.map((s) => s.y))];
+    const w = Math.max(...asal.map((s) => s.x + s.w)) - x0;
+    const h = Math.max(...asal.map((s) => s.y + s.h)) - y0;
+    const m = tepi(h);
+    return {
+      w,
+      h,
+      r: per === 1 ? (asal[0].r ?? 0) : 0,
+      foto: asal.map((s) => s.foto),
+      isi: {
+        frame: {
+          w: w + m * 2,
+          h: h + m * 2,
+          bawah: "",
+          atas: "",
+          slot: asal.map((s, n) => ({
+            ...s,
+            x: s.x - x0 + m,
+            y: s.y - y0 + m,
+            r: m ? s.r : 0,
+            foto: n,
+          })),
+        },
+        foto: asal.map((s) => isi.foto[s.foto]),
+        prop: (s) => isi.prop?.(asal[s.foto]) ?? "",
+      },
+    };
+  });
+}
+
 export async function jpegSatuan(r: Rancangan): Promise<Blob[]> {
   const isi = await isiRancangan(r);
   const hasil: Blob[] = [];
-  for (let i = 0; i < isi.foto.length; i++) {
-    const s = isi.frame.slot.find((x) => x.foto === i) ?? isi.frame.slot[0];
-    const satu: IsiStrip = {
-      frame: { w: s.w, h: s.h, bawah: "", atas: "", slot: [{ ...s, x: 0, y: 0, r: 0, foto: 0 }] },
-      foto: [isi.foto[i]],
-      prop: () => isi.prop?.({ ...s, foto: i }) ?? "",
-    };
-    hasil.push(await jadiBlob(await rakitStrip(satu, 1600 / Math.max(s.w, s.h)), "image/jpeg", 0.92));
-  }
+  for (const p of pecahan(r, isi))
+    hasil.push(await jadiBlob(await rakitStrip(p.isi, 1600 / Math.max(p.w, p.h)), "image/jpeg", 0.92));
   return hasil;
 }
 

@@ -37,13 +37,14 @@ export type IdFrame =
   | "ktp"
   | "imlek"
   | "merdeka"
-  | "hajatan";
+  | "hajatan"
+  | "sebelahan";
 
 export type Frame = {
   id: IdFrame;
   nama: string;
   cerita: string;
-  jumlah: 1 | 3 | 4;
+  jumlah: 1 | 3 | 4 | 8;
   naskah: IdNaskah;
   geng: NamaGeng;
   latarContoh: readonly string[];
@@ -78,6 +79,35 @@ const gerigi = (w: number, h: number, n: number, warna: string) => {
 
 const LELE = `<path d="M-30 0C-24 -11 -6 -12 6 -8C16 -5 22 -3 30 -9C28 -3 28 3 30 9C22 3 16 5 6 8C-6 12 -24 11 -30 0Z" fill="#3B4A54"/><path d="M-26 4C-16 10 -2 9 8 6C-2 12 -20 13 -26 4Z" fill="#9FB3BE"/><circle cx="-21" cy="-3" r="1.8" fill="#fff"/><path d="M-29 1C-36 2 -38 8 -37 12M-28 3C-32 7 -31 12 -29 15M-29 -1C-36 -4 -39 -8 -38 -12" fill="none" stroke="#3B4A54" stroke-width="1.6" stroke-linecap="round"/><path d="M-4 -10L6 -15L10 -8Z" fill="#3B4A54"/>`;
 const AYAM = `<path d="M-14 -2C-20 -12 -16 -22 -9 -23C-5 -23 -4 -18 -3 -14C2 -8 10 -10 13 -20C22 -18 22 0 12 8C4 14 -10 12 -14 -2Z" fill="#C8501E"/><path d="M13 -20C18 -26 28 -22 26 -12C25 -4 20 0 16 2C20 -8 18 -14 13 -20Z" fill="${C.hijau}"/><path d="M-13 -22C-17 -29 -12 -29 -11 -26C-11 -31 -6 -31 -6 -26C-3 -29 -2 -24 -5 -22Z" fill="${C.merah}"/><path d="M-16 -17L-23 -14L-15 -13Z" fill="${C.kuning}"/><path d="M-14 -12Q-17 -6 -12 -7Z" fill="${C.merah}"/><circle cx="-11" cy="-17" r="1.4" fill="${C.tinta}"/><path d="M-3 11V20M5 10V20M-7 20H0M1 20H8" fill="none" stroke="${C.kuning}" stroke-width="2.2" stroke-linecap="round"/>`;
+
+export const WARNA_SEBELAHAN: readonly Warna[] = [
+  { id: "putih", nama: "Putih", kertas: "#FFFFFF", teks: C.tinta },
+  { id: "hitam", nama: "Hitam", kertas: C.tinta, teks: "#FFFFFF" },
+  { id: "kuning", nama: "Kuning", kertas: C.kuning, teks: C.tinta },
+  { id: "jambu", nama: "Jambu", kertas: "#FFB3C1", teks: "#7A2230" },
+  { id: "malam", nama: "Malam", kertas: "#1C2350", teks: "#FFFFFF" },
+];
+export const KOTAK_SEBELAHAN = { w: 186, h: 121 } as const;
+export function frameSebelahan(w: Warna, t: Record<string, string>, o: { tanda: boolean }): GambarFrame {
+  const { w: lw, h } = KOTAK_SEBELAHAN;
+  return {
+    w: 400,
+    h: 600,
+    bawah: kotak(0, 0, 400, 600, w.kertas),
+    slot: deret(8, (i) => ({
+      x: i % 2 ? 200 : 14,
+      y: 14 + Math.floor(i / 2) * (h + 6),
+      w: i % 2 ? lw : lw + 0.7,
+      h,
+      foto: i,
+    })),
+    atas:
+      T(107, 548, t.kiri, 17, { f: G, w: 800, c: w.teks, maks: 180 }) +
+      T(293, 548, t.kanan, 17, { f: G, w: 800, c: w.teks, maks: 180 }) +
+      T(200, 567, t.bawah, 10.5, { w: 600, c: w.teks, maks: 372 }) +
+      (o.tanda ? logoKecil(200, 573, 20, w.teks) : ""),
+  };
+}
 
 export const FRAME: Record<IdFrame, Frame> = {
   polos: {
@@ -1022,6 +1052,22 @@ export const FRAME: Record<IdFrame, Frame> = {
       };
     },
   },
+  sebelahan: {
+    id: "sebelahan",
+    nama: "Sebelahan",
+    cerita: "Dua orang di dua tempat, satu strip yang gambarnya menyambung.",
+    jumlah: 8,
+    naskah: "berdua",
+    geng: "pasangan",
+    latarContoh: [C.merah, C.biru],
+    warna: WARNA_SEBELAHAN,
+    isian: [
+      { id: "kiri", label: "Nama yang kiri", awal: "Kamu", maks: 18 },
+      { id: "kanan", label: "Nama yang kanan", awal: "Dia", maks: 18 },
+      { id: "bawah", label: "Tulisan bawah", awal: TANGGAL, maks: 60 },
+    ],
+    buat: frameSebelahan,
+  },
 };
 export const DAFTAR_FRAME: readonly Frame[] = (
   [
@@ -1046,31 +1092,9 @@ export const DAFTAR_FRAME: readonly Frame[] = (
 ).map((id) => FRAME[id]);
 
 export const cariFrame = (id: string | null | undefined): Frame | null =>
-  id && Object.hasOwn(FRAME, id) ? FRAME[id as IdFrame] : null;
+  DAFTAR_FRAME.find((f) => f.id === id) ?? null;
 export const tanggalPanjang = (d = new Date()) =>
   new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(d);
 export function isianAwal(f: { isian: readonly Isian[] }, tanggal: string): Record<string, string> {
   return Object.fromEntries(f.isian.map((i) => [i.id, i.awal.replace(TANGGAL, tanggal)]));
-}
-export const WARNA_SEBELAHAN: readonly Warna[] = [
-  { id: "putih", nama: "Putih", kertas: "#FFFFFF", teks: C.tinta },
-  { id: "hitam", nama: "Hitam", kertas: C.tinta, teks: "#FFFFFF" },
-  { id: "kuning", nama: "Kuning", kertas: C.kuning, teks: C.tinta },
-  { id: "jambu", nama: "Jambu", kertas: "#FFB3C1", teks: "#7A2230" },
-  { id: "malam", nama: "Malam", kertas: "#1C2350", teks: "#FFFFFF" },
-];
-export const KOTAK_SEBELAHAN = { w: 186, h: 121 } as const;
-export function frameSebelahan(w: Warna, t: Record<string, string>, o: { tanda: boolean }): GambarFrame {
-  const { w: lw, h } = KOTAK_SEBELAHAN;
-  return {
-    w: 400,
-    h: 600,
-    bawah: kotak(0, 0, 400, 600, w.kertas),
-    slot: deret(8, (i) => ({ x: i % 2 ? 200 : 14, y: 14 + Math.floor(i / 2) * (h + 6), w: lw, h, foto: i })),
-    atas:
-      T(107, 548, t.kiri, 17, { f: G, w: 800, c: w.teks, maks: 180 }) +
-      T(293, 548, t.kanan, 17, { f: G, w: 800, c: w.teks, maks: 180 }) +
-      T(200, 567, t.bawah, 10.5, { w: 600, c: w.teks, maks: 372 }) +
-      (o.tanda ? logoKecil(200, 573, 20, w.teks) : ""),
-  };
 }

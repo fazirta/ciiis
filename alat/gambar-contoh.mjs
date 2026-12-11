@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import { chromium } from "@playwright/test";
 
 const alamat = process.argv[2] ?? "http://localhost:3000";
-const peramban = await chromium.launch();
+const peramban = await chromium.launch({ args: ["--font-render-hinting=none"] });
 const halaman = await peramban.newPage();
 await halaman.goto(`${alamat}/alat/contoh`, { waitUntil: "networkidle" });
 await halaman.waitForFunction(() => "daftarContoh" in window);

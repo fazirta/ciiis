@@ -24,7 +24,7 @@ export type Bidang = { w: number; h: number; r?: number };
 export type Samping = { posisi: "kiri" | "kanan"; isi: (i: number) => ReactNode };
 type Props = {
   judul: string;
-  tutup: string;
+  tutup: string | (() => void);
   foto: readonly (Foto | undefined)[];
   jumlah: number;
   hanya?: number;
@@ -41,6 +41,7 @@ type Props = {
 type Fase = "siap" | "aba" | "hitung" | "beku";
 
 const INTIP = 0.42;
+const IKON = { ragam: "polos", ukuran: "ikon" } as const;
 
 export function LayarKamera(p: Props) {
   const atur = useAtur();
@@ -174,13 +175,20 @@ export function LayarKamera(p: Props) {
       )}
     >
       <header className="flex h-14 shrink-0 items-center gap-1 px-2 tidur:col-span-2 tidur:px-0">
-        <Link
-          href={p.tutup}
-          aria-label="Keluar dari kamera"
-          className={kelasTombol({ ragam: "polos", ukuran: "ikon" })}
-        >
-          <X />
-        </Link>
+        {typeof p.tutup === "string" ? (
+          <Link href={p.tutup} aria-label="Keluar dari kamera" className={kelasTombol(IKON)}>
+            <X />
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={p.tutup}
+            aria-label="Keluar dari kamera"
+            className={kelasTombol(IKON)}
+          >
+            <X />
+          </button>
+        )}
         <p className="min-w-0 flex-1 truncate text-center font-bold tidur:pl-1 tidur:text-left">{p.judul}</p>
         {status === "nyala" ? (
           <>
@@ -305,7 +313,7 @@ export function LayarKamera(p: Props) {
                 className="absolute inset-y-0 overflow-hidden"
                 style={{
                   width: "calc(100% * var(--intip) / (1 + var(--intip)))",
-                  [samping.posisi]: 0,
+                  [samping.posisi === "kiri" ? "left" : "right"]: 0,
                 }}
               >
                 <div
