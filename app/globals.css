@@ -177,6 +177,17 @@
     translate: 0 -12%;
   }
 }
+@keyframes jemur {
+  from {
+    transform: translateY(-110%) rotate(9deg);
+  }
+}
+@keyframes copot {
+  to {
+    transform: translateY(130%) rotate(14deg);
+    opacity: 0;
+  }
+}
 @keyframes bolak {
   from {
     translate: -100% 0;
