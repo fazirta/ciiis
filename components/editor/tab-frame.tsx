@@ -7,7 +7,7 @@ import { DAFTAR_FRAME, FRAME } from "@/lib/frame";
 import { cn } from "@/lib/kelas";
 import type { FrameKustom } from "@/lib/kustom";
 import { gambarKecil } from "@/lib/mesin/keluaran";
-import { gambarFrame, warnaFrame, type Rancangan } from "@/lib/rancangan";
+import { bersambung, gambarFrame, warnaFrame, type Rancangan } from "@/lib/rancangan";
 import { useSesi } from "@/lib/sesi";
 import { daftarKustom } from "@/lib/simpanan";
 import { KanvasKecil } from "./kanvas-kecil";
@@ -54,10 +54,11 @@ export function TabFrame() {
   const [kustom, setKustom] = useState<FrameKustom[]>([]);
   useEffect(() => void daftarKustom().then(setKustom), []);
   const f = r.frame === "kustom" ? null : FRAME[r.frame];
+  const sambung = bersambung(r);
   return (
     <div className="grid gap-2 md:gap-6">
       <div className="-mx-4 flex snap-x scroll-px-4 [scrollbar-width:none] gap-2.5 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:gap-x-3.5 md:gap-y-4 md:overflow-visible md:px-0">
-        {kustom.map((k) => (
+        {(sambung ? [] : kustom).map((k) => (
           <Pilih
             key={k.id}
             nama={k.nama}
@@ -66,7 +67,7 @@ export function TabFrame() {
             r={{ ...r, frame: "kustom", kustom: k }}
           />
         ))}
-        {DAFTAR_FRAME.map((x) => (
+        {(sambung ? [FRAME.sebelahan] : DAFTAR_FRAME).map((x) => (
           <Pilih
             key={x.id}
             nama={x.nama}
@@ -75,17 +76,19 @@ export function TabFrame() {
             r={{ ...r, frame: x.id }}
           />
         ))}
-        <Link
-          href="/frame/buat?balik=hasil"
-          className="grid shrink-0 snap-start content-start justify-items-center gap-1 rounded-sm text-sm font-semibold"
-        >
-          <span
-            className={cn("grid w-18 place-items-center border-2 border-dashed border-arang p-1", TINGGI)}
+        {sambung ? null : (
+          <Link
+            href="/frame/buat?balik=hasil"
+            className="grid shrink-0 snap-start content-start justify-items-center gap-1 rounded-sm text-sm font-semibold"
           >
-            <Plus className="size-7" />
-          </span>
-          Bikin sendiri
-        </Link>
+            <span
+              className={cn("grid w-18 place-items-center border-2 border-dashed border-arang p-1", TINGGI)}
+            >
+              <Plus className="size-7" />
+            </span>
+            Bikin sendiri
+          </Link>
+        )}
       </div>
       <div className="flex min-h-10 items-center gap-2">
         {f ? (

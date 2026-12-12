@@ -72,6 +72,11 @@ export function gambarFrame(r: Bentuk): GambarFrame {
 export const jumlahFoto = (r: Pick<Rancangan, "frame" | "kustom">) =>
   r.frame === "kustom" ? (r.kustom ? Math.min(6, jumlahKustom(r.kustom)) : 4) : FRAME[r.frame].jumlah;
 
+export const MAKS_JEPRET = 4;
+export const perluFoto = (r: Pick<Rancangan, "frame" | "kustom" | "acara">) =>
+  r.acara ? Math.min(MAKS_JEPRET, jumlahFoto(r)) : MAKS_JEPRET;
+export const bersambung = (r: Pick<Rancangan, "frame">) => r.frame === "sebelahan";
+
 export const filterAktif = (r: Pick<Rancangan, "frame" | "filter">) =>
   cariFilter(r.filter ?? (r.frame === "kustom" ? "asli" : (cariFrame(r.frame)?.filter ?? "asli")));
 

@@ -6,7 +6,7 @@ import { AmbilGaleri } from "@/components/kamera/ambil-galeri";
 import { Geseran } from "@/components/ui/isian";
 import { kelasTombol, Tautan, Tombol } from "@/components/ui/tombol";
 import { cn } from "@/lib/kelas";
-import { jumlahFoto } from "@/lib/rancangan";
+import { bersambung, jumlahFoto } from "@/lib/rancangan";
 import { useSesi } from "@/lib/sesi";
 
 export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: number) => void }) {
@@ -14,6 +14,7 @@ export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: numb
   const { ubah, ubahFoto } = useSesi.getState();
   const f = r.foto[pilih];
   const pakai = jumlahFoto(r);
+  const sambung = bersambung(r);
   const tukar = (ke: number) => {
     const foto = r.foto.slice();
     [foto[pilih], foto[ke]] = [foto[ke], foto[pilih]];
@@ -58,10 +59,12 @@ export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: numb
         teks={`${f.geser.s.toFixed(1)} kali`}
       />
       <div className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-        <Tautan href={`/foto/kamera?ulang=${pilih}`} ragam="redup" ukuran="kecil">
-          <Camera />
-          Ulang
-        </Tautan>
+        {sambung ? null : (
+          <Tautan href={`/foto/kamera?ulang=${pilih}`} ragam="redup" ukuran="kecil">
+            <Camera />
+            Ulang
+          </Tautan>
+        )}
         <AmbilGaleri
           maks={1}
           ragam="redup"
@@ -76,24 +79,28 @@ export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: numb
           <FlipHorizontal2 />
           Balik
         </Tombol>
-        <button
-          type="button"
-          aria-label="Pindah ke depan"
-          disabled={pilih === 0}
-          onClick={() => tukar(pilih - 1)}
-          className={kelasTombol({ ragam: "redup", ukuran: "kecil" }, "px-3")}
-        >
-          <ArrowLeft />
-        </button>
-        <button
-          type="button"
-          aria-label="Pindah ke belakang"
-          disabled={pilih >= r.foto.length - 1}
-          onClick={() => tukar(pilih + 1)}
-          className={kelasTombol({ ragam: "redup", ukuran: "kecil" }, "px-3")}
-        >
-          <ArrowRight />
-        </button>
+        {sambung ? null : (
+          <>
+            <button
+              type="button"
+              aria-label="Pindah ke depan"
+              disabled={pilih === 0}
+              onClick={() => tukar(pilih - 1)}
+              className={kelasTombol({ ragam: "redup", ukuran: "kecil" }, "px-3")}
+            >
+              <ArrowLeft />
+            </button>
+            <button
+              type="button"
+              aria-label="Pindah ke belakang"
+              disabled={pilih >= r.foto.length - 1}
+              onClick={() => tukar(pilih + 1)}
+              className={kelasTombol({ ragam: "redup", ukuran: "kecil" }, "px-3")}
+            >
+              <ArrowRight />
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

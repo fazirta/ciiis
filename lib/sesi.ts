@@ -3,7 +3,7 @@ import { cariFrame, tanggalPanjang, type IdFrame } from "./frame";
 import type { FrameKustom } from "./kustom";
 import { lupakanSemua } from "./mesin/foto";
 import type { IdNaskah } from "./naskah";
-import { gambarFrame, rancanganAwal, type Foto, type Rancangan } from "./rancangan";
+import { bersambung, gambarFrame, rancanganAwal, type Foto, type Rancangan } from "./rancangan";
 import { bacaSesi, hapusSesi, tulisSesi } from "./simpanan";
 
 type Sesi = {
@@ -81,7 +81,7 @@ export const useSesi = create<Sesi>()((set, get) => ({
       kunciUbah: "",
       rancangan: {
         ...rancanganAwal(tanggalPanjang()),
-        frame: lama.frame,
+        frame: bersambung(lama) ? "polos" : lama.frame,
         kustom: lama.kustom,
         naskah: lama.naskah,
         tanda: lama.tanda,
@@ -106,7 +106,7 @@ let tunda: ReturnType<typeof setTimeout> | undefined;
 const tulis = () => {
   const { id, dibuat, rancangan, siap } = useSesi.getState();
   if (!siap) return;
-  if (rancangan.foto.length) void tulisSesi({ id, dibuat, rancangan });
+  if (rancangan.foto.length || rancangan.acara) void tulisSesi({ id, dibuat, rancangan });
   else void hapusSesi();
 };
 if (typeof window !== "undefined") {

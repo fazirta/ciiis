@@ -6,6 +6,7 @@ import {
   Download,
   GalleryVertical,
   Images,
+  Send,
   Shuffle,
   Sticker,
   Type,
@@ -14,10 +15,11 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Gambar } from "@/components/gambar";
+import { KirimAlbum } from "@/components/hajatan/kirim-album";
 import { kelasTombol, Tautan, Tombol } from "@/components/ui/tombol";
 import { DAFTAR_FRAME } from "@/lib/frame";
 import { cn } from "@/lib/kelas";
-import { jumlahFoto } from "@/lib/rancangan";
+import { bersambung, jumlahFoto } from "@/lib/rancangan";
 import { isiOrang } from "@/lib/seni/orang";
 import { useSesi } from "@/lib/sesi";
 import { derit } from "@/lib/suara";
@@ -39,6 +41,7 @@ const TAB = [
   { id: "foto", nama: "Foto", Ikon: Images },
 ] as const;
 type IdTab = (typeof TAB)[number]["id"];
+const TAB_ACARA: readonly IdTab[] = ["filter", "stiker", "foto"];
 
 const pilihAcak = <X,>(x: readonly X[]) => x[Math.floor(Math.random() * x.length)];
 
@@ -71,11 +74,11 @@ export function Meja() {
   const r = useSesi((s) => s.rancangan);
   const bisaUrung = useSesi((s) => s.lampau.length > 0);
   const { ubah, ubahFoto, urungkan, pilihFrame, pulihkan } = useSesi.getState();
-  const [tab, setTab] = useState<IdTab>("frame");
+  const [pilihTab, setTab] = useState<IdTab>();
   const [stiker, setStiker] = useState<string | null>(null);
   const [foto, setFoto] = useState(0);
   const tengah = useRef(0.5);
-  const [simpan, setSimpan] = useState(false);
+  const [lembar, setLembar] = useState<"simpan" | "album">();
   const [cetak, setCetak] = useState(() => kueri.has("baru"));
 
   useEffect(() => void pulihkan(), [pulihkan]);
@@ -100,6 +103,8 @@ export function Meja() {
   if (!siap) return <main className="fixed inset-0 bg-abu" />;
   if (!r.foto.length) return <Kosong />;
 
+  const { acara } = r;
+  const tab = pilihTab ?? (acara ? "filter" : "frame");
   const pilihFoto = Math.min(foto, r.foto.length - 1);
   const terpakai = pilihFoto < jumlahFoto(r);
   const acak = () => {
@@ -110,10 +115,15 @@ export function Meja() {
   return (
     <main className="fixed inset-0 grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-abu md:grid-cols-[minmax(0,1fr)_clamp(360px,34vw,460px)] md:grid-rows-[auto_minmax(0,1fr)]">
       <header className="flex h-14 items-center gap-1 px-2 md:col-span-2 md:h-18 md:px-5">
-        <Tautan href="/foto" ragam="polos" ukuran="ikon" aria-label="Kembali ke daftar naskah">
+        <Tautan
+          href={acara ? `/h/${acara.id}` : "/foto"}
+          ragam="polos"
+          ukuran="ikon"
+          aria-label={acara ? "Kembali ke halaman acara" : "Kembali ke daftar naskah"}
+        >
           <ArrowLeft />
         </Tautan>
-        <h1 className="hidden pl-2 text-2xl md:block">Strip kamu</h1>
+        <h1 className="hidden pl-2 text-2xl md:block">{acara?.nama ?? "Strip kamu"}</h1>
         <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
@@ -124,18 +134,34 @@ export function Meja() {
           >
             <Undo2 />
           </button>
-          <button
-            type="button"
-            aria-label="Acak frame dan warna"
-            onClick={acak}
-            className={kelasTombol({ ragam: "polos", ukuran: "ikon" }, "md:w-auto md:gap-2 md:px-4")}
+          {acara ? (
+            <button
+              type="button"
+              aria-label="Simpan ke HP"
+              onClick={() => setLembar("simpan")}
+              className={kelasTombol({ ragam: "polos", ukuran: "ikon" }, "md:w-auto md:gap-2 md:px-4")}
+            >
+              <Download />
+              <span className="hidden md:inline">Simpan</span>
+            </button>
+          ) : bersambung(r) ? null : (
+            <button
+              type="button"
+              aria-label="Acak frame dan warna"
+              onClick={acak}
+              className={kelasTombol({ ragam: "polos", ukuran: "ikon" }, "md:w-auto md:gap-2 md:px-4")}
+            >
+              <Shuffle />
+              <span className="hidden md:inline">Acak</span>
+            </button>
+          )}
+          <Tombol
+            ragam="kuning"
+            className="mr-1 ml-1 h-11 md:mr-0 md:h-12"
+            onClick={() => setLembar(acara ? "album" : "simpan")}
           >
-            <Shuffle />
-            <span className="hidden md:inline">Acak</span>
-          </button>
-          <Tombol ragam="kuning" className="mr-1 ml-1 h-11 md:mr-0 md:h-12" onClick={() => setSimpan(true)}>
-            <Download />
-            Simpan
+            {acara ? <Send /> : <Download />}
+            {acara ? "Kirim ke album" : "Simpan"}
           </Tombol>
         </div>
       </header>
@@ -197,7 +223,7 @@ export function Meja() {
           aria-label="Bagian yang dihias"
           className="flex border-t-2 border-abu md:order-1 md:border-t-0 md:border-b-2 md:px-3"
         >
-          {TAB.map(({ id, nama, Ikon }) => (
+          {TAB.filter((t) => !acara || TAB_ACARA.includes(t.id)).map(({ id, nama, Ikon }) => (
             <button
               key={id}
               type="button"
@@ -219,7 +245,14 @@ export function Meja() {
         </div>
       </section>
 
-      {simpan ? <LembarSimpan rancangan={r} tutup={() => setSimpan(false)} /> : null}
+      {lembar === "simpan" ? <LembarSimpan rancangan={r} tutup={() => setLembar(undefined)} /> : null}
+      {lembar === "album" && acara ? (
+        <KirimAlbum
+          rancangan={{ ...r, acara }}
+          tutup={() => setLembar(undefined)}
+          simpan={() => setLembar("simpan")}
+        />
+      ) : null}
     </main>
   );
 }

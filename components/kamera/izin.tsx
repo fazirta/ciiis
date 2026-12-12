@@ -65,7 +65,7 @@ export function Izin({
       .catch(() => kabari("Tidak bisa menyalin otomatis. Salin dari kolom alamat, ya."));
   return (
     <div className="flex max-w-105 flex-col items-center px-6 text-center text-balance">
-      <Gambar kotak="-60 -62 120 92" isi={muka(status)} className="hidup -mb-1 h-28 w-auto short:hidden" />
+      <Gambar kotak="-60 -62 120 92" isi={muka(status)} className="hidup mb-2 h-28 w-auto short:hidden" />
       <h1 className="text-[30px] md:text-4xl">{p.judul}</h1>
       <p className="mt-3 text-[17px] leading-snug opacity-85">
         {status === "ditolak" ? LANGKAH[s] : p.isi} {status === "diam" ? catatan : null}

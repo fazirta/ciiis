@@ -6,11 +6,9 @@ import { LayarKamera } from "@/components/kamera/layar-kamera";
 import { cariFrame } from "@/lib/frame";
 import { cariNaskah, NASKAH } from "@/lib/naskah";
 import { FRAME_NASKAH } from "@/lib/padanan";
-import { gambarFrame, type Foto } from "@/lib/rancangan";
+import { gambarFrame, perluFoto, type Foto } from "@/lib/rancangan";
 import { lebarAdegan } from "@/lib/seni/orang";
 import { useSesi } from "@/lib/sesi";
-
-export const JUMLAH = 4;
 
 export function KameraBilik() {
   const router = useRouter();
@@ -18,7 +16,8 @@ export function KameraBilik() {
   const sesi = useSesi();
   const r = sesi.rancangan;
   const ulang = kueri.get("ulang");
-  const hanya = ulang === null ? undefined : Math.min(JUMLAH - 1, Math.max(0, Number(ulang) || 0));
+  const jumlah = perluFoto(r);
+  const hanya = ulang === null ? undefined : Math.min(jumlah - 1, Math.max(0, Number(ulang) || 0));
   const minta = kueri.get("naskah") ?? kueri.get("frame");
   const sudah = useRef<string | null>(null);
 
@@ -50,10 +49,10 @@ export function KameraBilik() {
   if (!sesi.siap) return <main className="fixed inset-0 bg-tinta" />;
   return (
     <LayarKamera
-      judul={naskah?.nama ?? "Gaya bebas"}
-      tutup={hanya === undefined ? "/foto" : "/foto/hasil"}
+      judul={r.acara?.nama ?? naskah?.nama ?? "Gaya bebas"}
+      tutup={hanya !== undefined ? "/foto/hasil" : r.acara ? `/h/${r.acara.id}` : "/foto"}
       foto={r.foto}
-      jumlah={JUMLAH}
+      jumlah={jumlah}
       hanya={hanya}
       bidang={bidang}
       arahan={(i) => naskah?.adegan[i].arahan ?? `Foto ${i + 1}, gaya bebas.`}
@@ -64,7 +63,7 @@ export function KameraBilik() {
       }}
       adegan={(i) => (r.naskah ? { naskah: r.naskah, i } : null)}
       sakelarAdegan={naskah ? { aktif: r.adegan, ubah: (adegan) => sesi.ubah({ adegan }) } : undefined}
-      catatan="Fotonya tetap di HP-mu."
+      catatan={r.acara ? "Fotonya baru masuk album kalau kamu kirim." : "Fotonya tetap di HP-mu."}
       simpan={simpan}
       selesai={() => router.push(hanya === undefined ? "/foto/hasil?baru" : "/foto/hasil")}
     />
