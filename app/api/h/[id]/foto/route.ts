@@ -8,6 +8,6 @@ export const GET = jalur<Ctx>(async (req, ctx) =>
 );
 
 export const POST = jalur<Ctx>(async (req, ctx) => {
-  batasi(req, "h-foto", 60, 3600);
+  batasi(req, "h-foto", 300, 3600);
   return terimaStrip((await ctx.params).id, await isi(req, UnggahStrip));
 });

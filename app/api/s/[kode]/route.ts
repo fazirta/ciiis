@@ -15,7 +15,7 @@ export const GET = jalur<Ctx>(async (req, ctx) => {
 });
 
 export const POST = jalur<Ctx>(async (req, ctx) => {
-  batasi(req, "s-balas", 40, 3600);
+  batasi(req, "s-balas", 120, 3600);
   const { kode } = await buka(req, ctx);
   const { ukuran } = await isi(req, z.object({ ukuran: Ukuran }));
   return { unggah: await balasSebelahan(kode, ukuran) };

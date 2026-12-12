@@ -36,6 +36,11 @@ export type IsiKartu = {
   keterangan: string;
   kertas: string;
   teks: string;
+  jumlah: number;
+};
+const KALI: Record<number, string> = {
+  1: "Pindai, lalu pasang gaya.",
+  3: "Pindai, lalu ganti gaya tiga kali.",
 };
 export const UKURAN_KARTU = { w: 420, h: 592 } as const;
 
@@ -65,7 +70,7 @@ export function kartuMeja(k: IsiKartu) {
       .join("") +
     `<rect x="${(w - sisi) / 2}" y="${yQr}" width="${sisi}" height="${sisi}" fill="#fff"/>` +
     qr(k.tautan, (w - sisi) / 2 + 20, yQr + 20, sisi - 40) +
-    T(w / 2, yQr + sisi + 34, "Pindai, lalu ganti gaya empat kali.", 18, {
+    T(w / 2, yQr + sisi + 34, KALI[k.jumlah] ?? "Pindai, lalu ganti gaya empat kali.", 18, {
       w: 700,
       c: k.teks,
       maks: w - 44,

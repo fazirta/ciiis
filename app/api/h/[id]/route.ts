@@ -1,12 +1,12 @@
 import { isi, jalur } from "@/lib/server/api";
-import { acaraPengelola, hapusAcara, UbahAcara, ubahAcara } from "@/lib/server/hajatan";
+import { acaraPengelola, hapusAcara, kunciLayar, UbahAcara, ubahAcara } from "@/lib/server/hajatan";
 
 type Ctx = RouteContext<"/api/h/[id]">;
 const kunci = (req: Request) => req.headers.get("x-kunci");
 
 export const GET = jalur<Ctx>(async (req, ctx) => {
   const { sidik: _, ...acara } = await acaraPengelola((await ctx.params).id, kunci(req));
-  return acara;
+  return { acara, layar: kunciLayar(acara.id) };
 });
 
 export const PATCH = jalur<Ctx>(async (req, ctx) =>

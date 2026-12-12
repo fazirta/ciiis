@@ -124,10 +124,14 @@ async function catatanStrip(acara: string, strip = "") {
   return (await gudangWajib().daftar(`h/${acara}/c/${strip}`)).map((b) => urai(b.kunci));
 }
 
+export const kunciLayar = (id: string) => cap("layar", id);
+
 export async function daftarStrip(id: string, kunci: string | null): Promise<StripAcara[]> {
   const a = await wajib(id);
   const tuan = pengelola(a, kunci);
-  if (!tuan && !a.albumTamu) throw new Tolak(403, "Album acara ini cuma bisa dilihat tuan rumahnya.");
+  const layar = !!kunci && samaKah(kunci, kunciLayar(id));
+  if (!tuan && !layar && !a.albumTamu)
+    throw new Tolak(403, "Album acara ini cuma bisa dilihat tuan rumahnya.");
   const g = gudangWajib();
   const semua = (await catatanStrip(id)).filter((c) => tuan || !c.catatan.x);
   const jadi = await Promise.all(
