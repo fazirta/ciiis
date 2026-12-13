@@ -12,6 +12,7 @@ export function Meja() {
     keterangan: "Bandung, 12 Juni 2027",
     kertas: "#FFC414",
     teks: "#141414",
+    jumlah: 3,
   });
   return (
     <section className="overflow-hidden bg-marun text-gading">

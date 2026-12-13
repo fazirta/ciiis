@@ -16,24 +16,28 @@ const MENU = [
   { ke: "/riwayat", nama: "Fotoku" },
 ] as const;
 
-export function Kepala({ nada = "putih" }: { nada?: "putih" | "latar" }) {
+export function Kepala({ nada = "putih" }: { nada?: "putih" | "latar" | "marun" }) {
   const [buka, setBuka] = useState(false);
   const jalur = usePathname();
-  const latar = nada === "latar";
+  const latar = nada !== "putih";
   return (
     <header
       className={cn(
         "z-30 w-full pt-[env(safe-area-inset-top)]",
         latar ? "absolute inset-x-0 top-0 text-white" : "bg-white text-tinta",
+        nada === "marun" && "text-gading",
       )}
     >
       <div className="mx-auto flex h-18 max-w-360 items-center gap-2 px-5 md:h-22 md:px-10">
         <Link href="/" aria-label="Ciiis, ke beranda" className="-ml-1 rounded-sm p-1">
-          <Logo className="h-10 md:h-12" />
+          <Logo muka={nada === "marun" ? "var(--color-marun)" : undefined} className="h-10 md:h-12" />
         </Link>
         <nav
           aria-label="Menu utama"
-          className={cn("ml-auto hidden items-center gap-1 md:flex", latar && "text-pada-seberang")}
+          className={cn(
+            "ml-auto hidden items-center gap-1 md:flex",
+            nada === "latar" && "text-pada-seberang",
+          )}
         >
           {MENU.map((m) => (
             <Link
