@@ -68,7 +68,7 @@ const TANYA = [
 export default function Page() {
   return (
     <>
-      <Kepala nada="latar" />
+      <Kepala nada="belah" />
       <main>
         <section className="relative flex min-h-svh flex-col overflow-hidden bg-latar pt-18 text-white md:h-svh md:max-h-240 md:min-h-160 md:pt-22">
           <div className="relative z-10 px-5 pt-3 md:pointer-events-none md:px-10 md:pt-[4svh] md:*:pointer-events-auto">

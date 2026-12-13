@@ -55,7 +55,7 @@ export default function Page() {
   const situs = ALAMAT.replace(/^https?:\/\//, "");
   return (
     <>
-      <Kepala nada="latar" />
+      <Kepala nada="belah" />
       <main>
         <section className="relative flex flex-col overflow-hidden bg-latar pt-18 text-white md:h-svh md:max-h-240 md:min-h-160 md:pt-22">
           <span aria-hidden className="absolute inset-y-0 right-0 w-1/2 bg-seberang" />
