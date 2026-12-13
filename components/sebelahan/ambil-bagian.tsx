@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { FotoKecil } from "@/components/foto-kecil";
 import { AdeganSvg } from "@/components/gambar";
@@ -144,6 +145,12 @@ export function AmbilBagian({
         <Tombol ragam="kuning" ukuran="besar" sibuk={maju !== null} onClick={() => void lanjut()}>
           {maju !== null ? `Mengirim ${Math.round(maju * 100)}%` : sisi ? "Sambungkan" : "Kirim ke dia"}
         </Tombol>
+        <p className="text-sm leading-snug text-arang">
+          Fotonya dikunci dulu di HP-mu, lalu dititip di server kami di luar Indonesia paling lama 24 jam.{" "}
+          <Link href="/privasi#sebelahan" target="_blank" className="font-bold underline underline-offset-3">
+            Selengkapnya
+          </Link>
+        </p>
       </section>
     </main>
   );

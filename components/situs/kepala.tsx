@@ -16,7 +16,7 @@ const MENU = [
   { ke: "/riwayat", nama: "Fotoku" },
 ] as const;
 
-export function Kepala({ nada = "putih" }: { nada?: "putih" | "latar" | "marun" }) {
+export function Kepala({ nada = "putih" }: { nada?: "putih" | "belah" | "latar" | "marun" }) {
   const [buka, setBuka] = useState(false);
   const jalur = usePathname();
   const latar = nada !== "putih";
@@ -36,7 +36,8 @@ export function Kepala({ nada = "putih" }: { nada?: "putih" | "latar" | "marun" 
           aria-label="Menu utama"
           className={cn(
             "ml-auto hidden items-center gap-1 md:flex",
-            nada === "latar" && "text-pada-seberang",
+            nada === "belah" && "text-pada-seberang",
+            nada === "latar" && "text-pada-latar",
           )}
         >
           {MENU.map((m) => (
