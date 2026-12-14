@@ -188,7 +188,7 @@ function GambarStiker({ isi }: { isi: string }) {
     <Gambar
       kotak="-52 -52 104 104"
       isi={isi}
-      className="size-18 md:size-22"
+      className="size-18 max-w-full md:size-22"
       ref={(el) => {
         if (!el) return;
         const b = el.getBBox();

@@ -92,7 +92,7 @@ export function FormulirAcara({
             onChange={(e) => setKeterangan(e.target.value)}
           />
         </div>
-        <fieldset className="mt-9">
+        <fieldset className="mt-9 min-w-0">
           <legend className="font-judul text-2xl font-extrabold tracking-tight">Framenya</legend>
           <div className="-mx-5 mt-3 flex snap-x scroll-px-5 [scrollbar-width:none] gap-4 overflow-x-auto px-5 pt-1 pb-2 md:mx-0 md:flex-wrap md:gap-x-5 md:gap-y-5 md:overflow-visible md:px-0">
             {FRAME_ACARA.map((id) => {

@@ -60,7 +60,7 @@ function Warna({
   pilihan?: readonly string[];
 }) {
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="mb-2 text-[15px] font-bold">{label}</legend>
       <div className="flex flex-wrap gap-2.5">
         {pilihan.map((w) => (

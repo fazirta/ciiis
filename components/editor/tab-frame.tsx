@@ -90,7 +90,7 @@ export function TabFrame() {
           </Link>
         )}
       </div>
-      <div className="flex min-h-10 items-center gap-2">
+      <div className="-mx-4 -my-1 flex min-h-12 [scrollbar-width:none] items-center gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         {f ? (
           f.warna.length > 1 &&
           f.warna.map((w) => (

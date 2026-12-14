@@ -75,7 +75,7 @@ export default function Page() {
             Fotonya gantian, jadinya barengan.
           </h2>
           <ol className="mt-10 grid gap-14 md:mt-16 md:grid-cols-3 md:gap-10">
-            <li className="flex flex-col">
+            <li className="flex min-w-0 flex-col">
               <div className="grid aspect-4/3 justify-items-center overflow-hidden bg-abu pt-7 md:aspect-square md:pt-10">
                 <div className="flex h-0 w-[80%]">
                   <Gambar kotak="0 0 200 600" isi={separuh.isi} className="block h-auto w-1/2 self-start" />
@@ -88,7 +88,7 @@ export default function Page() {
                 pas di garis sambungan.
               </p>
             </li>
-            <li className="flex flex-col">
+            <li className="flex min-w-0 flex-col">
               <div className="grid aspect-4/3 content-center gap-2.5 overflow-hidden bg-abu px-7 md:aspect-square md:px-10">
                 <div className="ml-auto max-w-72 rounded-lg rounded-tr-none bg-[#d5f7ce] px-4 py-3 text-[17px] leading-snug">
                   Fotoku sudah di sebelah kiri. Sekarang giliranmu di kanan, ya.
@@ -104,7 +104,7 @@ export default function Page() {
                 cuma ada di tautan itu.
               </p>
             </li>
-            <li className="flex flex-col">
+            <li className="flex min-w-0 flex-col">
               <div className="grid aspect-4/3 justify-items-center overflow-hidden bg-abu pt-7 md:aspect-square md:pt-10">
                 <div className="h-0 w-[80%]">
                   <Gambar

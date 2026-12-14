@@ -75,7 +75,7 @@ export function Panggung() {
   return (
     <div className="relative mt-7 flex flex-1 flex-col justify-end pt-1 md:absolute md:inset-0 md:mt-0">
       <span aria-hidden className="absolute inset-y-0 right-0 w-1/2 bg-seberang md:w-[43%]" />
-      <ol aria-hidden className="relative mx-5 mb-4 grid grid-cols-4 gap-1.5 bg-white p-1.5 md:hidden">
+      <ol aria-hidden className="relative mx-5 mb-8 grid grid-cols-4 gap-1.5 bg-white p-1.5 md:hidden">
         {[0, 1, 2, 3].map((i) => (
           <li key={i} className="aspect-[176/120] overflow-hidden bg-abu">
             {i < jumlah ? <Jepretan id={id} ke={i} /> : null}
@@ -86,7 +86,7 @@ export function Panggung() {
       <div className="relative mx-auto w-full max-w-140 md:absolute md:bottom-0 md:left-[57%] md:w-[52vw] md:max-w-[min(860px,96svh)] md:-translate-x-1/2">
         <p
           aria-live="polite"
-          className="absolute -top-1 left-1/2 z-10 -translate-x-1/2 rounded-full bg-kuning px-5 py-2 text-center font-judul text-lg leading-tight font-extrabold whitespace-nowrap text-tinta md:-top-5 md:px-7 md:py-3 md:text-2xl"
+          className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-kuning px-5 py-2 text-center font-judul text-lg leading-tight font-extrabold whitespace-nowrap text-tinta md:-top-5 md:px-7 md:py-3 md:text-2xl"
         >
           {usai ? "Selesai. Gampang, kan?" : adegan.arahan}
         </p>
