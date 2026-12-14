@@ -2,6 +2,7 @@
 
 @custom-variant tidur (@media (min-aspect-ratio: 1/1));
 @custom-variant short (@media (max-height: 520px));
+@custom-variant lapang (@container (min-height: 150px));
 
 @theme {
   --color-*: initial;

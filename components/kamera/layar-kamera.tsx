@@ -225,13 +225,18 @@ export function LayarKamera(p: Props) {
         {status === "nyala" ? (
           <div
             aria-live="assertive"
-            className="grid min-h-19 flex-1 place-items-center px-5 py-2 text-center tidur:min-h-0 tidur:flex-none tidur:py-3"
+            className="[container-type:size] grid min-h-19 flex-1 place-items-center px-5 text-center tidur:[container-type:normal] tidur:min-h-0 tidur:flex-none tidur:py-3"
           >
-            <div className="grid justify-items-center gap-2.5 tidur:flex tidur:items-center tidur:gap-4">
+            <div
+              className={cn(
+                "flex items-center gap-4",
+                fase === "hitung" && "tidur:flex-row tidur:gap-4 lapang:flex-col lapang:gap-2.5",
+              )}
+            >
               {fase === "hitung" ? (
                 <span
                   key={angka}
-                  className="grid size-[min(24vw,14svh)] animate-[pop_.3s_var(--ease-pantul)] place-items-center rounded-full bg-kuning font-judul text-[min(18vw,10.5svh)] leading-none font-black text-tinta tabular-nums tidur:size-[clamp(40px,10vh,92px)] tidur:text-[clamp(30px,7.6vh,70px)]"
+                  className="grid size-[min(20vw,80cqh)] shrink-0 animate-[pop_.3s_var(--ease-pantul)] place-items-center rounded-full bg-kuning font-judul text-[min(15vw,60cqh)] leading-none font-black text-tinta tabular-nums tidur:size-[clamp(40px,10vh,92px)] tidur:text-[clamp(30px,7.6vh,70px)] lapang:size-[min(24vw,14svh)] lapang:text-[min(18vw,10.5svh)]"
                 >
                   {angka}
                 </span>
@@ -240,7 +245,9 @@ export function LayarKamera(p: Props) {
                 key={`arahan-${ke}-${fase === "aba"}`}
                 className={cn(
                   "font-judul leading-[1.02] font-extrabold tracking-tight text-balance tidur:text-[clamp(22px,5.6vh,54px)]",
-                  fase === "hitung" ? "text-[min(6.4vw,30px)]" : "text-[min(8.4vw,40px)]",
+                  fase === "hitung"
+                    ? "text-left text-[min(6.6vw,30px,36cqh)] lapang:text-center"
+                    : "text-[min(8.4vw,40px,36cqh)]",
                   lampu ? "text-tinta" : "text-kuning",
                   fase === "aba" && "animate-[pop_.35s_var(--ease-pantul)]",
                 )}
@@ -358,8 +365,8 @@ export function LayarKamera(p: Props) {
       </div>
 
       {status === "nyala" ? (
-        <div className="flex shrink-0 flex-col gap-4 px-4 pt-4 tidur:row-start-2 tidur:min-h-0 tidur:justify-center tidur:px-0 tidur:pt-0 tidur:pb-3">
-          <ol className="mx-auto flex w-full max-w-90 gap-1.5 tidur:grid tidur:max-w-46 tidur:grid-cols-1 short:tidur:max-w-40 short:tidur:grid-cols-2">
+        <div className="flex shrink-0 flex-col gap-4 px-4 pt-4 tidur:row-start-2 tidur:min-h-0 tidur:justify-center tidur:px-0 tidur:pt-0 tidur:pb-3 short:tidur:gap-3">
+          <ol className="mx-auto flex w-full max-w-90 gap-1.5 tidur:grid tidur:max-w-46 tidur:grid-cols-1 short:tidur:max-w-32 short:tidur:grid-cols-2">
             {Array.from({ length: p.jumlah }, (_, i) => {
               const f = p.foto[i];
               const b = p.bidang(i);
