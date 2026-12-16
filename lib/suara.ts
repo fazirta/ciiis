@@ -3,7 +3,7 @@ let ctx: AudioContext | null = null;
 export function bangunkanSuara() {
   try {
     ctx ??= new AudioContext();
-    if (ctx.state !== "running") void ctx.resume();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
   } catch {
     ctx = null;
   }

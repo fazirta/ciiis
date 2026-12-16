@@ -12,7 +12,7 @@ function Isi() {
       key={t.id}
       toast={t}
       swipeDirection={["up", "down"]}
-      className="pointer-events-auto mx-auto w-fit max-w-full rounded-lg bg-tinta px-5 py-3 text-center text-[15px] font-semibold text-white transition-[translate,opacity] duration-250 ease-keluar data-ending-style:-translate-y-4 data-ending-style:opacity-0 data-starting-style:-translate-y-4 data-starting-style:opacity-0"
+      className="pointer-events-auto mx-auto w-fit max-w-full rounded-lg bg-tinta px-5 py-3 text-center text-[15px] font-semibold text-white transition-[translate,opacity] duration-250 ease-keluar data-ending-style:-translate-y-4 data-ending-style:opacity-0 data-limited:hidden data-starting-style:-translate-y-4 data-starting-style:opacity-0"
     >
       <Toast.Description />
     </Toast.Root>
