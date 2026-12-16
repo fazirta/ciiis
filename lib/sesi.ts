@@ -13,6 +13,7 @@ type Sesi = {
   rancangan: Rancangan;
   lampau: Rancangan[];
   kunciUbah: string;
+  waktuUbah: number;
   ubah: (patch: Partial<Rancangan>, kunci?: string) => void;
   ubahFoto: (id: string, patch: Partial<Foto>, kunci?: string) => void;
   urungkan: () => void;
@@ -27,6 +28,7 @@ type Sesi = {
 
 const idBaru = () => crypto.randomUUID();
 const BATAS_LAMPAU = 40;
+const JEDA_UBAH = 600;
 
 function ikutFrame(lama: Rancangan, patch: Partial<Rancangan>): Partial<Rancangan> {
   if (!lama.stiker.length) return patch;
@@ -47,13 +49,19 @@ export const useSesi = create<Sesi>()((set, get) => ({
   rancangan: rancanganAwal(""),
   lampau: [],
   kunciUbah: "",
+  waktuUbah: 0,
 
   ubah: (patch, kunci = "") =>
-    set((s) => ({
-      rancangan: { ...s.rancangan, ...patch },
-      lampau: kunci && kunci === s.kunciUbah ? s.lampau : [...s.lampau.slice(1 - BATAS_LAMPAU), s.rancangan],
-      kunciUbah: kunci,
-    })),
+    set((s) => {
+      const kini = Date.now();
+      const lanjutan = kunci && kunci === s.kunciUbah && kini - s.waktuUbah < JEDA_UBAH;
+      return {
+        rancangan: { ...s.rancangan, ...patch },
+        lampau: lanjutan ? s.lampau : [...s.lampau.slice(1 - BATAS_LAMPAU), s.rancangan],
+        kunciUbah: kunci,
+        waktuUbah: kini,
+      };
+    }),
   ubahFoto: (id, patch, kunci) =>
     get().ubah({ foto: get().rancangan.foto.map((f) => (f.id === id ? { ...f, ...patch } : f)) }, kunci),
   urungkan: () =>

@@ -50,13 +50,14 @@ export function LapisanStiker({
   };
   const turun = (e: PointerEvent, s: Stiker | null, pegangan = false) => {
     if (!aktif) return;
+    const dipegang = jari.current.size ? stiker.find((x) => x.id === awal.current?.s.id) : null;
+    const sasaran = dipegang ?? s;
+    if (!sasaran) return setPilih(null);
     e.stopPropagation();
     svg.current?.setPointerCapture(e.pointerId);
     jari.current.set(e.pointerId, keUnit(e));
-    const sasaran = s ?? (jari.current.size > 1 ? (stiker.find((x) => x.id === pilih) ?? null) : null);
-    if (!sasaran) return setPilih(null);
-    if (s) setPilih(s.id);
-    mulai(sasaran, pegangan);
+    setPilih(sasaran.id);
+    mulai(sasaran, pegangan && !dipegang);
   };
   const gerak = (e: PointerEvent) => {
     if (!jari.current.has(e.pointerId)) return;
@@ -124,34 +125,39 @@ export function LapisanStiker({
       ref={svg}
       viewBox={`0 0 ${g.w} ${g.h}`}
       className={
-        aktif ? "absolute inset-0 size-full touch-none" : "pointer-events-none absolute inset-0 size-full"
+        aktif
+          ? "absolute inset-0 size-full touch-none overflow-visible"
+          : "pointer-events-none absolute inset-0 size-full"
       }
       onPointerDown={(e) => turun(e, null)}
       onPointerMove={gerak}
       onPointerUp={naik}
       onPointerCancel={naik}
     >
-      {stiker.map((s) => (
-        <g
-          key={s.id}
-          tabIndex={aktif ? 0 : -1}
-          role="button"
-          aria-label={s.teks ? `Teks ${s.teks}` : `Stiker ${s.jenis}`}
-          transform={`translate(${s.x} ${s.y}) rotate(${s.r}) scale(${s.balik ? -s.s : s.s} ${s.s})`}
-          onPointerDown={(e) => turun(e, s)}
-          onKeyDown={(e) => tombol(e, s)}
-          className="cursor-grab outline-none active:cursor-grabbing"
-        >
-          <g ref={(el) => catat(s.id, el)} dangerouslySetInnerHTML={{ __html: gambarStiker(s) }} />
-          <rect
-            x={(ukur[s.id]?.x ?? -20) - 3}
-            y={(ukur[s.id]?.y ?? -20) - 3}
-            width={(ukur[s.id]?.w ?? 40) + 6}
-            height={(ukur[s.id]?.h ?? 40) + 6}
-            fill="transparent"
-          />
-        </g>
-      ))}
+      {aktif ? <rect x={-3 * g.w} y={-3 * g.h} width={7 * g.w} height={7 * g.h} fill="transparent" /> : null}
+      <svg width={g.w} height={g.h}>
+        {stiker.map((s) => (
+          <g
+            key={s.id}
+            tabIndex={aktif ? 0 : -1}
+            role="button"
+            aria-label={s.teks ? `Teks ${s.teks}` : `Stiker ${s.jenis}`}
+            transform={`translate(${s.x} ${s.y}) rotate(${s.r}) scale(${s.balik ? -s.s : s.s} ${s.s})`}
+            onPointerDown={(e) => turun(e, s)}
+            onKeyDown={(e) => tombol(e, s)}
+            className="cursor-grab outline-none active:cursor-grabbing"
+          >
+            <g ref={(el) => catat(s.id, el)} dangerouslySetInnerHTML={{ __html: gambarStiker(s) }} />
+            <rect
+              x={(ukur[s.id]?.x ?? -20) - 3}
+              y={(ukur[s.id]?.y ?? -20) - 3}
+              width={(ukur[s.id]?.w ?? 40) + 6}
+              height={(ukur[s.id]?.h ?? 40) + 6}
+              fill="transparent"
+            />
+          </g>
+        ))}
+      </svg>
       {terpilih && u ? (
         <g transform={`translate(${terpilih.x} ${terpilih.y}) rotate(${terpilih.r})`}>
           <rect

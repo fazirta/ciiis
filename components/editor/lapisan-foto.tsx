@@ -43,6 +43,7 @@ export function LapisanFoto({
   const wadah = useRef<HTMLDivElement>(null);
   const jari = useRef(new Map<number, { x: number; y: number }>());
   const awal = useRef<{ geser: Geser; x: number; y: number; jarak: number } | null>(null);
+  const dipegang = useRef<Slot | null>(null);
   const roda = useRef<(e: WheelEvent) => void>(() => {});
 
   const pegang = (i: number) => {
@@ -54,30 +55,31 @@ export function LapisanFoto({
       jarak: t[1] ? Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y) || 1 : 1,
     };
   };
-  const turun = (e: PointerEvent<HTMLButtonElement>, i: number) => {
-    if (!foto[i]) return;
-    if (i !== pilih) {
-      jari.current.clear();
-      setPilih(i);
-    }
-    e.currentTarget.setPointerCapture(e.pointerId);
+  const turun = (e: PointerEvent, slot: Slot | null) => {
+    e.stopPropagation();
+    const s = jari.current.size ? dipegang.current : slot;
+    if (!s || !foto[s.foto]) return;
+    dipegang.current = s;
+    if (s.foto !== pilih) setPilih(s.foto);
+    wadah.current?.setPointerCapture(e.pointerId);
     jari.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    pegang(i);
+    pegang(s.foto);
   };
-  const gerak = (e: PointerEvent, i: number, s: Slot) => {
+  const gerak = (e: PointerEvent) => {
     const a = awal.current;
-    if (!a || !jari.current.has(e.pointerId)) return;
+    const s = dipegang.current;
+    if (!a || !s || !jari.current.has(e.pointerId)) return;
     jari.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const t = Array.from(jari.current.values());
     const x = t.reduce((j, b) => j + b.x, 0) / t.length;
     const y = t.reduce((j, b) => j + b.y, 0) / t.length;
     const besar = t[1] ? Math.hypot(t[0].x - t[1].x, t[0].y - t[1].y) / a.jarak : 1;
     const dasar = { ...a.geser, s: jepit(a.geser.s * besar, 1, 3) };
-    ubah(i, geserFoto(foto[i], s, dasar, (x - a.x) / skala, (y - a.y) / skala));
+    ubah(s.foto, geserFoto(foto[s.foto], s, dasar, (x - a.x) / skala, (y - a.y) / skala));
   };
-  const naik = (e: PointerEvent, i: number) => {
-    jari.current.delete(e.pointerId);
-    if (jari.current.size) pegang(i);
+  const naik = (e: PointerEvent) => {
+    if (!jari.current.delete(e.pointerId)) return;
+    if (jari.current.size && dipegang.current) pegang(dipegang.current.foto);
     else awal.current = null;
   };
 
@@ -97,17 +99,23 @@ export function LapisanFoto({
   }, []);
 
   return (
-    <div ref={wadah} className="absolute inset-0">
+    <div
+      ref={wadah}
+      onPointerDown={(e) => turun(e, null)}
+      onPointerMove={gerak}
+      onPointerUp={naik}
+      onPointerCancel={naik}
+      className="absolute inset-0"
+    >
+      <span className="absolute -inset-[100vmax] touch-none" />
       {g.slot.map((s, n) => (
         <button
           key={n}
           type="button"
           aria-label={`Pilih foto ${s.foto + 1}`}
           aria-pressed={s.foto === pilih}
-          onPointerDown={(e) => turun(e, s.foto)}
-          onPointerMove={(e) => gerak(e, s.foto, s)}
-          onPointerUp={(e) => naik(e, s.foto)}
-          onPointerCancel={(e) => naik(e, s.foto)}
+          onPointerDown={(e) => turun(e, s)}
+          onClick={() => foto[s.foto] && setPilih(s.foto)}
           className={cn(
             "absolute cursor-grab touch-none active:cursor-grabbing",
             s.foto === pilih && "outline-3 outline-offset-2 outline-kuning",
