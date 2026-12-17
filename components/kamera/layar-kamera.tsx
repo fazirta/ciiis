@@ -196,9 +196,9 @@ export function LayarKamera(p: Props) {
               type="button"
               disabled={fase !== "siap"}
               onClick={() => atur.ubah({ hitung: DURASI[(DURASI.indexOf(atur.hitung) + 1) % DURASI.length] })}
-              aria-label={`Hitung mundur ${atur.hitung} detik, ketuk untuk ganti`}
               className={kelasTombol({ ragam: "polos", ukuran: "kecil" }, "px-3 tabular-nums")}
             >
+              <span className="sr-only">Hitung mundur </span>
               {atur.hitung} dtk
             </button>
             <button

@@ -24,11 +24,10 @@ export function DaftarStrip({
               type="button"
               onClick={() => pilih(s)}
               className="group block w-full rounded-sm text-left"
-              aria-label={`Buka strip ${s.nama || "tanpa nama"}`}
             >
               <img
                 src={s.kecil}
-                alt=""
+                alt={s.nama ? "Buka strip" : "Buka strip tanpa nama"}
                 width={s.w}
                 height={s.h}
                 loading="lazy"

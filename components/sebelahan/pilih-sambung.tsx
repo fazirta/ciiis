@@ -53,7 +53,6 @@ export function PilihSambung() {
     <div className="relative mt-5 flex flex-1 flex-col justify-end md:mt-0">
       <button
         type="button"
-        aria-label="Lihat adegan berikutnya"
         onClick={() => setLangkah((l) => (l === URUTAN.length - 1 ? 2 : l + 1))}
         className="relative mx-auto block w-full max-w-140 pt-8 md:w-[min(100%,118svh)] md:max-w-275 md:pt-4"
       >
@@ -65,6 +64,7 @@ export function PilihSambung() {
             <Aba teks={kanan} className="left-3/4 w-max max-w-[44%]" />
           </>
         )}
+        <span className="sr-only">Lihat adegan berikutnya</span>
         <svg
           viewBox={`${-W} 0 ${W * 2} ${H}`}
           aria-hidden

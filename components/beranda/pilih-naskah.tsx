@@ -24,7 +24,7 @@ export function PilihNaskah() {
             aria-selected={x.id === id}
             aria-controls="panel-naskah"
             onClick={() => setId(x.id)}
-            className="shrink-0 snap-start py-1 text-tinta/45 decoration-kuning decoration-[6px] underline-offset-8 transition-colors hover:text-tinta aria-selected:text-tinta aria-selected:underline"
+            className="shrink-0 snap-start py-1 text-tinta/55 decoration-kuning decoration-[6px] underline-offset-8 transition-colors hover:text-tinta aria-selected:text-tinta aria-selected:underline"
           >
             {x.nama}
           </button>
