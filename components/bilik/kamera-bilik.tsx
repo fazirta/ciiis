@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { KameraTunggu } from "@/components/kamera/ajakan";
 import { LayarKamera } from "@/components/kamera/layar-kamera";
 import { cariFrame } from "@/lib/frame";
 import { cariNaskah, NASKAH } from "@/lib/naskah";
@@ -46,7 +47,7 @@ export function KameraBilik() {
     useSesi.getState().isiFoto(foto);
   };
 
-  if (!sesi.siap) return <main className="fixed inset-0 bg-tinta" />;
+  if (!sesi.siap) return <KameraTunggu />;
   return (
     <LayarKamera
       judul={r.acara?.nama ?? naskah?.nama ?? "Gaya bebas"}

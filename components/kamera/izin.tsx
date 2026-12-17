@@ -2,11 +2,10 @@
 
 import { Copy, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
-import { Gambar } from "@/components/gambar";
 import { kabari } from "@/components/ui/kabar";
 import { kelasTombol, Tombol } from "@/components/ui/tombol";
 import { dalamAplikasi, sistem, tautanPeramban } from "@/lib/peramban";
-import { isiOrang } from "@/lib/seni/orang";
+import { AJAKAN, Ajakan } from "./ajakan";
 import type { StatusKamera } from "./use-kamera";
 
 const LANGKAH = {
@@ -16,7 +15,7 @@ const LANGKAH = {
 };
 
 const PESAN: Record<Exclude<StatusKamera, "nyala">, { judul: string; isi: string }> = {
-  diam: { judul: "Kami butuh kameramu sebentar.", isi: "Pilih Izinkan kalau browsernya bertanya." },
+  diam: AJAKAN,
   meminta: { judul: "Pilih Izinkan, ya.", isi: "Kotaknya biasanya muncul di atas atau di tengah layar." },
   ditolak: { judul: "Kameranya masih tertutup.", isi: "" },
   kosong: {
@@ -33,15 +32,6 @@ const PESAN: Record<Exclude<StatusKamera, "nyala">, { judul: string; isi: string
     isi: "Coba buka di Chrome atau Safari versi terbaru.",
   },
 };
-
-const muka = (status: StatusKamera) =>
-  isiOrang({
-    gaya: "pendek",
-    kacamata: true,
-    baju: "#FFC414",
-    muka: status === "diam" || status === "meminta" ? "senyum" : "lemes",
-    tangan: status === "diam" ? "peace" : undefined,
-  });
 
 export function Izin({
   status,
@@ -64,12 +54,16 @@ export function Izin({
       .then(() => kabari("Tautannya tersalin. Tempel di browser, ya."))
       .catch(() => kabari("Tidak bisa menyalin otomatis. Salin dari kolom alamat, ya."));
   return (
-    <div className="flex max-w-105 flex-col items-center px-6 text-center text-balance">
-      <Gambar kotak="-60 -62 120 92" isi={muka(status)} className="hidup mb-2 h-28 w-auto short:hidden" />
-      <h1 className="text-[30px] md:text-4xl">{p.judul}</h1>
-      <p className="mt-3 text-[17px] leading-snug opacity-85">
-        {status === "ditolak" ? LANGKAH[s] : p.isi} {status === "diam" ? catatan : null}
-      </p>
+    <Ajakan
+      judul={p.judul}
+      senang={status === "diam" || status === "meminta"}
+      melambai={status === "diam"}
+      isi={
+        <>
+          {status === "ditolak" ? LANGKAH[s] : p.isi} {status === "diam" ? catatan : null}
+        </>
+      }
+    >
       {app && status !== "meminta" ? (
         <div className="mt-5 grid justify-items-center gap-3 rounded-lg bg-white/12 p-4">
           <p className="text-[15px] leading-snug">
@@ -103,6 +97,6 @@ export function Izin({
           {galeri}
         </div>
       )}
-    </div>
+    </Ajakan>
   );
 }
