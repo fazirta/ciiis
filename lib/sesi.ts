@@ -112,16 +112,24 @@ export const useSesi = create<Sesi>()((set, get) => ({
 
 let tunda: ReturnType<typeof setTimeout> | undefined;
 const tulis = () => {
+  clearTimeout(tunda);
+  tunda = undefined;
   const { id, dibuat, rancangan, siap } = useSesi.getState();
   if (!siap) return;
   if (rancangan.foto.length || rancangan.acara) void tulisSesi({ id, dibuat, rancangan });
   else void hapusSesi();
 };
+const tulisSisa = () => {
+  if (tunda !== undefined) tulis();
+};
 if (typeof window !== "undefined") {
   useSesi.subscribe((s, lama) => {
     if (!s.siap || s.rancangan === lama.rancangan) return;
     clearTimeout(tunda);
-    tunda = setTimeout(tulis, s.rancangan.foto !== lama.rancangan.foto ? 0 : 500);
+    tunda = setTimeout(tulis, s.rancangan.foto !== lama.rancangan.foto ? 0 : 300);
   });
-  addEventListener("pagehide", tulis);
+  addEventListener("pagehide", tulisSisa);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") tulisSisa();
+  });
 }
