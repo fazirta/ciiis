@@ -119,7 +119,7 @@ export function Pembuat() {
       "app/apple-icon.png": async () => alamatData(ikon(180), "image/png"),
       "public/ikon-192.png": async () => alamatData(ikon(192), "image/png"),
       "public/ikon-512.png": async () => alamatData(ikon(512), "image/png"),
-      "app/opengraph-image.png": async () => alamatData(await kartuBagikan(), "image/png"),
+      "app/opengraph-image.jpg": async () => alamatData(await kartuBagikan(), "image/jpeg", 0.9),
       "public/contoh/sebelahan.webp": async () =>
         alamatData(await sebelahan("kangen", 2.4), "image/webp", 0.86),
     };
