@@ -381,7 +381,7 @@ export function PembuatFrame() {
               onClick={() => setTab(t)}
               className={cn(
                 "relative grid flex-1 justify-items-center gap-0.5 pt-2.5 pb-2 text-[13px] font-bold transition-colors md:py-3.5",
-                tab === t ? "text-tinta" : "text-arang/75 hover:text-tinta",
+                tab === t ? "text-tinta" : "text-arang hover:text-tinta",
               )}
             >
               <Ikon className="size-6" strokeWidth={tab === t ? 2.6 : 2} />
