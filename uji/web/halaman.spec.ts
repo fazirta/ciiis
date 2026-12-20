@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const HALAMAN = [
   "/",
@@ -20,6 +20,11 @@ const HALAMAN = [
   "/ketentuan",
 ];
 
+const pelanggaran = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations.map((v) => `${v.id}: ${v.nodes[0].target}`);
+};
+
 for (const alamat of HALAMAN) {
   test(`halaman ${alamat} rapi`, async ({ page }) => {
     const galat: string[] = [];
@@ -38,9 +43,17 @@ for (const alamat of HALAMAN) {
       expect(await lebih()).toBe(0);
     }
 
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+    expect(await pelanggaran(page)).toEqual([]);
     expect(galat).toEqual([]);
+  });
+}
+
+for (const alamat of ["/", "/sebelahan", "/frame/bukber", "/photobox-online", "/photobooth-ldr"]) {
+  test(`halaman ${alamat} terbaca di latar biru`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("ciiis-latar", "genap"));
+    await page.goto(alamat, { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("data-latar", "genap");
+    expect(await pelanggaran(page)).toEqual([]);
   });
 }
 
