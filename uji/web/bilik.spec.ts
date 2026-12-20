@@ -32,7 +32,8 @@ test("menghias strip dari foto galeri", async ({ page }) => {
   await page.getByRole("button", { name: "Magrib" }).click();
   await expect(page.getByRole("button", { name: "Magrib" })).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("tab", { name: "Stiker" }).click();
+  await page.getByRole("tab", { name: "Filter" }).press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Stiker" })).toBeFocused();
   await page.getByRole("button", { name: "Tambah stiker" }).first().click();
   const stiker = page.locator('g[aria-label^="Stiker"]');
   await expect(stiker).toHaveCount(1);

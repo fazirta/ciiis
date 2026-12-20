@@ -16,9 +16,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Gambar } from "@/components/gambar";
 import { KirimAlbum } from "@/components/hajatan/kirim-album";
+import { BarisTab } from "@/components/ui/tab";
 import { kelasTombol, Tautan, Tombol } from "@/components/ui/tombol";
 import { DAFTAR_FRAME } from "@/lib/frame";
-import { cn } from "@/lib/kelas";
 import { bersambung, jumlahFoto } from "@/lib/rancangan";
 import { isiOrang } from "@/lib/seni/orang";
 import { useSesi } from "@/lib/sesi";
@@ -218,31 +218,12 @@ export function Meja() {
           {tab === "tulisan" ? <TabTulisan /> : null}
           {tab === "foto" ? <TabFoto pilih={pilihFoto} setPilih={setFoto} /> : null}
         </div>
-        <div
-          role="tablist"
-          aria-label="Bagian yang dihias"
-          className="flex border-t-2 border-abu md:order-1 md:border-t-0 md:border-b-2 md:px-3"
-        >
-          {TAB.filter((t) => !acara || TAB_ACARA.includes(t.id)).map(({ id, nama, Ikon }) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={cn(
-                "relative grid flex-1 justify-items-center gap-0.5 pt-2.5 pb-2 text-[13px] font-bold transition-colors md:py-3.5",
-                tab === id ? "text-tinta" : "text-arang hover:text-tinta",
-              )}
-            >
-              <Ikon className="size-6" strokeWidth={tab === id ? 2.6 : 2} />
-              {nama}
-              {tab === id ? (
-                <span className="absolute inset-x-3 -top-0.5 h-1 bg-tinta md:top-auto md:-bottom-0.5" />
-              ) : null}
-            </button>
-          ))}
-        </div>
+        <BarisTab
+          label="Bagian yang dihias"
+          tab={acara ? TAB.filter((t) => TAB_ACARA.includes(t.id)) : TAB}
+          nilai={tab}
+          ubah={setTab}
+        />
       </section>
 
       {lembar === "simpan" ? <LembarSimpan rancangan={r} tutup={() => setLembar(undefined)} /> : null}

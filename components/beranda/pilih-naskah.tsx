@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AdeganSvg } from "@/components/gambar";
 import { Tautan } from "@/components/ui/tombol";
 import { DAFTAR_NASKAH, type IdNaskah } from "@/lib/naskah";
+import { pindahPanah } from "@/lib/panah";
 
 export function PilihNaskah() {
   const [id, setId] = useState<IdNaskah>("bukber");
@@ -13,6 +14,7 @@ export function PilihNaskah() {
       <div
         role="tablist"
         aria-label="Naskah"
+        onKeyDown={pindahPanah}
         className="-mx-5 flex snap-x scroll-px-5 [scrollbar-width:none] gap-x-5 overflow-x-auto px-5 pb-2 font-judul text-2xl font-extrabold tracking-tight md:mx-0 md:flex-wrap md:gap-x-7 md:gap-y-1 md:px-0 md:text-[32px]"
       >
         {DAFTAR_NASKAH.map((x) => (
@@ -23,6 +25,7 @@ export function PilihNaskah() {
             id={`tab-${x.id}`}
             aria-selected={x.id === id}
             aria-controls="panel-naskah"
+            tabIndex={x.id === id ? 0 : -1}
             onClick={() => setId(x.id)}
             className="shrink-0 snap-start py-1 text-tinta/55 decoration-kuning decoration-[6px] underline-offset-8 transition-colors hover:text-tinta aria-selected:text-tinta aria-selected:underline"
           >

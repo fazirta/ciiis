@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { KanvasKecil } from "@/components/editor/kanvas-kecil";
 import { AmbilGaleri } from "@/components/kamera/ambil-galeri";
-import { Kolom } from "@/components/ui/isian";
+import { Kolom, PilihWarna } from "@/components/ui/isian";
 import { Tombol } from "@/components/ui/tombol";
 import { UKURAN_CONTOH } from "@/lib/contoh";
 import { FRAME, isianAwal, tanggalPanjang, type IdFrame } from "@/lib/frame";
@@ -68,20 +68,7 @@ export function CobaFrame({ id }: { id: IdFrame }) {
         <h1 className="text-[14vw] md:text-[min(6.4vw,96px)]">{f.nama}</h1>
         <p className="mt-4 text-lg leading-snug text-arang md:text-xl">{f.cerita}</p>
         {f.warna.length > 1 ? (
-          <div role="radiogroup" aria-label="Warna frame" className="mt-6 flex flex-wrap gap-3">
-            {f.warna.map((x) => (
-              <button
-                key={x.id}
-                type="button"
-                role="radio"
-                aria-checked={x.id === warna}
-                aria-label={x.nama}
-                onClick={() => setWarna(x.id)}
-                className="size-10 rounded-full border-2 border-white outline-2 outline-perak transition-[outline-color] aria-checked:outline-[3px] aria-checked:outline-tinta"
-                style={{ background: x.sampul ?? x.kertas }}
-              />
-            ))}
-          </div>
+          <PilihWarna label="Warna frame" warna={f.warna} nilai={warna} ubah={setWarna} className="mt-6" />
         ) : null}
         <div className="mt-7 flex flex-wrap gap-2.5">
           <Tombol

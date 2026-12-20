@@ -3,7 +3,7 @@
 import { Copy, FileDown, ImageDown, Send } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { Gambar } from "@/components/gambar";
-import { Kolom } from "@/components/ui/isian";
+import { Kolom, PilihWarna } from "@/components/ui/isian";
 import { kabari } from "@/components/ui/kabar";
 import { Tombol } from "@/components/ui/tombol";
 import { warnaAcara, type Acara } from "@/lib/acara";
@@ -15,22 +15,23 @@ import { unduhBerkas } from "@/lib/unduh";
 export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
   const w = warnaAcara(acara);
   const KERTAS = [
-    { nama: "Kuning", kertas: "#FFC414", teks: "#141414" },
-    { nama: "Ikut warna frame", kertas: w.kertas, teks: w.teks },
-    { nama: "Putih", kertas: "#FFFFFF", teks: "#141414" },
-    { nama: "Marun", kertas: "#7A2230", teks: "#FFF7DF" },
-    { nama: "Hitam", kertas: "#141414", teks: "#FFFFFF" },
+    { id: "kuning", nama: "Kuning", kertas: "#FFC414", teks: "#141414" },
+    { id: "frame", nama: "Ikut warna frame", kertas: w.kertas, teks: w.teks },
+    { id: "putih", nama: "Putih", kertas: "#FFFFFF", teks: "#141414" },
+    { id: "marun", nama: "Marun", kertas: "#7A2230", teks: "#FFF7DF" },
+    { id: "hitam", nama: "Hitam", kertas: "#141414", teks: "#FFFFFF" },
   ].filter((k, i, s) => s.findIndex((x) => x.kertas === k.kertas) === i);
   const [ajakan, setAjakan] = useState<string>(AJAKAN[0]);
-  const [warna, setWarna] = useState(0);
+  const [idKertas, setIdKertas] = useState("kuning");
   const [sibuk, setSibuk] = useState("");
+  const kertas = KERTAS.find((k) => k.id === idKertas) ?? KERTAS[0];
   const isi = {
     tautan,
     ajakan: ajakan.trim() || AJAKAN[0],
     nama: acara.nama,
     keterangan: acara.keterangan,
-    kertas: KERTAS[warna].kertas,
-    teks: KERTAS[warna].teks,
+    kertas: kertas.kertas,
+    teks: kertas.teks,
     jumlah: FRAME[acara.frame].jumlah,
   };
   const tampil = useDeferredValue(isi);
@@ -89,20 +90,13 @@ export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
         </div>
         <div>
           <p className="text-[15px] font-bold">Kertas</p>
-          <div role="radiogroup" aria-label="Warna kertas" className="mt-2 flex gap-3">
-            {KERTAS.map((k, i) => (
-              <button
-                key={k.kertas}
-                type="button"
-                role="radio"
-                aria-checked={i === warna}
-                aria-label={k.nama}
-                onClick={() => setWarna(i)}
-                className="size-10 rounded-full border-2 border-white outline-2 outline-perak aria-checked:outline-[3px] aria-checked:outline-tinta"
-                style={{ background: k.kertas }}
-              />
-            ))}
-          </div>
+          <PilihWarna
+            label="Warna kertas"
+            warna={KERTAS}
+            nilai={kertas.id}
+            ubah={setIdKertas}
+            className="mt-2"
+          />
         </div>
         <div>
           <Kolom

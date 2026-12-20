@@ -3,7 +3,9 @@
 import { Slider } from "@base-ui/react/slider";
 import { Switch } from "@base-ui/react/switch";
 import { useId, type ComponentProps, type ReactNode } from "react";
+import type { Warna } from "@/lib/frame";
 import { cn } from "@/lib/kelas";
+import { pindahPanah } from "@/lib/panah";
 
 export function Kolom({
   label,
@@ -128,6 +130,7 @@ export function Pilihan<K extends string>({
     <div
       role="radiogroup"
       aria-label={label}
+      onKeyDown={pindahPanah}
       className={cn("inline-flex rounded-full p-1", terang ? "bg-white" : "bg-abu", className)}
     >
       {pilihan.map((p) => (
@@ -136,11 +139,49 @@ export function Pilihan<K extends string>({
           type="button"
           role="radio"
           aria-checked={p.id === nilai}
+          tabIndex={p.id === nilai ? 0 : -1}
           onClick={() => ubah(p.id)}
           className="h-9 flex-1 rounded-full px-4 text-[15px] font-bold whitespace-nowrap transition-colors aria-checked:bg-tinta aria-checked:text-white"
         >
           {p.nama}
         </button>
+      ))}
+    </div>
+  );
+}
+
+export function PilihWarna({
+  label,
+  warna,
+  nilai,
+  ubah,
+  className,
+}: {
+  label: string;
+  warna: readonly Warna[];
+  nilai: string;
+  ubah: (id: string) => void;
+  className?: string;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={pindahPanah}
+      className={cn("flex flex-wrap gap-3", className)}
+    >
+      {warna.map((w) => (
+        <button
+          key={w.id}
+          type="button"
+          role="radio"
+          aria-checked={w.id === nilai}
+          aria-label={w.nama}
+          tabIndex={w.id === nilai ? 0 : -1}
+          onClick={() => ubah(w.id)}
+          className="size-10 rounded-full border-2 border-white outline-2 outline-perak transition-[outline-color] aria-checked:outline-[3px] aria-checked:outline-tinta"
+          style={{ background: w.sampul ?? w.kertas }}
+        />
       ))}
     </div>
   );

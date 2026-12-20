@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useDeferredValue, useState, type ReactNode } from "react";
-import { Kolom } from "@/components/ui/isian";
+import { Kolom, PilihWarna } from "@/components/ui/isian";
 import { kabari } from "@/components/ui/kabar";
 import { Tombol } from "@/components/ui/tombol";
 import { FRAME_ACARA, isianDariAcara, warnaAcara, type IsianAcara } from "@/lib/acara";
@@ -136,20 +136,13 @@ export function FormulirAcara({
 
       <div className="px-5 pt-9 pb-14 md:col-start-1 md:px-0">
         {f.warna.length > 1 ? (
-          <div role="radiogroup" aria-label="Warna frame" className="mb-7 flex flex-wrap gap-3">
-            {f.warna.map((x) => (
-              <button
-                key={x.id}
-                type="button"
-                role="radio"
-                aria-checked={x.id === warnaAcara(draf).id}
-                aria-label={x.nama}
-                onClick={() => setWarna(x.id)}
-                className="size-10 rounded-full border-2 border-white outline-2 outline-perak transition-[outline-color] aria-checked:outline-[3px] aria-checked:outline-tinta"
-                style={{ background: x.sampul ?? x.kertas }}
-              />
-            ))}
-          </div>
+          <PilihWarna
+            label="Warna frame"
+            warna={f.warna}
+            nilai={warnaAcara(draf).id}
+            ubah={setWarna}
+            className="mb-7"
+          />
         ) : null}
         <h2 className="text-2xl">Tulisan di frame</h2>
         <div className="mt-3 grid gap-4 lg:grid-cols-2">

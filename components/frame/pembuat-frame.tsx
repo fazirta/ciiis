@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { KanvasKecil } from "@/components/editor/kanvas-kecil";
 import { Geseran, Kolom, Pilihan } from "@/components/ui/isian";
 import { kabari } from "@/components/ui/kabar";
+import { BarisTab } from "@/components/ui/tab";
 import { Tautan, Tombol } from "@/components/ui/tombol";
 import { useUkuran } from "@/components/use-ukuran";
 import { cn } from "@/lib/kelas";
@@ -367,31 +368,7 @@ export function PembuatFrame() {
             </div>
           ) : null}
         </div>
-        <div
-          role="tablist"
-          aria-label="Bagian frame"
-          className="flex border-t-2 border-abu md:order-1 md:border-t-0 md:border-b-2 md:px-3"
-        >
-          {TAB.map(({ id: t, nama, Ikon }) => (
-            <button
-              key={t}
-              type="button"
-              role="tab"
-              aria-selected={tab === t}
-              onClick={() => setTab(t)}
-              className={cn(
-                "relative grid flex-1 justify-items-center gap-0.5 pt-2.5 pb-2 text-[13px] font-bold transition-colors md:py-3.5",
-                tab === t ? "text-tinta" : "text-arang hover:text-tinta",
-              )}
-            >
-              <Ikon className="size-6" strokeWidth={tab === t ? 2.6 : 2} />
-              {nama}
-              {tab === t ? (
-                <span className="absolute inset-x-3 -top-0.5 h-1 bg-tinta md:top-auto md:-bottom-0.5" />
-              ) : null}
-            </button>
-          ))}
-        </div>
+        <BarisTab label="Bagian frame" tab={TAB} nilai={tab} ubah={setTab} />
       </section>
     </main>
   );
