@@ -165,7 +165,7 @@ export function Panggung() {
               type="button"
               aria-pressed={c === id}
               onClick={() => ganti(c)}
-              className="h-11 rounded-full border-2 border-white/80 px-4 text-[15px] font-bold text-white transition-colors hover:bg-white/15 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-tinta"
+              className="h-11 rounded-full border-2 border-pada-latar/80 px-4 text-[15px] font-bold text-pada-latar transition-colors hover:bg-pada-latar/15 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-tinta"
             >
               {NASKAH[c].nama}
             </button>

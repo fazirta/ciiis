@@ -64,7 +64,7 @@ export default function Page() {
               <span className="md:text-right">Satu strip,</span> <span>dua kota.</span>
             </h1>
           </div>
-          <p className="relative z-10 mt-3 max-w-88 px-5 text-[17px] leading-snug font-semibold md:absolute md:bottom-10 md:left-10 md:max-w-66 md:px-0 md:text-lg md:text-pada-latar">
+          <p className="relative z-10 mt-3 max-w-96 px-5 text-[19px] leading-snug font-bold md:absolute md:bottom-10 md:left-10 md:max-w-66 md:px-0 md:text-lg md:font-semibold md:text-pada-latar">
             Kamu foto duluan, terus kirim tautannya. Dia mengisi sisi sebelah kapan sempat.
           </p>
           <PilihSambung />

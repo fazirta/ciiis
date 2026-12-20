@@ -87,7 +87,7 @@ export default function Page() {
               <Tautan href="/foto" ragam="terang" ukuran="besar">
                 Mulai foto
               </Tautan>
-              <Tautan href="/frame" ragam="garis" ukuran="besar">
+              <Tautan href="/frame" ragam="garis" ukuran="besar" className="text-pada-latar">
                 Lihat frame
               </Tautan>
             </div>
