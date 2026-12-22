@@ -136,7 +136,7 @@ export function LayarKamera(p: Props) {
       if (p.hanya !== undefined || sisa === 0) p.selesai();
       else setPilih(null);
     } catch (e) {
-      if ((e as Error).name !== "AbortError") kabari("Jepretannya gagal. Coba sekali lagi, ya.");
+      if ((e as Error).name !== "AbortError") kabari("Foto gagal diambil. Coba lagi ya.");
     } finally {
       kendali.current = null;
       setFase("siap");
@@ -149,7 +149,7 @@ export function LayarKamera(p: Props) {
     hasil.slice(0, tujuan.length).forEach((f, n) => p.simpan(tujuan[n], f));
     setPilih(null);
     if (p.hanya !== undefined || hasil.length >= kosong.length) p.selesai();
-    else kabari(`Tinggal ${kosong.length - hasil.length} foto lagi.`);
+    else kabari(`Kurang ${kosong.length - hasil.length} foto lagi`);
   };
 
   const rasioSendiri = bidang.w / bidang.h;
@@ -205,7 +205,7 @@ export function LayarKamera(p: Props) {
               type="button"
               disabled={fase !== "siap"}
               onClick={() => setBukaAtur(true)}
-              aria-label="Atur kamera"
+              aria-label="Pengaturan kamera"
               className={kelasTombol({ ragam: "polos", ukuran: "ikon" })}
             >
               <SlidersHorizontal />
@@ -376,7 +376,7 @@ export function LayarKamera(p: Props) {
                     type="button"
                     disabled={fase !== "siap" || p.hanya !== undefined || !f}
                     onClick={() => setPilih((x) => (x === i ? null : i))}
-                    aria-label={f ? `Ulang foto ${i + 1}` : `Foto ${i + 1} belum ada`}
+                    aria-label={f ? `Foto ulang nomor ${i + 1}` : `Foto ${i + 1} belum ada`}
                     aria-pressed={pilih === i}
                     className={cn(
                       "relative mx-auto block w-full max-w-full overflow-hidden bg-current/15 outline-offset-2",
@@ -417,11 +417,11 @@ export function LayarKamera(p: Props) {
               sisa={fase === "hitung" ? (angka - 1) / atur.hitung : 1}
               label={
                 fase !== "siap"
-                  ? "Berhenti dulu"
+                  ? "Stop"
                   : penuh && pilih === null
                     ? "Selesai"
                     : pilih !== null
-                      ? `Ulang foto ${pilih + 1}`
+                      ? `Foto ulang nomor ${pilih + 1}`
                       : "Jepret"
               }
               onClick={() => void mulai()}
@@ -437,17 +437,17 @@ export function LayarKamera(p: Props) {
               )}
             >
               <RefreshCw />
-              Balik
+              Putar
             </button>
           </div>
           <p className="-mt-2 text-center text-sm font-semibold opacity-75 tidur:mt-0">
             {fase !== "siap"
-              ? "Ketuk mukanya kalau mau berhenti"
+              ? "Klik tombolnya kalau mau stop"
               : pilih !== null
-                ? `Ketuk buat mengulang foto ${pilih + 1}`
+                ? `Klik buat foto ulang nomor ${pilih + 1}`
                 : penuh
-                  ? "Sudah lengkap. Ketuk buat lanjut"
-                  : "Lihat ke lensa, bukan ke layar"}
+                  ? "Udah lengkap, klik buat lanjut"
+                  : "Lihat ke kamera ya, jangan ke layar"}
           </p>
         </div>
       ) : null}

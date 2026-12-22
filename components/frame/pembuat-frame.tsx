@@ -86,7 +86,7 @@ function Warna({
               : nilai,
           }}
         >
-          <span className="sr-only">{label} pilihan sendiri</span>
+          <span className="sr-only">{label} warna lain</span>
           <input
             type="color"
             value={nilai}
@@ -179,11 +179,11 @@ export function PembuatFrame() {
     if (!k) return;
     const jadi = { ...k, nama: k.nama.trim() || "Frame buatanku" };
     if (!(await simpanKustom(jadi)))
-      kabari("Frame tidak bisa disimpan di browser ini, tapi tetap bisa dipakai.");
+      kabari("Frame nggak bisa disimpan di browser ini, tapi masih bisa dipakai sekarang.");
     useSesi.getState().pilihKustom(jadi);
     if (keHasil) router.push("/foto/hasil");
     else {
-      kabari("Tersimpan di HP ini.");
+      kabari("Frame tersimpan di HP ini.");
       router.push("/frame");
     }
   };
@@ -193,9 +193,11 @@ export function PembuatFrame() {
       const hamparan = await bacaHamparan(b);
       if (hamparan.slot.length) ubah({ jenis: "unggah", hamparan });
       else
-        kabari("Tidak ada bagian yang bolong di gambar itu. Ekspor sebagai PNG dengan latar transparan, ya.");
+        kabari(
+          "Nggak ada bagian transparan di gambar itu. Export ulang jadi PNG dengan background transparan.",
+        );
     } catch {
-      kabari("Gambarnya tidak bisa dibuka. Coba PNG lain.");
+      kabari("Gambar nggak bisa dibuka. Coba PNG lain.");
     }
   };
 
@@ -226,10 +228,10 @@ export function PembuatFrame() {
           {tab !== "gambar" && unggahan ? (
             <div className="grid justify-items-start gap-3">
               <p className="text-arang">
-                Frame ini memakai gambar unggahanmu. Bentuk, warna, dan tulisannya ikut gambar itu.
+                Frame ini pakai gambar yang kamu upload, jadi bentuk dan warnanya ikut gambar itu.
               </p>
               <Tombol ragam="redup" ukuran="kecil" onClick={() => ubah({ jenis: "susun" })}>
-                Kembali menyusun sendiri
+                Atur manual lagi
               </Tombol>
             </div>
           ) : null}
@@ -264,7 +266,7 @@ export function PembuatFrame() {
           {tab === "warna" && !unggahan ? (
             <div className="grid gap-5 md:gap-7">
               <Warna
-                label="Kertas"
+                label="Background"
                 nilai={k.kertas}
                 ubah={(kertas) =>
                   ubah({ kertas, teks: warnaTeks(kertas), warnaPola: warnaTurunan(kertas), latar: undefined })
@@ -272,7 +274,7 @@ export function PembuatFrame() {
               />
               <div className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 md:mx-0 md:px-0">
                 <Pilihan
-                  label="Pola"
+                  label="Motif"
                   pilihan={POLA}
                   nilai={k.pola}
                   ubah={(p) => ubah({ pola: p, latar: undefined })}
@@ -280,9 +282,9 @@ export function PembuatFrame() {
                 />
               </div>
               {k.pola === "polos" ? null : (
-                <Warna label="Warna pola" nilai={k.warnaPola} ubah={(warnaPola) => ubah({ warnaPola })} />
+                <Warna label="Warna motif" nilai={k.warnaPola} ubah={(warnaPola) => ubah({ warnaPola })} />
               )}
-              <Warna label="Tulisan" nilai={k.teks} ubah={(teks) => ubah({ teks })} />
+              <Warna label="Warna tulisan" nilai={k.teks} ubah={(teks) => ubah({ teks })} />
             </div>
           ) : null}
 
@@ -308,7 +310,7 @@ export function PembuatFrame() {
               )}
               <Kolom
                 label="Nama frame"
-                bantuan="Cuma kamu yang lihat."
+                bantuan="Cuma kelihatan di HP kamu"
                 value={k.nama}
                 maxLength={30}
                 autoComplete="off"
@@ -320,26 +322,28 @@ export function PembuatFrame() {
           {tab === "gambar" ? (
             <div className="grid gap-6">
               <div>
-                <h2 className="text-lg tracking-normal">Desain sendiri dari Canva atau Figma</h2>
+                <h2 className="text-lg tracking-normal">Upload desain dari Canva atau Figma</h2>
                 <p className="mt-1.5 mb-3 text-[15px] leading-snug text-arang">
-                  Ekspor sebagai PNG transparan. Bagian yang bolong otomatis jadi tempat fotonya, sampai enam
+                  Export jadi PNG transparan. Bagian yang transparan otomatis jadi tempat foto, maksimal 6
                   foto.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <PilihBerkas accept="image/png,image/webp" hasil={(b) => void unggah(b)}>
                     <ImageUp />
-                    Unggah PNG
+                    Upload PNG
                   </PilihBerkas>
                   {unggahan ? (
                     <>
-                      <span className="text-sm font-bold">{k.hamparan?.slot.length} tempat foto ketemu</span>
+                      <span className="text-sm font-bold">
+                        {k.hamparan?.slot.length} tempat foto terdeteksi
+                      </span>
                       <Tombol
                         ragam="polos"
                         ukuran="kecil"
                         onClick={() => ubah({ jenis: "susun", hamparan: undefined })}
                       >
                         <X />
-                        Lepas
+                        Hapus
                       </Tombol>
                     </>
                   ) : null}
@@ -347,9 +351,9 @@ export function PembuatFrame() {
               </div>
               {unggahan ? null : (
                 <div>
-                  <h2 className="text-lg tracking-normal">Foto sebagai latar kertas</h2>
+                  <h2 className="text-lg tracking-normal">Pakai foto buat background</h2>
                   <p className="mt-1.5 mb-3 text-[15px] leading-snug text-arang">
-                    Menggantikan warna dan pola. Bentuk dan tulisannya tetap.
+                    Warna dan motifnya diganti foto ini.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <PilihBerkas accept="image/*" hasil={(latar) => ubah({ latar })}>
@@ -359,7 +363,7 @@ export function PembuatFrame() {
                     {k.latar ? (
                       <Tombol ragam="polos" ukuran="kecil" onClick={() => ubah({ latar: undefined })}>
                         <X />
-                        Lepas
+                        Hapus
                       </Tombol>
                     ) : null}
                   </div>
@@ -368,7 +372,7 @@ export function PembuatFrame() {
             </div>
           ) : null}
         </div>
-        <BarisTab label="Bagian frame" tab={TAB} nilai={tab} ubah={setTab} />
+        <BarisTab label="Menu frame" tab={TAB} nilai={tab} ubah={setTab} />
       </section>
     </main>
   );

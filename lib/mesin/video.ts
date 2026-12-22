@@ -219,7 +219,7 @@ async function sandikan(f: Film, el: HTMLCanvasElement, ctx: Ctx, { sinyal, maju
 
 async function rekamLangsung(f: Film, el: HTMLCanvasElement, ctx: Ctx, { sinyal, maju }: OpsiVideo) {
   const jenis = ["video/mp4", "video/webm"].find((x) => MediaRecorder.isTypeSupported(x));
-  if (!jenis || !el.captureStream) throw new Error("Peramban ini belum bisa membuat video");
+  if (!jenis || !el.captureStream) throw new Error("Browser ini belum bisa bikin video");
   f.lukis(ctx, 0);
   const alat = new MediaRecorder(el.captureStream(FPS), { mimeType: jenis, videoBitsPerSecond: BITRATE });
   const isi: Blob[] = [];

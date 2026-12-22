@@ -56,7 +56,7 @@ export function DaftarFoto() {
     : [];
   const buka = async (r: Riwayat) => {
     const rancangan = await isiRiwayat(r.id);
-    if (!rancangan) return kabari("Isinya sudah tidak ada di browser ini.");
+    if (!rancangan) return kabari("Fotonya udah nggak ada di browser ini.");
     useSesi.getState().buka(r.id, r.dibuat, rancangan);
     router.push("/foto/hasil");
   };
@@ -71,20 +71,20 @@ export function DaftarFoto() {
     <>
       {tautan.length ? (
         <section className="mt-10 max-w-200">
-          <h2 className="text-2xl md:text-3xl">Tautan yang masih hidup</h2>
+          <h2 className="text-2xl md:text-3xl">Link yang masih aktif</h2>
           <ul className="mt-3 border-t-2 border-tinta">
             {tautan.map((t) => (
               <li key={t.kunci} className="flex items-center gap-4 border-b-2 border-abu py-3">
                 <a href={t.alamat} className="min-w-0 flex-1 hover:underline">
                   <span className="block truncate text-lg font-bold">{t.nama}</span>
                   <span className="text-sm text-arang">
-                    {t.jenis === "sebelahan" ? "Sebelahan" : "Hajatan"}, hilang {sisaWaktu(t.habis)}
+                    {t.jenis === "sebelahan" ? "Sebelahan" : "Hajatan"}, berakhir {sisaWaktu(t.habis)}
                   </span>
                 </a>
                 <Tombol
                   ragam="polos"
                   ukuran="ikon"
-                  aria-label={`Lupakan tautan ${t.nama}`}
+                  aria-label={`Hapus link ${t.nama}`}
                   onClick={() => {
                     void hapusTautan(t.kunci);
                     setTautan((x) => x.filter((y) => y.kunci !== t.kunci));
@@ -122,7 +122,8 @@ export function DaftarFoto() {
           </ul>
           <div className="mt-10 flex flex-wrap items-center gap-4 border-t-2 border-tinta pt-6">
             <p className="min-w-60 flex-1 text-arang">
-              Semua ini cuma ada di browser HP ini. Kalau riwayat browsernya dihapus, fotonya ikut hilang.
+              Foto di sini cuma tersimpan di browser HP ini. Kalau data browsernya dihapus, fotonya ikut
+              hilang.
             </p>
             {yakin ? (
               <div className="flex gap-2">
@@ -156,10 +157,10 @@ export function DaftarFoto() {
           />
           <div className="md:pb-10">
             <p className="font-judul text-3xl leading-none font-extrabold tracking-tight md:text-4xl">
-              Masih kosong.
+              Belum ada foto
             </p>
             <p className="mt-3 max-w-90 text-arang">
-              Strip yang kamu simpan otomatis muncul di sini, lengkap dengan hiasannya, jadi bisa diubah lagi.
+              Foto yang kamu simpan otomatis muncul di sini dan masih bisa diedit lagi.
             </p>
             <Tautan href="/foto" className="mt-5">
               Mulai foto
@@ -181,17 +182,17 @@ export function DaftarFoto() {
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Tombol onClick={() => void buka(pilih)} className="col-span-2">
               <Pencil />
-              Hias lagi
+              Edit lagi
             </Tombol>
             {navigator.canShare?.({ files: berkas }) ? (
               <Tombol ragam="redup" onClick={() => void navigator.share({ files: berkas }).catch(() => {})}>
                 <Share />
-                Kirim
+                Bagikan
               </Tombol>
             ) : null}
             <Tombol ragam="redup" onClick={() => void unduhBerkas(berkas, "ciiis.zip")}>
               <Download />
-              Unduh
+              Download
             </Tombol>
             <Tombol ragam="redup" onClick={() => void buang(pilih)}>
               <Trash2 />

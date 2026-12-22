@@ -89,7 +89,7 @@ export function CobaFrame({ id }: { id: IdFrame }) {
                 router.push("/foto/hasil");
               }}
             >
-              Pasang ke foto terakhir
+              Pakai di foto terakhir
             </Tombol>
           ) : (
             <AmbilGaleri
@@ -106,7 +106,7 @@ export function CobaFrame({ id }: { id: IdFrame }) {
           )}
         </div>
         <div className="mt-10 grid gap-4 border-t-2 border-tinta pt-7 sm:grid-cols-2">
-          <h2 className="text-2xl sm:col-span-2">Ganti tulisannya di sini</h2>
+          <h2 className="text-2xl sm:col-span-2">Ganti tulisan</h2>
           {f.isian.map((x) => (
             <Kolom
               key={x.id}

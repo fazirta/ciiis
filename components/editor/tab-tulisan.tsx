@@ -48,11 +48,11 @@ export function TabTulisan() {
         ))
       )}
       <div className="divide-y-2 divide-abu border-t-2 border-abu">
-        <Sakelar label="Tulisan ciiis" aktif={r.tanda} ubah={(tanda) => ubah({ tanda })} />
+        <Sakelar label="Logo ciiis" aktif={r.tanda} ubah={(tanda) => ubah({ tanda })} />
         {r.foto.some((f) => f.adegan) ? (
           <Sakelar
-            label="Gambar adegan"
-            keterangan="Benda dari naskah yang ikut masuk foto"
+            label="Properti"
+            keterangan="Gambar tambahan dari tema, misalnya balon chat"
             aktif={r.adegan}
             ubah={(adegan) => ubah({ adegan })}
           />

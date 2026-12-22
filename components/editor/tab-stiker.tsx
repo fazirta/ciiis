@@ -157,7 +157,7 @@ export function TabStiker({
             ) : null}
             <Tombol ragam="redup" ukuran="kecil" onClick={() => patch({ balik: !terpilih.balik })}>
               <FlipHorizontal2 />
-              Balik
+              Mirror
             </Tombol>
             <Tombol
               ragam="redup"
@@ -174,8 +174,8 @@ export function TabStiker({
         ) : (
           <p className={cn("text-sm text-arang")}>
             {r.stiker.length
-              ? "Ketuk stikernya untuk digeser, diputar, atau dibesarkan."
-              : "Ketuk untuk menempelkan."}
+              ? "Klik stikernya buat geser, putar, atau perbesar."
+              : "Klik stiker buat ditempel di foto."}
           </p>
         )}
       </div>

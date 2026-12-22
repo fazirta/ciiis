@@ -56,7 +56,7 @@ export function KameraBilik() {
       jumlah={jumlah}
       hanya={hanya}
       bidang={bidang}
-      arahan={(i) => naskah?.adegan[i].arahan ?? `Foto ${i + 1}, gaya bebas.`}
+      arahan={(i) => naskah?.adegan[i].arahan ?? `Foto ${i + 1}, gaya bebas`}
       prop={(i) => {
         const b = bidang(i);
         const W = lebarAdegan(b.w, b.h);
@@ -64,7 +64,9 @@ export function KameraBilik() {
       }}
       adegan={(i) => (r.naskah ? { naskah: r.naskah, i } : null)}
       sakelarAdegan={naskah ? { aktif: r.adegan, ubah: (adegan) => sesi.ubah({ adegan }) } : undefined}
-      catatan={r.acara ? "Fotonya baru masuk album kalau kamu kirim." : "Fotonya tetap di HP-mu."}
+      catatan={
+        r.acara ? "Foto baru masuk album setelah kamu kirim." : "Foto kamu nggak di-upload ke mana-mana."
+      }
       simpan={simpan}
       selesai={() => router.push(hanya === undefined ? "/foto/hasil?baru" : "/foto/hasil")}
     />

@@ -29,7 +29,7 @@ export function AmbilGaleri({
       try {
         foto.push(await fotoDariBerkas(b, adegan?.(foto.length) ?? null));
       } catch {
-        kabari(`${b.name} tidak bisa dibuka. Coba pakai JPG atau PNG.`);
+        kabari(`${b.name} nggak bisa dibuka. Coba foto lain (JPG atau PNG).`);
       }
     }
     if (foto.length) hasil(foto);

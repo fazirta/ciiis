@@ -19,11 +19,11 @@ import { simpanRiwayat } from "@/lib/simpanan";
 import { salinGambar, unduhBerkas } from "@/lib/unduh";
 
 const JENIS = [
-  { id: "strip", nama: "Strip", keterangan: "Utuh, siap ditempel di chat." },
-  { id: "story", nama: "Story", keterangan: "Pas satu layar buat status WA, Instagram, dan TikTok." },
-  { id: "video", nama: "Video", keterangan: "Momen sebelum cekreknya ikut." },
-  { id: "cetak", nama: "Cetak", keterangan: "Ukuran 4R, 300 dpi. Bawa ke tukang cetak foto mana saja." },
-  { id: "satuan", nama: "Satuan", keterangan: "Fotonya satu-satu, tanpa frame." },
+  { id: "strip", nama: "Strip", keterangan: "Strip utuh, cocok buat dikirim di chat." },
+  { id: "story", nama: "Story", keterangan: "Ukuran layar penuh buat story IG, status WA, atau TikTok." },
+  { id: "video", nama: "Video", keterangan: "Strip foto yang bisa gerak, kayak Live Photo." },
+  { id: "cetak", nama: "Cetak", keterangan: "Ukuran 4R, siap dibawa ke tempat cetak foto." },
+  { id: "satuan", nama: "Satuan", keterangan: "Foto aslinya satu per satu, tanpa frame." },
 ] as const;
 type IdJenis = (typeof JENIS)[number]["id"];
 
@@ -103,39 +103,39 @@ export function LembarSimpan({ rancangan: r, tutup }: { rancangan: Rancangan; tu
       await navigator.share({ files: berkas });
       setSudah(true);
     } catch (e) {
-      if ((e as Error).name !== "AbortError") kabari("Menu berbaginya tidak mau terbuka. Coba unduh saja.");
+      if ((e as Error).name !== "AbortError") kabari("Menu share nggak bisa dibuka. Download aja dulu.");
     }
   };
   const unduh = async () => {
     await unduhBerkas(berkas, `${namaDasar(r)}.zip`);
     setSudah(true);
-    kabari(s === "lain" ? "Tersimpan di folder unduhan." : "Tersimpan. Cek galeri atau folder unduhanmu.");
+    kabari(s === "lain" ? "Tersimpan di folder Download." : "Tersimpan! Cek galeri atau folder Download.");
   };
   const salin = () =>
     salinGambar(berkas[0])
-      .then(() => kabari("Gambarnya tersalin. Tempel di chat, ya."))
-      .catch(() => kabari("Browser ini belum bisa menyalin gambar."));
+      .then(() => kabari("Gambar disalin, tinggal paste di chat."))
+      .catch(() => kabari("Browser ini nggak bisa salin gambar."));
 
   const bagiDulu = s === "ios" && bisaBagi;
   return (
     <Lembar
       buka
       tutup={tutup}
-      judul={sudah ? "Beres. Mau foto lagi?" : "Jadi! Disimpan atau langsung dikirim?"}
+      judul={sudah ? "Tersimpan! Mau foto lagi?" : "Simpan foto"}
       lebar="lapang"
       className="grid gap-4 md:grid-cols-[minmax(0,1fr)_320px] md:gap-8"
     >
       <div className="flex h-[40svh] min-h-60 items-center justify-center overflow-hidden rounded-md bg-abu p-3 md:h-[62svh] md:p-5">
         {gagal === kunci ? (
           <div className="max-w-72 text-center">
-            <p className="font-bold">Yang ini gagal dibuat.</p>
+            <p className="font-bold">Gagal dibuat</p>
             <p className="mt-1 text-[15px] text-arang">
               {jenis === "video"
-                ? "Browser ini belum bisa membuat video. Coba di Chrome atau Safari terbaru."
+                ? "Browser ini belum bisa bikin video. Coba pakai Chrome atau Safari versi terbaru."
                 : "Coba tutup aplikasi lain dulu, lalu ulangi."}
             </p>
             <Tombol ragam="garis" ukuran="kecil" className="mt-3" onClick={() => setGagal(null)}>
-              Mengerti
+              Oke
             </Tombol>
           </div>
         ) : !berkas ? (
@@ -149,7 +149,7 @@ export function LembarSimpan({ rancangan: r, tutup }: { rancangan: Rancangan; tu
                 style={jenis === "video" ? { width: `${Math.max(6, maju * 100)}%` } : undefined}
               />
             </span>
-            {jenis === "video" ? "Videonya dirangkai di HP kamu" : "Sebentar, dicetak dulu"}
+            {jenis === "video" ? "Lagi bikin video, tunggu sebentar" : "Sebentar, lagi diproses"}
           </div>
         ) : berkas.length > 1 ? (
           <div className="grid size-full grid-cols-2 place-content-center gap-2">
@@ -170,7 +170,7 @@ export function LembarSimpan({ rancangan: r, tutup }: { rancangan: Rancangan; tu
       <div className="flex min-w-0 flex-col gap-4">
         <div className="-mx-5 [scrollbar-width:none] overflow-x-auto px-5 md:mx-0 md:px-0">
           <Pilihan
-            label="Bentuk berkas"
+            label="Format file"
             pilihan={JENIS}
             nilai={jenis}
             ubah={setJenis}
@@ -201,26 +201,26 @@ export function LembarSimpan({ rancangan: r, tutup }: { rancangan: Rancangan; tu
             <>
               <Tombol ragam="kuning" ukuran="besar" onClick={() => void kirim()}>
                 <Share />
-                Simpan atau kirim
+                Simpan atau bagikan
               </Tombol>
               <p className="text-center text-sm text-arang">
-                Pilih {jenis === "video" ? "Simpan Video" : "Simpan Gambar"} supaya masuk ke galeri.
+                Pilih {jenis === "video" ? "Simpan Video" : "Simpan Gambar"} biar masuk ke galeri.
               </p>
             </>
           ) : (
             <Tombol ragam="kuning" ukuran="besar" disabled={!berkas} onClick={() => void unduh()}>
               <Download />
-              {s === "lain" ? "Unduh" : "Simpan ke HP"}
+              {s === "lain" ? "Download" : "Simpan ke HP"}
             </Tombol>
           )}
           {bagiDulu ? (
             <Tombol ragam="polos" ukuran="kecil" onClick={() => void unduh()}>
-              Simpan sebagai berkas
+              Simpan sebagai file
             </Tombol>
           ) : bisaBagi ? (
             <Tombol ragam="garis" ukuran="besar" onClick={() => void kirim()}>
               <Share />
-              Kirim
+              Bagikan
             </Tombol>
           ) : berkas?.length === 1 && jenis !== "video" && s === "lain" ? (
             <Tombol ragam="garis" ukuran="besar" onClick={() => void salin()}>
@@ -230,7 +230,7 @@ export function LembarSimpan({ rancangan: r, tutup }: { rancangan: Rancangan; tu
           ) : null}
           {dalamAplikasi() && berkas ? (
             <p className="text-center text-sm text-arang">
-              Tombolnya tidak jalan? Tekan lama gambarnya, lalu pilih simpan.
+              Tombolnya nggak jalan? Tekan lama gambarnya, lalu pilih simpan.
             </p>
           ) : null}
           {sudah ? (

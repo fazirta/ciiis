@@ -24,13 +24,13 @@ export function Lanjutkan() {
           </span>
         ))}
       </div>
-      <p className="min-w-50 flex-1 font-bold">Foto yang terakhir masih ada di HP ini.</p>
+      <p className="min-w-50 flex-1 font-bold">Foto terakhir kamu masih ada</p>
       <div className="flex gap-2">
         <Tautan href={foto.length < perluFoto(r) ? "/foto/kamera" : "/foto/hasil"} ukuran="kecil">
-          Lanjutkan
+          Lanjut edit
         </Tautan>
         <Tombol ragam="polos" ukuran="kecil" onClick={() => mulaiBaru()}>
-          Buang
+          Hapus
         </Tombol>
       </div>
     </div>

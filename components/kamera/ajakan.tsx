@@ -3,8 +3,8 @@ import { Gambar } from "@/components/gambar";
 import { isiOrang } from "@/lib/seni/orang";
 
 export const AJAKAN = {
-  judul: "Kami butuh kameramu sebentar.",
-  isi: "Pilih Izinkan kalau browsernya bertanya.",
+  judul: "Izinkan akses kamera",
+  isi: "Kalau muncul pop-up dari browser, klik Izinkan.",
 };
 
 const muka = (senang: boolean, melambai: boolean) =>

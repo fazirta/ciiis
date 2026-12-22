@@ -50,7 +50,7 @@ export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: numb
         ))}
       </div>
       <Geseran
-        label="Perbesar"
+        label="Zoom"
         nilai={f.geser.s}
         min={1}
         max={3}
@@ -62,7 +62,7 @@ export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: numb
         {sambung ? null : (
           <Tautan href={`/foto/kamera?ulang=${pilih}`} ragam="redup" ukuran="kecil">
             <Camera />
-            Ulang
+            Foto ulang
           </Tautan>
         )}
         <AmbilGaleri
@@ -77,7 +77,7 @@ export function TabFoto({ pilih, setPilih }: { pilih: number; setPilih: (i: numb
         </AmbilGaleri>
         <Tombol ragam="redup" ukuran="kecil" onClick={() => ubahFoto(f.id, { cermin: !f.cermin })}>
           <FlipHorizontal2 />
-          Balik
+          Mirror
         </Tombol>
         {sambung ? null : (
           <>

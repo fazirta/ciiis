@@ -18,7 +18,7 @@ export function FrameKu() {
   if (!isi.length) return null;
   return (
     <section className="mt-12 md:mt-16">
-      <h2 className="text-3xl md:text-5xl">Buatanmu</h2>
+      <h2 className="text-3xl md:text-5xl">Frame buatan kamu</h2>
       <ul className="-mx-5 mt-5 flex [scrollbar-width:none] gap-5 overflow-x-auto px-5 md:mx-0 md:mt-7 md:px-0">
         {isi.map((k) => (
           <li key={k.id} className="shrink-0">
@@ -41,7 +41,7 @@ export function FrameKu() {
               <p className="mr-auto max-w-36 truncate font-bold">{k.nama}</p>
               <Link
                 href={`/frame/buat?id=${k.id}`}
-                aria-label={`Ubah ${k.nama}`}
+                aria-label={`Edit ${k.nama}`}
                 className={kelasTombol({ ragam: "polos", ukuran: "ikon" }, "size-10")}
               >
                 <Pencil />

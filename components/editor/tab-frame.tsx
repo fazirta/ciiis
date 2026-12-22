@@ -110,7 +110,7 @@ export function TabFrame() {
             className="inline-flex items-center gap-2 rounded-full bg-abu px-4 py-2 font-bold"
           >
             <Pencil className="size-4" />
-            Ubah frame ini
+            Edit frame ini
           </Link>
         ) : null}
       </div>

@@ -42,7 +42,7 @@ export function TabFilter() {
       <div className="min-h-11">
         {kini.resep ? (
           <Geseran
-            label="Kekuatan"
+            label="Intensitas"
             nilai={r.kuat}
             min={0.2}
             langkah={0.05}

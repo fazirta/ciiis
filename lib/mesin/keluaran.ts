@@ -10,7 +10,7 @@ import { hurufSiap, lukisStrip, rakitStrip, type IsiStrip } from "./strip";
 export const LATAR_STORY = [
   { id: "belah", nama: "Merah-biru", warna: [C.merah, C.biru], logo: "#FFFFFF" },
   { id: "kuning", nama: "Kuning", warna: [C.kuning], logo: C.tinta },
-  { id: "jambu", nama: "Jambu", warna: ["#FFB3C1"], logo: "#7A2230" },
+  { id: "jambu", nama: "Pink", warna: ["#FFB3C1"], logo: "#7A2230" },
   { id: "hitam", nama: "Hitam", warna: [C.tinta], logo: "#FFFFFF" },
 ] as const;
 export type IdLatar = (typeof LATAR_STORY)[number]["id"];

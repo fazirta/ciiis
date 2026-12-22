@@ -53,14 +53,14 @@ function Kosong() {
         isi={isiOrang({ gaya: "keriting", baju: "#0090FF", muka: "lemes" })}
         className="hidup h-32 w-auto"
       />
-      <h1 className="mt-2 text-4xl">Belum ada fotonya.</h1>
-      <p className="mt-3 max-w-80 text-arang">Ambil empat foto dulu, nanti stripnya muncul di sini.</p>
+      <h1 className="mt-2 text-4xl">Belum ada foto</h1>
+      <p className="mt-3 max-w-80 text-arang">Foto dulu, nanti hasilnya muncul di sini.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2.5">
         <Tautan href="/foto" ukuran="besar">
           Mulai foto
         </Tautan>
         <Tautan href="/riwayat" ragam="garis" ukuran="besar">
-          Lihat fotoku
+          Buka Fotoku
         </Tautan>
       </div>
     </main>
@@ -119,15 +119,15 @@ export function Meja() {
           href={acara ? `/h/${acara.id}` : "/foto"}
           ragam="polos"
           ukuran="ikon"
-          aria-label={acara ? "Kembali ke halaman acara" : "Kembali ke daftar naskah"}
+          aria-label={acara ? "Kembali ke halaman acara" : "Kembali ke daftar tema"}
         >
           <ArrowLeft />
         </Tautan>
-        <h1 className="hidden pl-2 text-2xl md:block">{acara?.nama ?? "Strip kamu"}</h1>
+        <h1 className="hidden pl-2 text-2xl md:block">{acara?.nama ?? "Hasil foto"}</h1>
         <div className="ml-auto flex items-center gap-1">
           <button
             type="button"
-            aria-label="Urungkan"
+            aria-label="Undo"
             disabled={!bisaUrung}
             onClick={urungkan}
             className={kelasTombol({ ragam: "polos", ukuran: "ikon" })}
@@ -208,7 +208,7 @@ export function Meja() {
       </div>
 
       <section
-        aria-label="Hiasan strip"
+        aria-label="Edit strip"
         className="flex min-h-0 flex-col bg-white pb-[env(safe-area-inset-bottom)] md:row-start-2 md:pb-0"
       >
         <div className="h-53 overflow-y-auto overscroll-contain px-4 pt-3.5 md:order-2 md:h-auto md:flex-1 md:px-6 md:pt-6 md:pb-10">
@@ -219,7 +219,7 @@ export function Meja() {
           {tab === "foto" ? <TabFoto pilih={pilihFoto} setPilih={setFoto} /> : null}
         </div>
         <BarisTab
-          label="Bagian yang dihias"
+          label="Menu edit"
           tab={acara ? TAB.filter((t) => TAB_ACARA.includes(t.id)) : TAB}
           nilai={tab}
           ubah={setTab}

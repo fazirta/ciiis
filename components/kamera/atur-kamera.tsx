@@ -36,7 +36,7 @@ export function AturKamera({
   const a = useAtur();
   const adaSuara = useAdaSuara();
   return (
-    <Lembar buka={buka} tutup={tutup} judul="Atur kamera">
+    <Lembar buka={buka} tutup={tutup} judul="Pengaturan kamera">
       <div className="flex items-center justify-between gap-4 pb-3">
         <span className="font-bold">Hitung mundur</span>
         <Pilihan
@@ -48,45 +48,45 @@ export function AturKamera({
       </div>
       <div className="divide-y-2 divide-abu">
         <Sakelar
-          label="Jepret berurutan"
-          keterangan="Sekali tekan langsung empat foto"
+          label="Foto otomatis"
+          keterangan="Tekan sekali, langsung foto semuanya"
           aktif={a.berurutan}
           ubah={(berurutan) => a.ubah({ berurutan })}
         />
         {adegan ? (
           <Sakelar
-            label="Gambar adegan"
-            keterangan="Lalat, balon kata, dan benda lain yang ikut masuk foto"
+            label="Properti"
+            keterangan="Gambar tambahan di foto, misalnya lalat atau balon chat"
             aktif={adegan.aktif}
             ubah={adegan.ubah}
           />
         ) : null}
         {adaSuara ? (
           <Sakelar
-            label="Bacakan aba-aba"
-            keterangan="Enak kalau HP-nya ditaruh agak jauh"
+            label="Suara arahan pose"
+            keterangan="Berguna kalau HP-nya ditaruh agak jauh"
             aktif={a.bacakan}
             ubah={(bacakan) => a.ubah({ bacakan })}
           />
         ) : null}
-        <Sakelar label="Bunyi hitung mundur" aktif={a.bunyi} ubah={(bunyi) => a.ubah({ bunyi })} />
+        <Sakelar label="Suara hitung mundur" aktif={a.bunyi} ubah={(bunyi) => a.ubah({ bunyi })} />
         {depan ? (
           <>
             <Sakelar
-              label="Lampu layar"
-              keterangan="Layar jadi putih terang buat menerangi muka"
+              label="Flash layar"
+              keterangan="Layar jadi putih terang biar muka nggak gelap"
               aktif={a.lampu}
               ubah={(lampu) => a.ubah({ lampu })}
             />
             <Sakelar
-              label="Seperti cermin"
-              keterangan="Matikan kalau tulisan di bajumu terbalik"
+              label="Mirror"
+              keterangan="Matikan kalau tulisan di baju kelihatan kebalik"
               aktif={a.cermin}
               ubah={(cermin) => a.ubah({ cermin })}
             />
           </>
         ) : senter.bisa ? (
-          <Sakelar label="Lampu senter" aktif={senter.nyala} ubah={ubahSenter} />
+          <Sakelar label="Senter" aktif={senter.nyala} ubah={ubahSenter} />
         ) : null}
       </div>
     </Lembar>
