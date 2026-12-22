@@ -5,14 +5,14 @@ import { HARI_ACARA } from "@/lib/acara";
 export default function NotFound() {
   return (
     <Halangan
-      judul="Acaranya sudah bubar."
-      isi={`Albumnya hilang ${HARI_ACARA} hari setelah dibuat, atau tautannya terpotong. Coba pindai lagi kode QR-nya.`}
+      judul="Acara nggak ditemukan"
+      isi={`Album otomatis dihapus ${HARI_ACARA} hari setelah dibuat. Kalau acaranya masih baru, coba scan lagi QR-nya.`}
     >
       <Tautan href="/foto" ukuran="besar">
-        Foto sendiri
+        Mulai foto
       </Tautan>
       <Tautan href="/hajatan" ragam="garis" ukuran="besar">
-        Soal Hajatan
+        Tentang Hajatan
       </Tautan>
     </Halangan>
   );

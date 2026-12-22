@@ -5,7 +5,7 @@ import { Kepala } from "@/components/situs/kepala";
 
 export const metadata: Metadata = {
   title: "Fotoku",
-  description: "Strip yang pernah kamu buat di HP ini.",
+  description: "Semua foto yang pernah kamu simpan di HP ini.",
   robots: { index: false },
 };
 

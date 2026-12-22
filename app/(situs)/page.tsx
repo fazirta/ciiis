@@ -12,18 +12,18 @@ import { DAFTAR_FRAME } from "@/lib/frame";
 
 const SIMPANAN = [
   {
-    apa: "Foto sendiri atau segeng",
-    mana: "Di HP-mu saja. Kami tidak pernah menerima filenya.",
+    apa: "Foto biasa",
+    mana: "Cuma ada di HP kamu, nggak di-upload ke mana-mana.",
     lama: "Sampai kamu hapus",
   },
   {
     apa: "Sebelahan",
-    mana: "Dikunci di HP-mu sebelum dikirim, dan kuncinya cuma ada di tautan. Kami tidak bisa membukanya.",
+    mana: "Dienkripsi dulu sebelum dikirim, jadi cuma bisa dibuka lewat linknya.",
     lama: "24 jam",
   },
   {
     apa: "Hajatan",
-    mana: "Masuk album kalau tamunya setuju. Tuan rumah bisa menghapus kapan saja.",
+    mana: "Masuk ke album acara kalau tamunya setuju. Yang punya acara bisa hapus kapan aja.",
     lama: "30 hari",
   },
 ];
@@ -31,37 +31,35 @@ const SIMPANAN = [
 const TANYA = [
   {
     tanya: "Beneran gratis?",
-    jawab:
-      "Iya. Semua frame, filter, dan ukuran simpan terbuka dari awal. Tulisan ciiis di bawah strip juga boleh kamu matikan.",
+    jawab: "Iya, semua frame dan filternya bisa dipakai gratis. Logo ciiis di bawah foto juga bisa dihapus.",
   },
   {
-    tanya: "Bisa dicetak?",
+    tanya: "Hasilnya bisa dicetak?",
     jawab: (
       <>
-        Bisa. Simpan sebagai lembar 4R, isinya dua strip dengan garis potong di tengah. Percetakan foto mana
-        pun bisa mencetaknya. <Link href="/photobox-online">Ini cara mintanya</Link> supaya tidak terpotong.
+        Bisa. Pas mau simpan, pilih Cetak. Hasilnya ukuran 4R isi dua strip, tinggal dibawa ke tempat cetak
+        foto. <Link href="/photobox-online">Baca cara cetaknya dulu</Link> biar pinggirnya nggak kepotong.
       </>
     ),
   },
   {
-    tanya: "Kameranya tidak mau nyala",
+    tanya: "Kenapa kameranya nggak nyala?",
     jawab: (
       <>
-        Biasanya karena tautannya dibuka dari dalam Instagram atau TikTok, atau izinnya pernah ditolak.
-        Langkahnya ada di <Link href="/bantuan">halaman bantuan</Link>. Sambil menunggu, kamu bisa pakai foto
-        dari galeri.
+        Biasanya karena linknya dibuka dari dalam Instagram atau TikTok, atau izin kameranya pernah ditolak.
+        Cara mengatasinya ada di <Link href="/bantuan">halaman bantuan</Link>. Kalau buru-buru, pakai foto
+        dari galeri juga bisa.
       </>
     ),
   },
   {
-    tanya: "Aku tidak mau pakai aba-aba",
-    jawab:
-      "Pilih “Gaya bebas” sebelum mulai. Fotonya empat kali seperti biasa, tanpa naskah dan tanpa gambar tambahan.",
+    tanya: "Harus ikut arahan posenya?",
+    jawab: "Nggak harus. Pilih Gaya bebas kalau mau pose sendiri, fotonya tetap 4 kali.",
   },
   {
-    tanya: "Kenapa merah dan biru?",
+    tanya: "Kenapa warnanya merah biru?",
     jawab:
-      "Itu warna latar pas foto. Yang lahir di tahun ganjil pakai merah, yang tahun genap pakai biru. Kamu bisa menukarnya di bagian bawah halaman ini.",
+      "Dari warna latar pas foto. Tahun lahir ganjil pakai merah, genap pakai biru. Warnanya bisa kamu ganti di bagian paling bawah halaman.",
   },
 ];
 
@@ -73,15 +71,13 @@ export default function Page() {
         <section className="relative flex min-h-svh flex-col overflow-hidden bg-latar pt-18 text-white md:h-svh md:max-h-240 md:min-h-160 md:pt-22">
           <div className="relative z-10 px-5 pt-3 md:pointer-events-none md:px-10 md:pt-[4svh] md:*:pointer-events-auto">
             <h1 className="text-[15.5vw] md:text-[min(7.6vw,14.5svh)]">
-              Pas foto,
+              Satu, dua,
               <br />
-              tapi boleh
-              <br />
-              ketawa.
+              tiga, ciiis!
             </h1>
             <p className="mt-4 max-w-88 text-[17px] leading-snug font-semibold text-pada-latar md:mt-5 md:max-w-92 md:text-lg">
-              Photobooth di browser HP. Pilih naskahnya, ikuti empat aba-aba, simpan stripnya. Gratis dan
-              tanpa daftar.
+              Photobooth online gratis, langsung dari browser HP. Pilih tema, ikuti arahan posenya, terus
+              simpan hasilnya. Nggak perlu daftar.
             </p>
             <div className="mt-5 flex gap-2.5 md:mt-6">
               <Tautan href="/foto" ragam="terang" ukuran="besar">
@@ -97,10 +93,10 @@ export default function Page() {
 
         <section className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-30">
           <div className="mb-8 md:mb-12 md:grid md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
-            <h2 className="text-[13vw] md:text-[min(7vw,104px)]">Bingung gaya? Ada naskahnya.</h2>
+            <h2 className="text-[13vw] md:text-[min(7vw,104px)]">Bingung mau pose apa?</h2>
             <p className="mt-4 max-w-105 text-lg leading-snug text-arang md:mt-0 md:pb-2 md:text-xl">
-              Setiap jepretan punya aba-aba dan benda yang ikut masuk foto. Kamu tinggal nurut, hasilnya jadi
-              cerita empat babak.
+              Pilih temanya aja. Tiap foto ada arahan pose dan properti yang muncul otomatis, jadi nggak bakal
+              mati gaya.
             </p>
           </div>
           <PilihNaskah />
@@ -109,12 +105,12 @@ export default function Page() {
         <section className="overflow-hidden bg-abu pt-18 pb-10 md:pt-28 md:pb-16">
           <div className="mx-auto mb-10 max-w-360 px-5 md:mb-14 md:flex md:items-end md:justify-between md:gap-12 md:px-10">
             <h2 className="max-w-[9em] text-[13vw] md:text-[min(6.4vw,92px)]">
-              Framenya dari yang sering kamu lihat.
+              Ada {DAFTAR_FRAME.length} frame, gratis semua
             </h2>
             <div className="mt-4 max-w-96 md:mt-0 md:pb-2">
               <p className="text-lg leading-snug text-arang">
-                Struk kafe, spanduk pecel lele, kaleng kerupuk, rapor. Ada {DAFTAR_FRAME.length}, tulisannya
-                bisa kamu ganti semua.
+                Dari struk belanja, spanduk pecel lele, kaleng kerupuk, sampai rapor. Tulisannya bisa kamu
+                ganti sendiri.
               </p>
               <Tautan href="/frame" className="mt-4">
                 Lihat semua frame
@@ -128,7 +124,7 @@ export default function Page() {
         <Meja />
 
         <section className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-30">
-          <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Fotomu disimpan di mana?</h2>
+          <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Foto kamu disimpan di mana?</h2>
           <div className="mt-8 md:mt-12">
             {SIMPANAN.map((s) => (
               <div
@@ -142,12 +138,12 @@ export default function Page() {
             ))}
           </div>
           <Tautan href="/privasi" ragam="garis" className="mt-7">
-            Baca aturan privasinya
+            Baca kebijakan privasi
           </Tautan>
         </section>
 
         <section className="mx-auto grid max-w-360 gap-8 px-5 pb-20 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-10 md:pb-34">
-          <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Yang sering ditanya</h2>
+          <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Sering ditanyain</h2>
           <DaftarTanya isi={TANYA} />
         </section>
       </main>

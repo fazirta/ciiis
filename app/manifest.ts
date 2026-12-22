@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Ciiis photobooth",
     short_name: "Ciiis",
-    description: "Photobooth online yang ngasih tahu gayanya.",
+    description: "Photobooth online gratis dari browser HP.",
     lang: "id",
     start_url: "/foto",
     scope: "/",

@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/frame/[id]">): Pr
   const f = cariFrame((await params).id);
   if (!f) return {};
   return {
-    title: `Frame ${f.nama} buat photobooth online`,
-    description: `${f.cerita} Buka di browser HP, isi ${f.jumlah} foto, langsung jadi strip. Gratis.`,
+    title: `Frame photobooth ${f.nama}`,
+    description: `${f.cerita} Isi ${f.jumlah} foto, gratis, langsung dari browser HP.`,
     alternates: { canonical: `/frame/${f.id}` },
   };
 }
@@ -43,13 +43,13 @@ async function Isi({ params }: Pick<PageProps<"/frame/[id]">, "params">) {
     (x) => UKURAN_CONTOH(x.id).w === 480,
   );
   const { w, h } = UKURAN_CONTOH(f.id);
-  const ukuran = w > h ? "8,6 × 5,4 cm, seukuran kartu" : w > 480 ? "10 × 15 cm (4R)" : "5 × 15 cm";
+  const ukuran = w > h ? "8,6 × 5,4 cm (seukuran KTP)" : w > 480 ? "10 × 15 cm (4R)" : "5 × 15 cm";
   return (
     <main>
       <div className="mx-auto md:grid md:max-w-none md:grid-cols-[1fr_1.1fr] md:gap-[5vw] md:pr-[5vw]">
         <CobaFrame id={f.id} />
         <div className="px-5 pt-12 pb-18 md:col-start-2 md:max-w-150 md:px-0 md:pb-28">
-          <h2 className="text-2xl">Aba-aba bawaannya</h2>
+          <h2 className="text-2xl">Arahan posenya</h2>
           <ol className="mt-3 border-t-2 border-tinta">
             {n.adegan.slice(0, Math.max(3, f.jumlah)).map((a) => (
               <li key={a.arahan} className="border-b-2 border-abu py-3 font-judul text-xl font-bold">
@@ -58,24 +58,24 @@ async function Isi({ params }: Pick<PageProps<"/frame/[id]">, "params">) {
             ))}
           </ol>
           <p className="mt-3 text-arang">
-            Mau gaya sendiri? Naskahnya bisa diganti di{" "}
+            Mau tema lain? Pilih di{" "}
             <Link href="/foto" className="font-bold text-tinta underline underline-offset-4">
-              daftar naskah
+              daftar tema
             </Link>
             .
           </p>
-          <h2 className="mt-12 text-2xl">Kalau mau dicetak</h2>
+          <h2 className="mt-12 text-2xl">Ukuran cetak</h2>
           <p className="mt-3 text-lg leading-snug text-arang">
-            Isinya {f.jumlah} foto, ukuran jadinya {ukuran}. Simpan sebagai lembar cetak, lalu{" "}
+            Isinya {f.jumlah} foto, ukurannya {ukuran}. Kalau mau dicetak, baca dulu{" "}
             <Link href="/photobox-online" className="font-bold text-tinta underline underline-offset-4">
-              bawa ke tukang cetak foto
+              cara cetaknya
             </Link>
             .
           </p>
         </div>
       </div>
       <section className="bg-abu py-16 md:py-24">
-        <h2 className="mx-auto max-w-360 px-5 text-4xl md:px-10 md:text-6xl">Frame yang lain</h2>
+        <h2 className="mx-auto max-w-360 px-5 text-4xl md:px-10 md:text-6xl">Frame lainnya</h2>
         <ul className="mx-auto mt-8 flex max-w-360 [scrollbar-width:none] gap-5 overflow-x-auto px-5 md:gap-8 md:px-10">
           {lain.map((x) => (
             <li key={x.id} className="shrink-0">

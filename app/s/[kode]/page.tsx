@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { Sambungan } from "@/components/sebelahan/sambungan";
 
 export const metadata: Metadata = {
-  title: "Ada yang ngajak foto sebelahan",
-  description: "Buka, ambil empat foto di bagianmu, lalu gambarnya menyambung jadi satu strip.",
+  title: "Kamu diajak foto bareng",
+  description: "Buka link ini, foto 4 kali, nanti digabung jadi satu strip.",
   robots: { index: false },
   referrer: "no-referrer",
 };

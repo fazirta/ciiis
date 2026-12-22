@@ -10,7 +10,7 @@ const PILIHAN = [
 
 export const PilihLatar = ({ className }: { className?: string }) => (
   <Pilihan
-    label="Tahun lahirmu ganjil atau genap?"
+    label="Tahun lahir kamu ganjil atau genap?"
     pilihan={PILIHAN}
     nilai={useLatar()}
     ubah={gantiLatar}

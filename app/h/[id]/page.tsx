@@ -9,8 +9,8 @@ type Props = PageProps<"/h/[id]">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await bacaAcara((await params).id);
   return {
-    title: a ? `Foto di ${a.nama}` : "Acaranya tidak ada",
-    description: "Ambil foto dari HP-mu, tulis ucapan, lalu stripnya masuk ke album acara.",
+    title: a ? `Foto di ${a.nama}` : "Acara nggak ditemukan",
+    description: "Foto langsung dari HP kamu, hasilnya masuk ke album acara.",
     robots: { index: false },
   };
 }

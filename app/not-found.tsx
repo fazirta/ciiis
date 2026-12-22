@@ -3,7 +3,10 @@ import { Tautan } from "@/components/ui/tombol";
 
 export default function NotFound() {
   return (
-    <Halangan judul="Orangnya sudah pergi." isi="Halaman ini tidak ada, atau alamatnya salah ketik.">
+    <Halangan
+      judul="Halaman nggak ditemukan"
+      isi="Mungkin alamatnya salah ketik atau halamannya udah dihapus."
+    >
       <Tautan href="/foto" ukuran="besar">
         Mulai foto
       </Tautan>

@@ -8,72 +8,72 @@ import { SAMBUNG, type IdSambung } from "@/lib/naskah";
 import { stripSebelahanSvg } from "@/lib/seni/susun";
 
 export const metadata: Metadata = {
-  title: "Photobooth LDR, foto berdua walau beda jam",
+  title: "Photobooth LDR online gratis",
   description:
-    "Photobooth online buat pasangan LDR. Foto bergantian lewat satu tautan, posenya diarahkan supaya menyambung, jadi satu strip berdua.",
+    "Photobooth online buat yang lagi LDR. Fotonya gantian lewat satu link, nanti digabung jadi satu strip berdua. Gratis, tanpa aplikasi.",
 };
 
 const KISAH = [
   {
     wib: "21.10",
     cet: "15.10",
-    rani: "Foto empat kali di kamar, lampu tidur dinyalakan.",
-    dimas: "Kuliah, duduk paling belakang.",
+    rani: "Foto duluan sebelum tidur",
+    dimas: "Lagi di kampus",
   },
   {
     wib: "21.14",
     cet: "15.14",
-    rani: "Kirim tautannya lewat WhatsApp.",
-    dimas: "Baca pesannya di bawah meja.",
+    rani: "Kirim link ke WA",
+    dimas: "Baca chat dari Rani",
   },
-  { wib: "23.00", cet: "17.00", rani: "Tidur.", dimas: "Pulang, kehujanan, masak mi." },
+  { wib: "23.00", cet: "17.00", rani: "Tidur", dimas: "Pulang kuliah" },
   {
     wib: "02.40",
     cet: "20.40",
-    rani: "Masih tidur.",
-    dimas: "Foto bagiannya di dapur. Foto Rani ada di pinggir kameranya.",
+    rani: "Masih tidur",
+    dimas: "Lanjut foto di rumah",
   },
-  { wib: "06.05", cet: "00.05", rani: "Bangun. Stripnya sudah jadi.", dimas: "Baru mau tidur." },
+  { wib: "06.05", cet: "00.05", rani: "Bangun, fotonya udah jadi", dimas: "Siap-siap tidur" },
 ];
 
 const SISIPAN: Record<IdSambung, { teks: { kiri: string; kanan: string; bawah: string }; saran: string }> = {
   kangen: {
-    teks: { kiri: "Bandung", kanan: "Rotterdam", bawah: "Beda enam jam, tetap satu strip." },
-    saran: "Buat yang baru sebulan pisah dan masih rajin menghitung hari.",
+    teks: { kiri: "Bandung", kanan: "Rotterdam", bawah: "Beda 6 jam" },
+    saran: "Buat yang baru mulai LDR",
   },
   payung: {
-    teks: { kiri: "Bogor", kanan: "Surabaya", bawah: "Yang hujan cuma Bogor." },
-    saran: "Buat malam Minggu yang batal ketemu gara-gara kereta mahal.",
+    teks: { kiri: "Bogor", kanan: "Surabaya", bawah: "Malmingan online dulu" },
+    saran: "Buat yang batal ketemu pas weekend",
   },
   ngopi: {
-    teks: { kiri: "Medan", kanan: "Jogja", bawah: "Ngopi sachet, rasanya sama." },
-    saran: "Buat sahabat sekos yang sekarang cuma ketemu di grup.",
+    teks: { kiri: "Medan", kanan: "Jogja", bawah: "Kangen ngopi bareng" },
+    saran: "Buat temen lama yang udah beda kota",
   },
   adu: {
-    teks: { kiri: "Kakak", kanan: "Adik", bawah: "Skor sementara 1-1." },
-    saran: "Buat kakak adik yang dari kecil tidak pernah akur di foto.",
+    teks: { kiri: "Kakak", kanan: "Adik", bawah: "Skor sementara 1-1" },
+    saran: "Buat kakak adik yang lagi jauhan",
   },
 };
 
 const TANYA = [
   {
-    tanya: "Kenapa tidak foto bareng lewat video call?",
+    tanya: "Bedanya apa sama foto lewat video call?",
     jawab:
-      "Karena jamnya sering tidak ketemu dan gambarnya sering patah-patah. Kalau bergantian, tiap orang foto pakai kamera HP-nya sendiri, jadi hasilnya sama tajam.",
+      "Kalau lewat video call, gambarnya sering pecah dan jamnya harus sama. Di sini fotonya gantian pakai kamera HP masing-masing, jadi hasilnya lebih jernih.",
   },
   {
-    tanya: "Dia harus daftar dulu?",
-    jawab: "Tidak. Dia tinggal membuka tautanmu di browser, foto empat kali, selesai.",
+    tanya: "Dia harus daftar juga?",
+    jawab: "Nggak perlu. Dia tinggal buka link dari kamu dan langsung foto.",
   },
   {
-    tanya: "Kalau dia baru sempat besok malam?",
+    tanya: "Kalau dia baru bisa besok?",
     jawab:
-      "Tautannya hidup 24 jam. Kalau kira-kira lewat, foto bagianmu besok saja supaya waktunya cukup buat kalian berdua.",
+      "Linknya berlaku 24 jam sejak kamu kirim. Kalau kira-kira nggak keburu, mending kamu fotonya besok aja.",
   },
   {
-    tanya: "Fotonya aman?",
+    tanya: "Fotonya aman nggak?",
     jawab:
-      "Fotonya dikunci di HP-mu sebelum dikirim dan kuncinya cuma ada di tautan. Kami tidak bisa membukanya, dan setelah 24 jam berkasnya dibuang.",
+      "Aman. Fotonya dienkripsi sebelum dikirim dan cuma bisa dibuka lewat linknya. Setelah 24 jam otomatis dihapus.",
   },
 ];
 
@@ -95,11 +95,11 @@ export default function Page() {
           <span aria-hidden className="absolute inset-y-0 right-0 w-1/2 bg-seberang" />
           <div className="relative px-5 pt-3 md:px-10 md:pt-[3svh]">
             <h1 className="mx-auto max-w-[7em] text-center text-[14.5vw] md:text-[min(8vw,14svh)]">
-              Pacarnya jauh, fotonya dempet.
+              Photobooth buat yang LDR
             </h1>
             <div className="mt-6 flex justify-center">
               <Tautan href="/sebelahan/foto" ragam="kuning" ukuran="besar">
-                Foto bagianku
+                Mulai foto berdua
               </Tautan>
             </div>
             <div className="mx-auto mt-14 max-w-300 md:mt-20">
@@ -126,10 +126,9 @@ export default function Page() {
         <section className="bg-abu">
           <div className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-28">
             <div className="md:grid md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
-              <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Pilih suasananya</h2>
+              <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Pilih temanya</h2>
               <p className="mt-4 max-w-105 text-lg leading-snug text-arang md:mt-0 md:pb-2">
-                Tiap naskah punya empat gaya yang berpasangan. Kamu menyodorkan tangan ke kanan, dia menyambut
-                dari kiri.
+                Posenya dibuat berpasangan, jadi pas digabung kelihatan kayak foto di tempat yang sama.
               </p>
             </div>
             <ul className="mt-9 grid grid-cols-2 gap-x-5 gap-y-10 md:mt-14 md:grid-cols-4 md:gap-8">
@@ -140,7 +139,7 @@ export default function Page() {
                     <Gambar
                       kotak={`0 0 ${s.w} ${s.h}`}
                       isi={s.isi}
-                      judul={`Contoh strip naskah ${SAMBUNG[id].nama}`}
+                      judul={`Contoh strip tema ${SAMBUNG[id].nama}`}
                       className="block h-auto w-full"
                     />
                     <h3 className="mt-4 text-2xl md:text-3xl">{SAMBUNG[id].nama}</h3>
@@ -154,7 +153,7 @@ export default function Page() {
 
         <section className="mx-auto grid max-w-360 gap-8 px-5 py-18 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-10 md:py-30">
           <div>
-            <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Yang ditanya pejuang LDR</h2>
+            <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Sering ditanyain</h2>
             <Tautan href="/sebelahan" ragam="garis" className="mt-6">
               Lihat cara kerjanya
             </Tautan>

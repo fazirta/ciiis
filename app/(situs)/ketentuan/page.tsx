@@ -4,29 +4,28 @@ import { Bacaan, Kontak, type Bagian } from "@/components/situs/bacaan";
 import { HARI_ACARA, MAKS_STRIP } from "@/lib/acara";
 
 export const metadata: Metadata = {
-  title: "Ketentuan",
-  description:
-    "Aturan memakai Ciiis: hak atas foto, yang tidak boleh diunggah, dan tanggung jawab tuan rumah.",
+  title: "Syarat dan ketentuan",
+  description: "Syarat dan ketentuan memakai Ciiis untuk foto biasa, Sebelahan, dan Hajatan.",
 };
 
 const BAGIAN: Bagian[] = [
   {
-    id: "punyamu",
-    judul: "Fotomu tetap punyamu",
+    id: "hak-foto",
+    judul: "Hak atas foto",
     isi: (
       <p>
-        Kami tidak mengambil hak apa pun atas foto dan strip yang kamu buat. Mau dicetak, diunggah, dipasang
-        di undangan, atau dijadikan stiker WhatsApp, silakan.
+        Foto dan strip yang kamu buat tetap milik kamu. Kamu bebas mencetak, membagikan, atau memakainya untuk
+        keperluan apa pun.
       </p>
     ),
   },
   {
     id: "frame",
-    judul: "Frame dan karakternya",
+    judul: "Frame dan karakter",
     isi: (
       <p>
-        Boleh dipakai buat keperluan pribadi dan buat acara, termasuk acara klien yang kamu tangani. Yang
-        tidak boleh adalah menjual ulang gambar frame, stiker, atau karakternya sebagai barang tersendiri.
+        Frame, stiker, dan karakter Ciiis boleh dipakai untuk keperluan pribadi maupun acara, termasuk acara
+        klien kamu. Gambarnya tidak boleh dijual ulang secara terpisah.
       </p>
     ),
   },
@@ -35,62 +34,62 @@ const BAGIAN: Bagian[] = [
     judul: "Foto orang lain",
     isi: (
       <p>
-        Pastikan orangnya tahu dan mau. Jangan memakai foto orang tanpa izin, apalagi buat mengejek, menipu,
-        atau berpura-pura jadi dia.
+        Minta izin dulu sebelum memakai foto orang lain. Dilarang memakai foto orang lain untuk mengejek,
+        menipu, atau menyamar.
       </p>
     ),
   },
   {
     id: "dilarang",
-    judul: "Yang tidak boleh dikirim",
+    judul: "Konten yang dilarang",
     isi: (
       <>
         <p>
-          Foto telanjang atau seksual, kekerasan, ujaran kebencian, dan apa pun yang melanggar hukum
-          Indonesia. Kalau menyangkut anak, tidak ada toleransi sama sekali.
+          Dilarang mengirim foto yang mengandung pornografi, kekerasan, ujaran kebencian, atau hal lain yang
+          melanggar hukum di Indonesia, terutama yang melibatkan anak.
         </p>
         <p>
-          Acara yang isinya begitu kami hapus tanpa pemberitahuan, dan kalau hukum mewajibkan, kami laporkan.
+          Acara yang melanggar akan kami hapus tanpa pemberitahuan. Kalau diwajibkan oleh hukum, kami juga
+          akan melaporkannya ke pihak berwenang.
         </p>
-        <Kontak awal="Menemukan yang seperti itu? Kirim tautannya ke" />
+        <Kontak awal="Menemukan konten seperti ini? Kirim linknya ke" />
       </>
     ),
   },
   {
-    id: "tuan-rumah",
-    judul: "Kalau kamu tuan rumah",
+    id: "pemilik-acara",
+    judul: "Untuk pemilik acara",
     isi: (
       <>
         <p>
-          Isi album acaramu tanggung jawabmu. Beri tahu tamu kalau stripnya bakal tampil di layar, sembunyikan
-          yang tidak pantas, dan hapus kalau ada yang minta.
+          Kamu bertanggung jawab atas isi album acara kamu. Beri tahu tamu kalau fotonya akan tampil di layar,
+          dan hapus foto yang tidak pantas atau yang diminta untuk dihapus.
         </p>
         <p>
-          Simpan tautan pengelolanya baik-baik. Kuncinya tidak kami simpan, jadi kami tidak bisa membuatkan
-          yang baru kalau hilang.
+          Simpan link admin baik-baik. Kami tidak menyimpannya, jadi kami tidak bisa membuatkan yang baru
+          kalau linknya hilang.
         </p>
       </>
     ),
   },
   {
     id: "batas",
-    judul: "Ada batasnya",
+    judul: "Batas penyimpanan",
     isi: (
       <p>
-        Satu acara muat {MAKS_STRIP} strip dan hidup {HARI_ACARA} hari. Sebelahan hidup 24 jam. Unduh dulu
-        sebelum lewat, karena yang sudah terhapus tidak bisa dikembalikan. Rinciannya ada di{" "}
-        <Link href="/privasi">halaman privasi</Link>.
+        Satu acara bisa menampung {MAKS_STRIP} strip dan disimpan selama {HARI_ACARA} hari. Link Sebelahan
+        berlaku 24 jam. Download fotonya sebelum itu, karena foto yang sudah terhapus tidak bisa dikembalikan.
+        Detailnya ada di <Link href="/privasi">kebijakan privasi</Link>.
       </p>
     ),
   },
   {
-    id: "jaminan",
-    judul: "Kalau situsnya ngadat",
+    id: "layanan",
+    judul: "Ketersediaan layanan",
     isi: (
       <p>
-        Ciiis gratis dan dijalankan semampunya. Kami berusaha menjaganya tetap hidup, tapi tidak bisa menjamin
-        tidak pernah mati. Buat acara penting, coba dulu sehari sebelumnya di tempat acaranya, sekalian cek
-        sinyalnya.
+        Ciiis gratis dan kami tidak bisa menjamin layanannya selalu tersedia. Kalau mau dipakai untuk acara
+        penting, coba dulu di lokasi sehari sebelumnya.
       </p>
     ),
   },
@@ -99,8 +98,8 @@ const BAGIAN: Bagian[] = [
 export default function Page() {
   return (
     <Bacaan
-      judul="Aturan mainnya"
-      pembuka="Pendek saja. Dengan memakai Ciiis, kamu setuju dengan yang di bawah ini."
+      judul="Syarat dan ketentuan"
+      pembuka="Dengan memakai Ciiis, kamu setuju dengan ketentuan di bawah ini."
       tanggal="29 Desember 2026"
       bagian={BAGIAN}
     />

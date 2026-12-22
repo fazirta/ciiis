@@ -15,7 +15,7 @@ import { KOTAK_PENJOR, penjor } from "@/lib/seni/janur";
 export const metadata: Metadata = {
   title: "Photobooth buat nikahan dan acara",
   description:
-    "Buat acaranya, cetak kartu QR, taruh di meja. Tamu foto dari HP masing-masing, stripnya masuk album dan layar besar. Gratis.",
+    "Bikin photobooth sendiri buat acara kamu. Cetak QR, taruh di meja, tamu foto dari HP masing-masing, hasilnya masuk ke satu album. Gratis.",
 };
 
 const CONTOH: Acara = {
@@ -31,12 +31,12 @@ const CONTOH: Acara = {
   habis: 0,
 };
 const TAMU = [
-  ["Geng kos Cisitu", "Rendangnya juara. Pengantinnya juga."],
-  ["Keluarga Pak Haji Udin", "Semoga awet kayak panci Oma."],
-  ["Tim lantai 4", "Dimas, Senin tetap rapat jam sembilan."],
-  ["Bridesmaid", "Bunganya sudah ketangkep, tinggal calonnya."],
-  ["Teman SMP Rani", "Dulu rebutan penghapus, sekarang nikah duluan."],
-  ["Om dan Tante Bekasi", "Selamat menempuh hidup baru, Nak."],
+  ["Geng kos Cisitu", "Happy wedding! Rendangnya enak banget 😭"],
+  ["Keluarga Pak Haji Udin", "Semoga sakinah mawaddah warahmah"],
+  ["Tim lantai 4", "Selamat Dimas! Senin jangan lupa masuk wkwk"],
+  ["Bridesmaid", "Akhirnya sah jugaaa, happy for you Ran!"],
+  ["Teman SMP Rani", "Nggak nyangka Rani nikah duluan"],
+  ["Om dan Tante Bekasi", "Selamat menempuh hidup baru, Nak"],
 ] as const;
 const STRIP: StripAcara[] = TAMU.map(([nama, ucapan], i) => ({
   id: `tamu-${i}`,
@@ -53,55 +53,54 @@ const STRIP: StripAcara[] = TAMU.map(([nama, ucapan], i) => ({
 const DAPAT = [
   {
     apa: "Album",
-    isi: "Semua strip terkumpul di satu halaman yang cuma terbuka lewat tautan. Yang kurang pantas bisa kamu sembunyikan atau hapus.",
+    isi: "Semua foto tamu kumpul di satu halaman. Kalau ada yang kurang pantas, bisa kamu sembunyikan atau hapus.",
   },
   {
     apa: "Ucapan",
-    isi: "Tamu boleh menulis pesan pendek waktu mengirim strip. Bisa kamu salin semuanya sekaligus.",
+    isi: "Tamu bisa sekalian nulis ucapan pas kirim foto.",
   },
   {
     apa: "Layar besar",
-    isi: "Strip baru dijemur sendiri di TV atau proyektor, lengkap dengan kode QR buat yang belum kebagian.",
+    isi: "Foto yang masuk bisa langsung tampil di TV atau proyektor.",
   },
   {
-    apa: "Unduhan",
-    isi: "Satu berkas ZIP isi semua strip dan ucapannya, siap dicetak atau disimpan.",
+    apa: "Download sekaligus",
+    isi: "Semua foto dan ucapan bisa di-download jadi satu file ZIP.",
   },
 ];
 
 const TANYA = [
   {
-    tanya: "Berapa biayanya?",
-    jawab: "Belum ada. Semua yang kamu lihat di halaman ini gratis.",
+    tanya: "Biayanya berapa?",
+    jawab: "Gratis. Semua fitur di halaman ini bisa dipakai tanpa bayar.",
   },
   {
-    tanya: "Tamunya harus pasang aplikasi?",
+    tanya: "Tamu harus install aplikasi?",
     jawab:
-      "Tidak, dan tidak perlu bikin akun. Kode QR-nya membuka halaman biasa di browser. Tamu yang kameranya bermasalah bisa pakai foto dari galeri.",
+      "Nggak perlu, bikin akun juga nggak. Habis scan QR langsung kebuka di browser. Kalau kameranya bermasalah, tamu bisa pakai foto dari galeri.",
   },
   {
-    tanya: "Berapa banyak yang muat?",
-    jawab: `Satu acara muat ${MAKS_STRIP} strip dan disimpan ${HARI_ACARA} hari sejak dibuat. Unduh semuanya sebelum itu, karena setelahnya terhapus dari server.`,
+    tanya: "Maksimal berapa foto?",
+    jawab: `Satu acara bisa nampung ${MAKS_STRIP} strip dan disimpan ${HARI_ACARA} hari sejak dibuat. Setelah itu otomatis dihapus, jadi jangan lupa di-download dulu.`,
   },
   {
     tanya: "Kalau sinyal di gedungnya jelek?",
     jawab:
-      "Stripnya dirangkai di HP tamu, jadi yang dikirim cuma satu gambar yang ukurannya di bawah 1 MB. Kalau sinyalnya benar-benar hilang, tamu masih bisa menyimpan stripnya di HP.",
+      "Yang dikirim cuma satu gambar di bawah 1 MB, jadi sinyal pas-pasan harusnya masih bisa. Kalau bener-bener nggak ada sinyal, fotonya tetap bisa disimpan di HP tamu.",
   },
   {
-    tanya: "Siapa yang bisa melihat albumnya?",
+    tanya: "Siapa aja yang bisa lihat albumnya?",
     jawab: (
       <>
-        Yang memegang tautan acaramu. Kamu juga bisa menutupnya supaya cuma tuan rumah yang bisa melihat. Tamu
-        yang berubah pikiran bisa menarik stripnya sendiri. Lengkapnya ada di{" "}
+        Semua yang punya link atau QR acaranya. Kalau mau, albumnya bisa ditutup biar cuma kamu yang bisa
+        lihat. Tamu juga bisa hapus fotonya sendiri. Lengkapnya ada di{" "}
         <Link href="/privasi">halaman privasi</Link>.
       </>
     ),
   },
   {
     tanya: "Bisa buat acara selain nikahan?",
-    jawab:
-      "Bisa. Framenya ada yang buat wisuda, ulang tahun, bukber, halalbihalal, tujuh belasan, Imlek, dan yang polos.",
+    jawab: "Bisa. Ada frame buat wisuda, ulang tahun, bukber, halalbihalal, 17-an, Imlek, sama yang polos.",
   },
 ];
 
@@ -124,20 +123,20 @@ export default function Page() {
           <Gambar
             kotak={KOTAK_PENJOR}
             isi={penjor()}
-            className="absolute top-34 -right-28 h-120 w-auto -scale-x-100 overflow-visible md:top-14 md:right-[2.5vw] md:h-[min(82vh,780px)]"
+            className="absolute top-34 -right-28 h-120 w-auto -scale-x-100 overflow-visible md:top-14 md:right-[2.5vw] md:h-[min(82vh,780px,62vw)]"
           />
           <Gambar
             kotak={KOTAK_PENJOR}
             isi={penjor()}
-            className="absolute top-14 left-[2.5vw] hidden h-[min(82vh,780px)] w-auto overflow-visible md:block"
+            className="absolute top-14 left-[2.5vw] hidden h-[min(82vh,780px,62vw)] w-auto overflow-visible md:block"
           />
           <div className="relative px-5 pt-3 md:pt-[4svh] md:text-center">
-            <h1 className="max-w-[8em] text-[14.5vw] md:mx-auto md:max-w-[10em] md:text-[min(7.6vw,13svh)]">
-              Photobooth pakai HP tamu.
+            <h1 className="max-w-[8em] text-[14.5vw] md:mx-auto md:max-w-[7em] md:text-[min(7.6vw,13svh)]">
+              Photobooth buat acara
             </h1>
             <p className="mt-4 max-w-70 text-[17px] leading-snug font-semibold md:mx-auto md:mt-6 md:max-w-130 md:text-xl">
-              Taruh kartu QR di meja. Tamu memindai, foto dari HP masing-masing, lalu stripnya muncul di album
-              dan layar acaramu.
+              Cetak QR-nya, taruh di meja. Tamu tinggal scan dan foto dari HP masing-masing, hasilnya langsung
+              masuk ke album acara.
             </p>
             <Tautan href="/hajatan/buat" ragam="kuning" ukuran="besar" className="mt-6 md:mt-7">
               Buat acara
@@ -156,9 +155,7 @@ export default function Page() {
         </section>
 
         <section className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-30">
-          <h2 className="max-w-[10em] text-[13vw] md:text-[min(6.4vw,92px)]">
-            Beres sebelum katering datang.
-          </h2>
+          <h2 className="max-w-[10em] text-[13vw] md:text-[min(6.4vw,92px)]">Cara pakainya</h2>
           <ol className="mt-10 grid gap-14 md:mt-16 md:grid-cols-3 md:gap-10">
             <li>
               <div className="relative aspect-4/3 overflow-hidden bg-gading md:aspect-square">
@@ -178,9 +175,9 @@ export default function Page() {
                   />
                 </p>
               </div>
-              <h3 className="mt-5 text-[28px] md:text-4xl">Isi nama acaranya</h3>
+              <h3 className="mt-5 text-[28px] md:text-4xl">Buat acaranya</h3>
               <p className="mt-2 max-w-100 text-[17px] text-arang">
-                Pilih frame dan warnanya. Namanya langsung tercetak di semua strip tamu.
+                Isi nama acara, pilih frame dan warnanya. Nama acara otomatis muncul di semua foto tamu.
               </p>
             </li>
             <li>
@@ -196,9 +193,9 @@ export default function Page() {
                   ))}
                 </div>
               </div>
-              <h3 className="mt-5 text-[28px] md:text-4xl">Cetak kartunya</h3>
+              <h3 className="mt-5 text-[28px] md:text-4xl">Cetak kartu QR</h3>
               <p className="mt-2 max-w-100 text-[17px] text-arang">
-                Satu lembar A4 isi empat kartu, tinggal dipotong. Tukang fotokopi juga bisa.
+                Satu lembar A4 isinya 4 kartu. Tinggal digunting dan ditaruh di tiap meja.
               </p>
             </li>
             <li>
@@ -213,14 +210,14 @@ export default function Page() {
                 />
                 <div className="absolute top-[24%] right-[7%] w-[45%] rounded-lg rounded-bl-none bg-white p-4 leading-snug md:p-5">
                   <p className="text-[17px] font-semibold md:text-xl">
-                    Dimas, Senin tetap rapat jam sembilan.
+                    Selamat Dimas! Senin jangan lupa masuk wkwk
                   </p>
                   <p className="mt-2 text-[15px] text-arang">Tim lantai 4</p>
                 </div>
               </div>
-              <h3 className="mt-5 text-[28px] md:text-4xl">Tamu tinggal pindai</h3>
+              <h3 className="mt-5 text-[28px] md:text-4xl">Tamu tinggal scan</h3>
               <p className="mt-2 max-w-100 text-[17px] text-arang">
-                Ada aba-abanya, jadi yang kaku pun ikut bergaya. Ucapannya ikut masuk album.
+                Langsung foto dari HP masing-masing, nggak perlu install apa-apa. Bisa sekalian nulis ucapan.
               </p>
             </li>
           </ol>
@@ -228,7 +225,7 @@ export default function Page() {
 
         <section className="bg-abu">
           <div className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-28">
-            <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Yang kamu bawa pulang</h2>
+            <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Yang kamu dapat</h2>
             <dl className="mt-8 md:mt-12">
               {DAPAT.map((d) => (
                 <div
@@ -247,7 +244,7 @@ export default function Page() {
 
         <section className="mx-auto grid max-w-360 gap-8 px-5 py-18 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-10 md:py-30">
           <div>
-            <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Yang biasanya ditanya mertua</h2>
+            <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Sering ditanyain</h2>
             <Tautan href="/hajatan/buat" ukuran="besar" className="mt-6">
               Buat acara
             </Tautan>

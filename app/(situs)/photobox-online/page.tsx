@@ -8,55 +8,54 @@ import { DaftarTanya } from "@/components/situs/tanya";
 import { Tautan } from "@/components/ui/tombol";
 
 export const metadata: Metadata = {
-  title: "Photobox online yang bisa dicetak 4R",
+  title: "Photobox online yang bisa dicetak",
   description:
-    "Foto pakai photobox online gratis, simpan lembar 4R isi dua strip, lalu cetak di tukang foto mana saja. Ada pesan yang tinggal disalin buat percetakannya.",
+    "Foto pakai photobox online gratis, download file 4R isi dua strip, lalu cetak di tempat cetak foto terdekat. Ada contoh chat buat tempat cetaknya juga.",
 };
 
 const PESAN =
-  "Kak, mau cetak foto 4R, kertas glossy, 1 lembar. Filenya sudah pas 10,2 x 15,2 cm 300 dpi, jadi tolong jangan di-crop atau diperbesar, ya. Isinya dua strip yang nanti aku potong sendiri di tengah.";
+  "Kak, mau cetak foto 4R 1 lembar pakai kertas glossy. Filenya udah ukuran 10,2 x 15,2 cm, tolong jangan di-crop atau dibesarin ya, nanti aku potong sendiri. Makasih kak";
 
 const LANGKAH = [
   {
-    judul: "Simpan yang Cetak",
-    isi: "Setelah menghias, tekan Simpan lalu pilih Cetak. Kamu dapat satu gambar 1200 × 1800 piksel.",
+    judul: "Pilih Cetak",
+    isi: "Selesai edit, tekan Simpan dan pilih Cetak. Filenya 1200 × 1800 piksel, pas buat ukuran 4R.",
   },
   {
     judul: "Kirim sebagai dokumen",
-    isi: "Lewat WhatsApp, pilih Dokumen dan jangan Galeri. Kalau lewat Galeri, gambarnya diperkecil dan hasil cetaknya jadi buram.",
+    isi: "Kalau lewat WhatsApp, kirimnya sebagai Dokumen, jangan dari Galeri. Soalnya kalau dari Galeri fotonya dikompres, hasil cetaknya jadi burem.",
   },
   {
     judul: "Potong di tengah",
-    isi: "Pakai cutter dan penggaris, ikuti garis putus-putusnya. Satu buatmu, satu buat temanmu.",
+    isi: "Gunting di garis putus-putusnya. Jadinya dua strip, satu buat kamu satu buat temen.",
   },
 ];
 
 const KERTAS = [
-  ["Glossy", "Mengilap, warnanya paling keluar. Gampang kelihatan bekas jari."],
-  ["Doff", "Tidak silau, enak ditulisi di belakangnya. Cocok buat ditempel di jurnal."],
-  ["Stiker", "Tinggal kupas dan tempel di casing HP atau laptop. Tidak semua tempat punya."],
+  ["Glossy", "Warnanya paling keluar, tapi gampang kelihatan bekas jari."],
+  ["Doff", "Nggak mengkilap. Cocok buat ditempel di jurnal atau ditulisi belakangnya."],
+  ["Stiker", "Bisa ditempel di casing HP atau laptop. Nggak semua tempat cetak ada, jadi tanya dulu."],
 ] as const;
 
 const TANYA = [
   {
-    tanya: "Photobox sama photobooth bedanya apa?",
-    jawab:
-      "Sama saja. Orang Indonesia lebih sering bilang photobox, dan di sini dua-duanya berarti foto beberapa kali berturut-turut lalu jadi satu strip.",
+    tanya: "Bedanya photobox sama photobooth apa?",
+    jawab: "Sama aja. Di Indonesia lebih sering disebut photobox.",
   },
   {
     tanya: "Bisa cetak sendiri di rumah?",
     jawab:
-      "Bisa, asal ada kertas foto ukuran 4×6 inci atau 10×15 cm. Di pengaturan printer pilih ukuran itu, skala 100%, dan nyalakan tanpa tepi kalau ada.",
+      "Bisa, asal ada kertas foto ukuran 4R (10 × 15 cm). Di pengaturan printer, pilih ukuran itu dengan skala 100%. Kalau ada opsi borderless, nyalakan juga.",
   },
   {
-    tanya: "Kalau cuma mau satu strip?",
+    tanya: "Kalau cuma mau cetak satu strip?",
     jawab:
-      "Tetap cetak yang 4R karena itu ukuran kertas yang dijual, lalu kasih strip satunya ke orang lain. Strip satuannya bisa kamu simpan juga dengan memilih Strip.",
+      "Mending tetap cetak yang 4R, soalnya ukuran kertasnya emang segitu. Strip satunya bisa dikasih ke temen.",
   },
   {
-    tanya: "Berapa harga cetaknya?",
+    tanya: "Harga cetaknya berapa?",
     jawab:
-      "Kami tidak mencetak, jadi harganya ikut toko masing-masing. Tanyakan harga cetak foto 4R per lembar, itu ukuran yang paling umum.",
+      "Tergantung tempatnya, soalnya kami nggak jual jasa cetak. Tanya aja harga cetak foto 4R per lembar.",
   },
 ];
 
@@ -68,11 +67,10 @@ export default function Page() {
         <section className="overflow-hidden bg-latar pt-18 text-white md:pt-22">
           <div className="mx-auto grid max-w-360 gap-10 px-5 pt-3 pb-16 md:grid-cols-[1.25fr_1fr] md:gap-6 md:px-10 md:pt-[4svh] md:pb-24">
             <div>
-              <h1 className="text-[15vw] md:text-[min(7.6vw,13.5svh)]">
-                Photobox online, jadinya kertas beneran.
-              </h1>
+              <h1 className="text-[15vw] md:text-[min(7.6vw,13.5svh)]">Photobox online yang bisa dicetak</h1>
               <p className="mt-5 max-w-96 text-[17px] leading-snug font-semibold text-pada-latar md:mt-7 md:text-lg">
-                Foto di HP, simpan ukuran 4R, cetak di tukang foto dekat rumah. Satu lembar isinya dua strip.
+                Foto di HP, simpan ukuran 4R, lalu cetak di tempat cetak foto terdekat. Satu lembar isinya dua
+                strip.
               </p>
               <Tautan href="/foto" ragam="terang" ukuran="besar" className="mt-6">
                 Mulai foto
@@ -114,7 +112,7 @@ export default function Page() {
         </section>
 
         <section className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-30">
-          <h2 className="max-w-[9em] text-[13vw] md:text-[min(6.4vw,92px)]">Dari HP ke tukang cetak</h2>
+          <h2 className="max-w-[9em] text-[13vw] md:text-[min(6.4vw,92px)]">Cara cetaknya</h2>
           <ol className="mt-9 grid gap-9 md:mt-14 md:grid-cols-3 md:gap-10">
             {LANGKAH.map((l, i) => (
               <li key={l.judul} className="border-t-2 border-tinta pt-5">
@@ -131,10 +129,10 @@ export default function Page() {
         <section className="bg-abu">
           <div className="mx-auto grid max-w-360 gap-10 px-5 py-18 md:grid-cols-2 md:items-center md:gap-16 md:px-10 md:py-28">
             <div>
-              <h2 className="text-[13vw] md:text-[min(5.4vw,78px)]">Bilang begini ke percetakannya</h2>
+              <h2 className="text-[13vw] md:text-[min(5.4vw,78px)]">Contoh chat ke tempat cetak</h2>
               <p className="mt-4 max-w-105 text-lg leading-snug text-arang">
-                Yang paling sering bikin strip gagal adalah mesin yang membesarkan gambar sendiri. Pesan ini
-                mencegahnya.
+                Mesin cetak sering otomatis memperbesar foto sampai pinggirnya kepotong. Kirim chat ini biar
+                aman.
               </p>
             </div>
             <div className="justify-self-end">
@@ -149,7 +147,7 @@ export default function Page() {
         </section>
 
         <section className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-30">
-          <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Pilih kertasnya</h2>
+          <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Pilihan kertas</h2>
           <dl className="mt-8 md:mt-12">
             {KERTAS.map(([nama, isi]) => (
               <div
@@ -167,11 +165,11 @@ export default function Page() {
 
         <section className="mx-auto grid max-w-360 gap-8 px-5 pb-20 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-10 md:pb-34">
           <div>
-            <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Masih penasaran</h2>
+            <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Sering ditanyain</h2>
             <p className="mt-4 max-w-80 text-lg leading-snug text-arang">
-              Kameranya tidak mau nyala?{" "}
+              Kamera nggak nyala?{" "}
               <Link href="/bantuan" className="font-bold text-tinta underline underline-offset-4">
-                Lihat bantuan
+                Buka bantuan
               </Link>
             </p>
           </div>

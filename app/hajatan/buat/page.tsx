@@ -3,7 +3,7 @@ import { BuatAcara } from "@/components/hajatan/buat-acara";
 
 export const metadata: Metadata = {
   title: "Buat acara",
-  description: "Isi nama acaranya, pilih frame, lalu cetak kartu QR buat ditaruh di meja tamu.",
+  description: "Isi nama acara, pilih frame, lalu cetak kartu QR buat ditaruh di meja tamu.",
   robots: { index: false },
 };
 

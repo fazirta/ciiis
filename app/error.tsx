@@ -5,7 +5,7 @@ import { Tautan, Tombol } from "@/components/ui/tombol";
 
 export default function Galat({ retry }: { error: unknown; retry: () => void }) {
   return (
-    <Halangan judul="Waduh, macet." isi="Ada yang salah waktu membuka halaman ini. Fotomu di HP tetap aman.">
+    <Halangan judul="Yah, ada yang error" isi="Halaman ini gagal dimuat, tapi foto di HP kamu aman.">
       <Tombol ukuran="besar" onClick={() => retry()}>
         Coba lagi
       </Tombol>

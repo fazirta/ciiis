@@ -11,8 +11,7 @@ import { orang } from "@/lib/seni/orang";
 
 export const metadata: Metadata = {
   title: "Bantuan",
-  description:
-    "Kamera tidak nyala, foto tidak ketemu, strip kepotong waktu dicetak, atau tautan Sebelahan mati? Jawabannya di sini.",
+  description: "Kamera nggak nyala, foto nggak ketemu, atau hasil cetak kepotong? Cek caranya di sini.",
 };
 
 const PANIK =
@@ -53,60 +52,62 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
     judul: "Kamera",
     isi: [
       {
-        tanya: "Kameranya tidak nyala waktu dibuka dari Instagram atau TikTok",
+        tanya: "Kamera nggak nyala pas dibuka dari Instagram atau TikTok",
         jawab: (
           <p>
-            Browser bawaan aplikasi sering mengunci kamera. Ketuk titik tiga di pojok, lalu pilih buka di
-            browser. Kalau pilihannya tidak ada, salin tautannya dan tempel di Chrome atau Safari.
+            Browser bawaan Instagram dan TikTok sering memblokir kamera. Klik titik tiga di pojok, lalu pilih
+            buka di browser. Kalau nggak ada pilihannya, salin linknya dan buka di Chrome atau Safari.
           </p>
         ),
       },
       {
-        tanya: "Terlanjur menolak izin kamera",
+        tanya: "Nggak sengaja nolak izin kamera",
         jawab: (
           <dl>
             <dt>iPhone, Safari</dt>
             <dd>
-              Ketuk ikon menu di kolom alamat, buka Pengaturan Situs Web, ubah Kamera jadi Izinkan, lalu muat
-              ulang halamannya.
+              Klik ikon menu di kolom alamat, buka Pengaturan Situs Web, lalu ubah Kamera jadi Izinkan.
+              Setelah itu refresh halamannya.
             </dd>
             <dt>iPhone, Chrome</dt>
             <dd>Buka Pengaturan iPhone, cari Chrome di daftar aplikasi, lalu nyalakan Kamera.</dd>
             <dt>Android, Chrome</dt>
-            <dd>Ketuk ikon di kiri kolom alamat, buka Izin, lalu nyalakan Kamera.</dd>
+            <dd>Klik ikon di kiri kolom alamat, buka Izin, lalu nyalakan Kamera.</dd>
             <dt>Laptop</dt>
-            <dd>Klik ikon di kiri kolom alamat, izinkan kamera, lalu muat ulang halamannya.</dd>
+            <dd>Klik ikon di kiri kolom alamat, izinkan kamera, lalu refresh halamannya.</dd>
           </dl>
         ),
       },
       {
-        tanya: "Kameranya dipakai aplikasi lain",
-        jawab: <p>Tutup dulu WhatsApp, Zoom, atau Meet yang masih tersambung, lalu tekan Coba lagi.</p>,
-      },
-      {
-        tanya: "Gambarnya gelap atau buram",
+        tanya: "Kamera lagi dipakai aplikasi lain",
         jawab: (
           <p>
-            Lap lensanya dulu, serius. Kalau tetap gelap, buka pengaturan kamera di pojok lalu nyalakan Lampu
-            layar. Layarnya jadi putih terang dan ikut menerangi mukamu.
+            Tutup dulu aplikasi yang lagi pakai kamera, misalnya WhatsApp, Zoom, atau Google Meet. Habis itu
+            klik Coba lagi.
           </p>
         ),
       },
       {
-        tanya: "Aba-abanya tidak kedengaran",
+        tanya: "Fotonya gelap atau burem",
+        jawab: (
+          <p>Coba lap dulu lensa kameranya. Kalau masih gelap, nyalakan Flash layar di pengaturan kamera.</p>
+        ),
+      },
+      {
+        tanya: "Suara arahan posenya nggak kedengeran",
         jawab: (
           <p>
-            Cek mode senyap HP-mu. Kalau suaranya memang mati dari sini, buka pengaturan kamera lalu nyalakan
-            Bunyi hitung mundur dan Bacakan aba-aba.
+            Pastikan HP kamu nggak lagi silent. Kalau masih nggak ada suaranya, cek Suara hitung mundur dan
+            Suara arahan pose di pengaturan kamera.
           </p>
         ),
       },
       {
-        tanya: "Tidak punya kamera, atau malas menyalakannya",
+        tanya: "Bisa pakai foto dari galeri?",
         jawab: (
           <p>
-            Pakai tombol Pilih dari galeri di <Link href="/foto">halaman mulai</Link>. Frame, filter, dan
-            stikernya sama saja.
+            Bisa. Klik Pilih dari galeri di <Link href="/foto">halaman foto</Link>. Frame, filter, dan
+            stikernya sama aja.
           </p>
         ),
       },
@@ -114,24 +115,24 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
   },
   {
     id: "simpan",
-    judul: "Menyimpan foto",
+    judul: "Simpan foto",
     isi: [
       {
-        tanya: "Sudah disimpan, tapi tidak ketemu di galeri",
+        tanya: "Udah disimpan tapi nggak ada di galeri",
         jawab: (
           <p>
-            Di iPhone, tekan Simpan atau kirim lalu pilih Simpan Gambar supaya masuk ke aplikasi Foto. Kalau
-            yang ditekan Simpan sebagai berkas, cari di aplikasi File, folder Unduhan. Di Android, lihat
-            folder Download di galerimu.
+            Di iPhone, klik Simpan atau bagikan, lalu pilih Simpan Gambar. Kalau tadi kamu pilih Simpan
+            sebagai file, fotonya ada di aplikasi File, folder Unduhan. Di Android, cek folder Download di
+            galeri.
           </p>
         ),
       },
       {
-        tanya: "Halamannya ketutup waktu lagi menghias",
+        tanya: "Halamannya ketutup pas lagi edit",
         jawab: (
           <p>
-            Buka lagi <Link href="/foto">halaman mulai</Link>. Foto terakhirmu ditawarkan di bagian atas,
-            lengkap dengan hiasannya. Strip yang sudah pernah disimpan ada di{" "}
+            Buka lagi <Link href="/foto">halaman foto</Link>. Foto terakhir kamu masih ada di bagian atas,
+            tinggal klik Lanjut edit. Kalau udah pernah disimpan, fotonya juga ada di{" "}
             <Link href="/riwayat">Fotoku</Link>.
           </p>
         ),
@@ -140,9 +141,9 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
         tanya: "Fotoku kosong, padahal kemarin ada",
         jawab: (
           <p>
-            Isinya ditaruh di browser yang kamu pakai waktu itu, jadi tidak ikut pindah ke HP atau browser
-            lain, dan langsung hilang kalau kamu memakai mode penyamaran. Safari juga membuang data situs yang
-            tujuh hari tidak dibuka. Biar awet, simpan stripnya ke galeri.
+            Isi Fotoku cuma tersimpan di browser yang kamu pakai waktu itu. Kalau kamu ganti HP, ganti
+            browser, atau waktu itu pakai mode incognito, fotonya nggak bakal ada. Safari juga otomatis
+            menghapus data web yang nggak dibuka selama 7 hari. Biar aman, simpan fotonya ke galeri.
           </p>
         ),
       },
@@ -150,37 +151,36 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
         tanya: "Videonya gagal dibuat",
         jawab: (
           <p>
-            Videonya dirangkai di HP-mu, jadi butuh browser yang cukup baru. Perbarui Chrome atau Safari,
-            tutup aplikasi lain yang berat, lalu coba lagi.
+            Update dulu Chrome atau Safari kamu ke versi terbaru. Kalau masih gagal, coba tutup aplikasi lain
+            yang lagi jalan.
           </p>
         ),
       },
       {
-        tanya: "Bisa menghilangkan tulisan ciiis di bawah strip?",
-        jawab: <p>Bisa, gratis. Waktu menghias, buka Tulisan lalu matikan Tulisan ciiis.</p>,
+        tanya: "Mau hapus logo ciiis di bawah foto",
+        jawab: <p>Pas lagi edit, buka Tulisan dan matikan Logo ciiis.</p>,
       },
     ],
   },
   {
     id: "cetak",
-    judul: "Mencetak",
+    judul: "Cetak foto",
     isi: [
       {
-        tanya: "Pakai ukuran apa?",
+        tanya: "Buat dicetak pilih ukuran apa?",
         jawab: (
           <p>
-            Pilih Cetak waktu menyimpan. Hasilnya satu lembar 4R isi dua strip.{" "}
-            <Link href="/photobox-online">Cara bilang ke tukang cetaknya</Link> sudah kami tuliskan, tinggal
-            salin.
+            Pas mau simpan, pilih Cetak. Hasilnya satu lembar 4R isi dua strip. Contoh chat ke tempat cetaknya
+            ada di halaman <Link href="/photobox-online">cara cetak foto</Link>.
           </p>
         ),
       },
       {
-        tanya: "Pinggirnya kepotong",
+        tanya: "Pinggir fotonya kepotong",
         jawab: (
           <p>
-            Mesin cetak foto biasanya membesarkan gambar sedikit supaya tidak ada pinggiran putih. Minta
-            dicetak tanpa diperbesar, atau pilih kertas yang ada pinggiran putihnya.
+            Mesin cetak foto biasanya memperbesar gambar sedikit biar nggak ada pinggiran putih. Minta dicetak
+            ukuran asli, atau pilih yang ada pinggiran putihnya.
           </p>
         ),
       },
@@ -191,26 +191,28 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
     judul: "Sebelahan",
     isi: [
       {
-        tanya: "Tautannya tidak bisa dibuka",
+        tanya: "Linknya nggak bisa dibuka",
         jawab: (
           <p>
-            Kemungkinannya dua: sudah lewat 24 jam, atau kepotong waktu disalin. Tautan yang utuh ada tanda #
-            di tengahnya. Minta dia mengirim ulang dari tombol di halaman stripnya.
+            Bisa jadi udah lewat 24 jam, atau linknya kepotong pas disalin. Link yang lengkap ada tanda # di
+            tengahnya. Minta dia kirim ulang aja.
           </p>
         ),
       },
       {
-        tanya: "Salah kirim ke orang lain",
+        tanya: "Salah kirim link ke orang lain",
         jawab: (
           <p>
-            Buka tautan itu dari <Link href="/riwayat">Fotoku</Link>, lalu tekan Hapus dari server sekarang.
-            Fotonya langsung hilang dan tautannya mati.
+            Buka <Link href="/riwayat">Fotoku</Link>, klik linknya, lalu pilih Hapus foto dari server. Habis
+            itu linknya nggak bisa dibuka lagi.
           </p>
         ),
       },
       {
-        tanya: "Dia sudah foto, tapi di HP-ku belum muncul",
-        jawab: <p>Halamannya mengecek sendiri selama kamu buka. Kalau lama, muat ulang saja.</p>,
+        tanya: "Dia udah foto tapi di HP aku belum muncul",
+        jawab: (
+          <p>Tunggu sebentar, nanti muncul sendiri selama halamannya dibuka. Kalau lama, coba refresh.</p>
+        ),
       },
     ],
   },
@@ -219,30 +221,30 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
     judul: "Hajatan",
     isi: [
       {
-        tanya: "Tautan pengelolanya hilang",
+        tanya: "Link adminnya hilang",
         jawab: (
           <p>
-            Buka <Link href="/riwayat">Fotoku</Link> di HP atau laptop yang kamu pakai waktu membuat acara.
-            Tautannya masih ada di sana. Kalau perangkatnya sudah ganti, kami tidak bisa mengembalikannya
-            karena kuncinya tidak kami simpan.
+            Buka <Link href="/riwayat">Fotoku</Link> dari HP atau laptop yang kamu pakai pas bikin acara,
+            linknya masih ada di sana. Kalau udah ganti HP, kami nggak bisa bantu karena linknya nggak kami
+            simpan.
           </p>
         ),
       },
       {
-        tanya: "Kode QR-nya susah dipindai",
+        tanya: "QR-nya susah di-scan",
         jawab: (
           <p>
-            Cetak pakai ukuran asli dan jangan dikecilkan. Kertas mengilap di bawah lampu juga bikin susah,
-            jadi pilih yang doff. Kalau mendesak, kirim tautannya ke grup WhatsApp keluarga.
+            Cetak pakai ukuran asli, jangan diperkecil. Kalau bisa pakai kertas doff, soalnya kertas glossy
+            suka silau kena lampu. Bisa juga share linknya ke grup WhatsApp.
           </p>
         ),
       },
       {
-        tanya: "Layar besarnya diam saja",
+        tanya: "Foto baru nggak muncul di layar besar",
         jawab: (
           <p>
-            Cek internet laptopnya, dan pastikan tab layar besarnya tidak ketutupan jendela lain. Strip baru
-            dicari tiap sepuluh detik.
+            Cek koneksi internet laptopnya dan pastikan tab layar besarnya nggak ketutup jendela lain. Foto
+            baru biasanya muncul dalam 10 detik.
           </p>
         ),
       },
@@ -250,8 +252,8 @@ const TOPIK: { id: string; judul: string; isi: Tanya[] }[] = [
         tanya: "Albumnya penuh",
         jawab: (
           <p>
-            Satu acara muat {MAKS_STRIP} strip. Hapus yang dobel dari halaman pengelola, atau buat acara kedua
-            dan taruh kartunya di meja lain.
+            Satu acara maksimal {MAKS_STRIP} strip. Hapus foto yang dobel dari halaman admin, atau bikin acara
+            baru.
           </p>
         ),
       },
@@ -267,7 +269,7 @@ export default function Page() {
         <section className="relative overflow-hidden bg-kuning">
           <div className="mx-auto grid max-w-360 px-5 pt-10 md:min-h-110 md:grid-cols-[1.1fr_1fr] md:px-10 md:pt-16">
             <div className="md:pb-16">
-              <h1 className="text-[17vw] md:text-[min(8.4vw,124px)]">Ada yang macet?</h1>
+              <h1 className="text-[17vw] md:text-[min(8.4vw,124px)]">Butuh bantuan?</h1>
               <nav aria-label="Topik bantuan" className="mt-7 flex flex-wrap gap-2 md:mt-10">
                 {TOPIK.map((t) => (
                   <a
@@ -300,7 +302,10 @@ export default function Page() {
             </section>
           ))}
           <div className="mt-16 text-lg [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4">
-            <Kontak awal="Masih macet? Ceritakan ke" akhir=", sebutkan HP dan browsernya." />
+            <Kontak
+              awal="Masih ada masalah? Email ke"
+              akhir=", sebutkan juga HP dan browser yang kamu pakai."
+            />
           </div>
         </div>
       </main>

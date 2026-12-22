@@ -88,7 +88,7 @@ export function Panggung() {
           aria-live="polite"
           className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-kuning px-5 py-2 text-center font-judul text-lg leading-tight font-extrabold whitespace-nowrap text-tinta md:-top-5 md:px-7 md:py-3 md:text-2xl"
         >
-          {usai ? "Selesai. Gampang, kan?" : adegan.arahan}
+          {usai ? "Selesai! Gampang, kan?" : adegan.arahan}
         </p>
         <svg viewBox={`0 0 ${W} 120`} aria-hidden className="hidup block h-auto w-full overflow-visible">
           <Tokoh id={id} ke={ke} />
@@ -106,7 +106,7 @@ export function Panggung() {
               aria-hidden
               className="absolute bottom-3 left-[calc(50%+54px)] rounded-full bg-white px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-tinta md:bottom-9 md:left-[calc(50%+70px)] md:px-4 md:py-2 md:text-base"
             >
-              Coba tekan
+              Coba pencet
             </span>
           ) : null}
           <button
@@ -156,7 +156,7 @@ export function Panggung() {
       <div className="absolute bottom-6 left-10 z-10 hidden items-center gap-2 md:flex">
         {usai ? (
           <Tautan href="/foto" ragam="terang" ukuran="sedang">
-            Sekarang mukamu
+            Sekarang giliran kamu
           </Tautan>
         ) : (
           CERITA.map((c) => (

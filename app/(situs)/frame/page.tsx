@@ -9,9 +9,9 @@ import { UKURAN_CONTOH } from "@/lib/contoh";
 import { DAFTAR_FRAME } from "@/lib/frame";
 
 export const metadata: Metadata = {
-  title: `${DAFTAR_FRAME.length} frame photobooth online, gratis semua`,
+  title: `${DAFTAR_FRAME.length} frame photobooth online gratis`,
   description:
-    "Bukber, struk kafe, spanduk pecel lele, kaleng kerupuk, wisuda, lebaran, koran, rapor, dan lainnya. Tulisannya bisa diganti, langsung foto dari browser.",
+    "Ada frame bukber, wisuda, lebaran, ulang tahun, struk belanja, koran, rapor, dan lainnya. Tulisan dan warnanya bisa diganti.",
   alternates: { canonical: "/frame" },
 };
 
@@ -20,9 +20,9 @@ export default function Page() {
     <>
       <Kepala />
       <main className="mx-auto max-w-360 px-5 pt-6 pb-22 md:px-10 md:pt-10 md:pb-34">
-        <h1 className="text-[14vw] md:text-[min(7vw,104px)]">Mulai dari framenya juga boleh.</h1>
+        <h1 className="text-[14vw] md:text-[min(7vw,104px)]">Pilih frame</h1>
         <p className="mt-4 max-w-130 text-lg leading-snug text-arang md:mt-6 md:text-xl">
-          Semua tulisan di frame bisa kamu ganti, dan banyak yang punya beberapa warna. Ketuk satu buat coba.
+          Tulisan dan warnanya bisa kamu ganti. Klik salah satu buat coba.
         </p>
         <FrameKu />
         <ul className="mt-10 grid grid-flow-dense grid-cols-3 gap-x-3.5 gap-y-8 md:mt-16 md:grid-cols-6 md:gap-x-6 md:gap-y-12">
@@ -52,7 +52,7 @@ export default function Page() {
                       Bikin frame sendiri
                     </span>
                     <span className="text-sm leading-snug md:text-base">
-                      Atur warna dan tulisannya, atau unggah desain dari Canva.
+                      Atur sendiri warna dan tulisannya, atau upload desain dari Canva.
                     </span>
                   </Link>
                 ) : null}

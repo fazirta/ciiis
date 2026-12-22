@@ -10,11 +10,11 @@ export const SalinPesan = ({ teks }: { teks: string }) => (
     onClick={() =>
       void navigator.clipboard
         .writeText(teks)
-        .then(() => kabari("Pesannya tersalin."))
-        .catch(() => kabari("Tidak bisa menyalin otomatis. Tekan lama teksnya, ya."))
+        .then(() => kabari("Pesan disalin"))
+        .catch(() => kabari("Gagal menyalin. Tekan lama teksnya buat salin manual."))
     }
   >
     <Copy />
-    Salin pesannya
+    Salin pesan
   </Tombol>
 );

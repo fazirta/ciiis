@@ -18,12 +18,10 @@ export function Meja() {
     <section className="overflow-hidden bg-marun text-gading">
       <div className="mx-auto grid max-w-360 gap-12 px-5 pt-16 md:grid-cols-[1fr_1.15fr] md:items-center md:px-10 md:pt-0">
         <div className="md:py-24">
-          <h2 className="max-w-[8em] text-[13vw] md:text-[min(6.4vw,92px)]">
-            Punya acara? Taruh kartunya di meja.
-          </h2>
+          <h2 className="max-w-[8em] text-[13vw] md:text-[min(6.4vw,92px)]">Lagi nyiapin acara?</h2>
           <p className="mt-5 max-w-110 text-lg leading-snug md:text-xl">
-            Tamu memindai QR, foto dari HP masing-masing, lalu stripnya masuk ke album acaramu. Tidak ada alat
-            yang disewa dan tidak ada aplikasi yang dipasang.
+            Cetak kartu QR-nya dan taruh di meja. Tamu tinggal scan dan foto dari HP masing-masing, hasilnya
+            kumpul di satu album. Nggak perlu sewa alat atau install aplikasi.
           </p>
           <Tautan href="/hajatan" ragam="kuning" ukuran="besar" className="mt-7">
             Buat acara
@@ -49,7 +47,7 @@ export function Meja() {
           <Gambar
             kotak={`0 0 ${UKURAN_KARTU.w} ${UKURAN_KARTU.h}`}
             isi={kartu}
-            judul="Kartu meja bertuliskan Foto dulu, baru prasmanan, dengan kode QR"
+            judul="Contoh kartu QR buat ditaruh di meja tamu"
             className="absolute top-[10%] left-1/2 h-[82%] w-auto -translate-x-1/2 rotate-2 shadow-[0_18px_40px_rgb(0_0_0/.35)]"
           />
         </div>

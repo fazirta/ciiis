@@ -7,9 +7,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(ALAMAT),
-  title: { default: "Ciiis, photobooth online yang ngasih tahu gayanya", template: "%s | Ciiis" },
+  title: { default: "Ciiis - Photobooth Online Gratis", template: "%s | Ciiis" },
   description:
-    "Photobooth online gratis di browser HP. Pilih naskahnya, ikuti empat aba-aba, lalu simpan strip fotonya. Tanpa aplikasi, tanpa daftar.",
+    "Photobooth online gratis di browser HP, tanpa aplikasi dan tanpa daftar. Banyak pilihan tema, frame, filter, dan stiker.",
   openGraph: { siteName: "Ciiis", locale: "id_ID", type: "website" },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },

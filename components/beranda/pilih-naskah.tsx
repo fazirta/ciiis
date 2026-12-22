@@ -13,7 +13,7 @@ export function PilihNaskah() {
     <>
       <div
         role="tablist"
-        aria-label="Naskah"
+        aria-label="Pilihan tema"
         onKeyDown={pindahPanah}
         className="-mx-5 flex snap-x scroll-px-5 [scrollbar-width:none] gap-x-5 overflow-x-auto px-5 pb-2 font-judul text-2xl font-extrabold tracking-tight md:mx-0 md:flex-wrap md:gap-x-7 md:gap-y-1 md:px-0 md:text-[32px]"
       >
@@ -51,9 +51,9 @@ export function PilihNaskah() {
         </ol>
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Tautan href={`/foto/kamera?naskah=${id}`} ukuran="besar">
-            Foto pakai naskah ini
+            Foto pakai tema ini
           </Tautan>
-          <p className="text-arang">{n.untuk}.</p>
+          <p className="text-arang">{n.untuk}</p>
         </div>
       </div>
     </>

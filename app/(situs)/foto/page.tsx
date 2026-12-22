@@ -9,9 +9,9 @@ import { Tautan } from "@/components/ui/tombol";
 import { DAFTAR_NASKAH } from "@/lib/naskah";
 
 export const metadata: Metadata = {
-  title: "Mau foto apa?",
+  title: "Pilih tema foto",
   description:
-    "Pilih satu dari 12 naskah gaya atau foto gaya bebas. Kamera langsung menyala, empat jepretan, stripnya jadi.",
+    "Ada 12 tema foto, mulai dari bukber, wisuda, sampai lebaran. Tiap tema ada arahan posenya. Bisa juga foto gaya bebas.",
 };
 
 export default function Page() {
@@ -20,9 +20,9 @@ export default function Page() {
       <Kepala />
       <main className="mx-auto max-w-360 px-5 pt-6 pb-20 md:px-10 md:pt-10 md:pb-30">
         <Lanjutkan />
-        <h1 className="text-[14vw] md:text-[min(7vw,104px)]">Mau foto apa?</h1>
+        <h1 className="text-[14vw] md:text-[min(7vw,104px)]">Mau tema apa?</h1>
         <p className="mt-3 max-w-120 text-lg leading-snug text-arang md:mt-5 md:text-xl">
-          Pilih satu, kameranya langsung menyala. Framenya bisa diganti belakangan.
+          Tiap tema ada arahan posenya. Frame bisa diganti nanti pas edit.
         </p>
         <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 md:mt-12 md:grid-cols-3 md:gap-x-5 md:gap-y-10 xl:grid-cols-4">
           {DAFTAR_NASKAH.map((n) => (
@@ -42,14 +42,14 @@ export default function Page() {
                 Gaya bebas
               </span>
               <span className="mt-2 block max-w-100 leading-snug md:text-lg">
-                Tanpa aba-aba dan tanpa gambar tambahan. Empat jepretan, terserah kamu.
+                Tanpa arahan pose. Foto 4 kali sesuka kamu.
               </span>
             </span>
           </Link>
         </div>
         <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t-2 border-tinta pt-8 md:mt-20">
           <p className="min-w-60 flex-1 font-judul text-2xl leading-tight font-extrabold tracking-tight">
-            Fotonya sudah ada, atau mau mulai dari framenya?
+            Udah punya foto? Atau mau lihat frame dulu?
           </p>
           <div className="flex flex-wrap gap-2.5">
             <DariGaleri />
