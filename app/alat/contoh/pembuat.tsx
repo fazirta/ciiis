@@ -38,7 +38,7 @@ async function sebelahan(id: keyof typeof SAMBUNG, skala: number) {
   const n = SAMBUNG[id];
   const g = frameSebelahan(
     WARNA_SEBELAHAN[0],
-    { kiri: "Yogyakarta", kanan: "Makassar", bawah: "Jaraknya 1.040 km, fotonya sebelahan." },
+    { kiri: "Yogyakarta", kanan: "Makassar", bawah: "Sampai ketemu bulan depan!" },
     { tanda: true },
   );
   const foto = Array.from({ length: 8 }, (_, i) =>
@@ -80,8 +80,8 @@ async function kartuBagikan() {
   lukis(ctx, `<g color="#fff">${isiLogo(C.merah)}</g>`);
   ctx.restore();
   void lw;
-  const judul = ["Pas foto,", "tapi boleh", "ketawa."]
-    .map((t, i) => T(60, 300 + i * 112, t, 118, { f: "Gabarito", w: 800, c: "#fff", a: "start" }))
+  const judul = ["Satu, dua,", "tiga, ciiis!"]
+    .map((t, i) => T(60, 438 + i * 122, t, 128, { f: "Gabarito", w: 800, c: "#fff", a: "start" }))
     .join("");
   await muatHuruf(judul);
   lukis(ctx, judul);

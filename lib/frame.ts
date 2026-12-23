@@ -84,8 +84,8 @@ export const WARNA_SEBELAHAN: readonly Warna[] = [
   { id: "putih", nama: "Putih", kertas: "#FFFFFF", teks: C.tinta },
   { id: "hitam", nama: "Hitam", kertas: C.tinta, teks: "#FFFFFF" },
   { id: "kuning", nama: "Kuning", kertas: C.kuning, teks: C.tinta },
-  { id: "jambu", nama: "Jambu", kertas: "#FFB3C1", teks: "#7A2230" },
-  { id: "malam", nama: "Malam", kertas: "#1C2350", teks: "#FFFFFF" },
+  { id: "jambu", nama: "Pink", kertas: "#FFB3C1", teks: "#7A2230" },
+  { id: "malam", nama: "Biru tua", kertas: "#1C2350", teks: "#FFFFFF" },
 ];
 export const KOTAK_SEBELAHAN = { w: 186, h: 121 } as const;
 export function frameSebelahan(w: Warna, t: Record<string, string>, o: { tanda: boolean }): GambarFrame {
@@ -113,7 +113,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   polos: {
     id: "polos",
     nama: "Polos",
-    cerita: "Strip klasik empat foto. Warnanya bisa diganti.",
+    cerita: "Frame polos isi 4 foto. Banyak pilihan warnanya.",
     jumlah: 4,
     naskah: "pasfoto",
     geng: "kampus",
@@ -124,8 +124,8 @@ export const FRAME: Record<IdFrame, Frame> = {
       { id: "merah", nama: "Merah", kertas: C.merah, teks: "#FFFFFF" },
       { id: "biru", nama: "Biru", kertas: C.biru, teks: C.tinta },
       { id: "kuning", nama: "Kuning", kertas: C.kuning, teks: C.tinta },
-      { id: "jambu", nama: "Jambu", kertas: "#FFB3C1", teks: "#7A2230" },
-      { id: "pandan", nama: "Pandan", kertas: "#BFE3B4", teks: "#15472F" },
+      { id: "jambu", nama: "Pink", kertas: "#FFB3C1", teks: "#7A2230" },
+      { id: "pandan", nama: "Hijau", kertas: "#BFE3B4", teks: "#15472F" },
       { id: "ungu", nama: "Ungu", kertas: "#CDB8FF", teks: "#33186B" },
     ],
     isian: [{ id: "bawah", label: "Tulisan bawah", awal: TANGGAL, maks: 40 }],
@@ -143,7 +143,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   pasfoto: {
     id: "pasfoto",
     nama: "Pas foto",
-    cerita: "Selembar berisi 4×6, 3×4, dan 2×3. Tinggal digunting.",
+    cerita: "Satu lembar isi pas foto ukuran 4×6, 3×4, dan 2×3.",
     jumlah: 4,
     naskah: "sendiri",
     geng: "sendiri",
@@ -153,7 +153,7 @@ export const FRAME: Record<IdFrame, Frame> = {
       { id: "merah", nama: "Merah", kertas: C.merah, garis: "#FFFFFF", teks: "#FFFFFF" },
       { id: "biru", nama: "Biru", kertas: C.biru, garis: "#FFFFFF", teks: C.tinta },
     ],
-    isian: [{ id: "bawah", label: "Tulisan bawah", awal: "Pas foto, tapi boleh ketawa.", maks: 48 }],
+    isian: [{ id: "bawah", label: "Tulisan bawah", awal: "foto KTP gagal", maks: 48 }],
     buat: (w, t, o) => {
       const slot: Slot[] = [
         { x: 18, y: 18, w: 172, h: 236, foto: 0 },
@@ -182,7 +182,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   struk: {
     id: "struk",
     nama: "Struk",
-    cerita: "Total belanja: kenangan. Fotonya ikut jadi hitam putih.",
+    cerita: "Modelnya kayak struk belanja, fotonya otomatis hitam putih.",
     jumlah: 3,
     naskah: "nongkrong",
     geng: "kantor",
@@ -191,7 +191,7 @@ export const FRAME: Record<IdFrame, Frame> = {
     warna: [
       { id: "putih", nama: "Putih", kertas: "#FFFFFF", teks: C.tinta },
       { id: "kuning", nama: "Kuning", kertas: "#FFF1A8", teks: C.tinta },
-      { id: "jambu", nama: "Jambu", kertas: "#FFD9DF", teks: C.tinta },
+      { id: "jambu", nama: "Pink", kertas: "#FFD9DF", teks: C.tinta },
     ],
     isian: [
       { id: "kasir", label: "Nama kasir", awal: "DIRI SENDIRI", maks: 24 },
@@ -231,7 +231,7 @@ export const FRAME: Record<IdFrame, Frame> = {
           T(14, 530, "TOTAL", 11, { ...m, a: "start", w: 700 }) +
           T(186, 530, t.total.toUpperCase(), 11, { ...m, a: "end", w: 700, maks: 118 }) +
           kodeBatang(41, 542, 26, 2.13, w.teks) +
-          T(100, 582, "BARANG TIDAK DAPAT DILUPAKAN", 6.8, m),
+          T(100, 582, "KENANGAN TIDAK DAPAT DITUKAR", 6.8, m),
       };
     },
   },
@@ -239,7 +239,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   bukber: {
     id: "bukber",
     nama: "Bukber",
-    cerita: "Direncanakan empat bulan, akhirnya jadi juga.",
+    cerita: "Buat foto bukber bareng temen atau keluarga.",
     jumlah: 4,
     naskah: "bukber",
     geng: "kampus",
@@ -252,9 +252,9 @@ export const FRAME: Record<IdFrame, Frame> = {
     ],
     isian: [
       { id: "judul", label: "Judul", awal: "BUKBER", maks: 14 },
-      { id: "sub", label: "Bawah judul", awal: "yang akhirnya jadi", maks: 26 },
-      { id: "kaki1", label: "Baris bawah 1", awal: "Direncanakan di grup: 4 bulan", maks: 38 },
-      { id: "kaki2", label: "Baris bawah 2", awal: "Yang datang: semuanya", maks: 38 },
+      { id: "sub", label: "Bawah judul", awal: "akhirnya, bukan wacana", maks: 26 },
+      { id: "kaki1", label: "Baris bawah 1", awal: "Wacana di grup: 4 bulan", maks: 38 },
+      { id: "kaki2", label: "Baris bawah 2", awal: "Yang datang: lengkap", maks: 38 },
     ],
     buat: (w, t, o) => ({
       w: 200,
@@ -284,7 +284,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   lebaran: {
     id: "lebaran",
     nama: "Lebaran",
-    cerita: "Ketupat, keluarga besar, dan satu permintaan maaf.",
+    cerita: "Buat foto lebaran bareng keluarga besar.",
     jumlah: 3,
     naskah: "lebaran",
     geng: "lebaran",
@@ -346,7 +346,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   mudik: {
     id: "mudik",
     nama: "Karcis mudik",
-    cerita: "Sekali jalan, pulangnya nanti kalau rendang habis.",
+    cerita: "Modelnya kayak tiket kereta. Kota asal dan tujuannya bisa diganti.",
     jumlah: 3,
     naskah: "keluarga",
     geng: "sahabat",
@@ -392,13 +392,13 @@ export const FRAME: Record<IdFrame, Frame> = {
   wisuda: {
     id: "wisuda",
     nama: "Wisuda",
-    cerita: "Ijazah versi jujur: lulus dengan predikat sangat lega.",
+    cerita: "Buat foto wisuda. Predikat dan jurusannya bisa diganti.",
     jumlah: 4,
     naskah: "wisuda",
     geng: "wisuda",
     latarContoh: [C.biru, C.merah, C.biru, C.merah],
     warna: [
-      { id: "gading", nama: "Gading", kertas: "#FBF3E0", emas: "#B8892B", teks: "#7A2230" },
+      { id: "gading", nama: "Krem", kertas: "#FBF3E0", emas: "#B8892B", teks: "#7A2230" },
       { id: "marun", nama: "Marun", kertas: "#7A2230", emas: "#E3B95A", teks: "#FBF3E0" },
       { id: "biru", nama: "Biru tua", kertas: "#14305E", emas: "#E3B95A", teks: "#FFFFFF" },
       { id: "hijau", nama: "Hijau", kertas: "#134B37", emas: "#E3B95A", teks: "#FFFFFF" },
@@ -437,16 +437,16 @@ export const FRAME: Record<IdFrame, Frame> = {
   konser: {
     id: "konser",
     nama: "Konser",
-    cerita: "Kategori suara serak, kursi berdiri terus.",
+    cerita: "Modelnya kayak tiket konser.",
     jumlah: 3,
     naskah: "konser",
     geng: "konser",
     latarContoh: ["#FF7EB6", "#FFE94A", "#45D6C5"],
     warna: [
       { id: "ungu", nama: "Ungu", kertas: "#7B2FF2", judul: "#FFE94A", teks: "#FFFFFF", redup: "#DCC8FF" },
-      { id: "jambu", nama: "Jambu", kertas: "#FF4F9A", judul: "#FFFFFF", teks: "#FFFFFF", redup: "#FFD6E7" },
+      { id: "jambu", nama: "Pink", kertas: "#FF4F9A", judul: "#FFFFFF", teks: "#FFFFFF", redup: "#FFD6E7" },
       { id: "hitam", nama: "Hitam", kertas: C.tinta, judul: "#45D6C5", teks: "#FFFFFF", redup: "#B9C2CB" },
-      { id: "limau", nama: "Limau", kertas: "#C8F04B", judul: C.tinta, teks: C.tinta, redup: "#45551A" },
+      { id: "limau", nama: "Lime", kertas: "#C8F04B", judul: C.tinta, teks: C.tinta, redup: "#45551A" },
     ],
     isian: [
       { id: "judul", label: "Judul", awal: "BARIS DEPAN", maks: 18 },
@@ -473,7 +473,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   ultah: {
     id: "ultah",
     nama: "Ulang tahun",
-    cerita: "Umurnya rahasia, kuenya jangan.",
+    cerita: "Buat foto ulang tahun. Nama dan umurnya bisa diganti.",
     jumlah: 4,
     naskah: "ultah",
     geng: "sahabat",
@@ -481,7 +481,7 @@ export const FRAME: Record<IdFrame, Frame> = {
     warna: [
       {
         id: "jambu",
-        nama: "Jambu",
+        nama: "Pink",
         kertas: "#FF8FA8",
         kotak: "#FFA5B8",
         judul: "#FFFFFF",
@@ -490,7 +490,7 @@ export const FRAME: Record<IdFrame, Frame> = {
       },
       {
         id: "langit",
-        nama: "Langit",
+        nama: "Biru muda",
         kertas: "#58B9FF",
         kotak: "#74C6FF",
         judul: "#FFFFFF",
@@ -510,7 +510,7 @@ export const FRAME: Record<IdFrame, Frame> = {
     isian: [
       { id: "nama", label: "Yang ulang tahun", awal: "TAMBAH UMUR", maks: 16 },
       { id: "umur", label: "Umur", awal: "Umur: rahasia", maks: 28 },
-      { id: "harapan", label: "Harapan", awal: "Semoga traktir terus", maks: 38 },
+      { id: "harapan", label: "Harapan", awal: "Traktirannya ditunggu", maks: 38 },
     ],
     buat: (w, t, o) => ({
       w: 200,
@@ -538,7 +538,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   spanduk: {
     id: "spanduk",
     nama: "Spanduk lele",
-    cerita: "Tenda pinggir jalan, menunya gaya bebas.",
+    cerita: "Modelnya kayak spanduk tenda pecel lele.",
     jumlah: 3,
     naskah: "nongkrong",
     geng: "kampus",
@@ -618,7 +618,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   kaleng: {
     id: "kaleng",
     nama: "Kaleng kerupuk",
-    cerita: "Yang di warung isinya kerupuk, yang ini isinya kamu.",
+    cerita: "Modelnya kayak kaleng kerupuk di warung.",
     jumlah: 3,
     naskah: "kos",
     geng: "sahabat",
@@ -644,8 +644,8 @@ export const FRAME: Record<IdFrame, Frame> = {
     ],
     isian: [
       { id: "merek", label: "Merek", awal: "KERUPUK", maks: 12 },
-      { id: "rasa", label: "Rasa", awal: "rasa rindu", maks: 24 },
-      { id: "isi", label: "Tulisan bawah", awal: "Isi: teman lama", maks: 34 },
+      { id: "rasa", label: "Rasa", awal: "rasa micin", maks: 24 },
+      { id: "isi", label: "Tulisan bawah", awal: "Isi: satu geng", maks: 34 },
     ],
     buat: (w, t, o) => {
       const slot = baris(3, 26, 104, 148, 128, 14, 64);
@@ -684,7 +684,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   koran: {
     id: "koran",
     nama: "Koran",
-    cerita: "Masuk berita utama tanpa harus viral dulu.",
+    cerita: "Foto kamu jadi berita utama di koran.",
     jumlah: 3,
     naskah: "pasfoto",
     geng: "kampus",
@@ -692,18 +692,18 @@ export const FRAME: Record<IdFrame, Frame> = {
     filter: "koran",
     warna: [
       { id: "koran", nama: "Kertas koran", kertas: "#F1ECDF", teks: C.tinta, garis: "#8A857A" },
-      { id: "jambu", nama: "Jambu", kertas: "#FFDCCB", teks: C.tinta, garis: "#A5796A" },
+      { id: "jambu", nama: "Pink", kertas: "#FFDCCB", teks: C.tinta, garis: "#A5796A" },
       { id: "putih", nama: "Putih", kertas: "#FFFFFF", teks: C.tinta, garis: "#9AA3AD" },
     ],
     isian: [
       { id: "nama", label: "Nama koran", awal: "HARIAN CIIIS", maks: 18 },
       { id: "waktu", label: "Tanggal", awal: TANGGAL, maks: 30 },
-      { id: "judul1", label: "Judul baris 1", awal: "WARGA BERFOTO,", maks: 22 },
-      { id: "judul2", label: "Judul baris 2", awal: "SEMUANYA KETAWA", maks: 22 },
+      { id: "judul1", label: "Judul baris 1", awal: "HEBOH! SATU GENG", maks: 22 },
+      { id: "judul2", label: "Judul baris 2", awal: "FOTO BARENG LAGI", maks: 22 },
       {
         id: "isi",
         label: "Kalimat berita",
-        awal: "Saksi mata: yang di tengah tidak berhenti cengengesan.",
+        awal: "Warga sekitar mengaku terganggu suara ketawanya.",
         maks: 80,
       },
     ],
@@ -724,7 +724,7 @@ export const FRAME: Record<IdFrame, Frame> = {
         atas:
           T(200, 46, t.nama, 41, { f: G, w: 900, c: w.teks, maks: 364 }) +
           T(18, 70, t.waktu, 9, { a: "start", w: 500, c: w.teks, maks: 200 }) +
-          T(382, 70, "Harga: satu ketawa", 9, { a: "end", w: 500, c: w.teks }) +
+          T(382, 70, "Harga eceran Rp2.000", 9, { a: "end", w: 500, c: w.teks }) +
           T(200, 109, t.judul1, 32, { f: G, w: 800, c: w.teks, maks: 364 }) +
           T(200, 142, t.judul2, 32, { f: G, w: 800, c: w.teks, maks: 364 }) +
           T(200, 536, t.isi, 11.5, { w: 700, c: w.teks, maks: 364 }) +
@@ -738,7 +738,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   rapor: {
     id: "rapor",
     nama: "Rapor",
-    cerita: "Nilai kekompakan 98, datang tepat waktu 34.",
+    cerita: "Modelnya kayak rapor sekolah. Pelajaran dan nilainya bisa kamu isi sendiri.",
     jumlah: 4,
     naskah: "pasfoto",
     geng: "kampus",
@@ -796,14 +796,14 @@ export const FRAME: Record<IdFrame, Frame> = {
   ktp: {
     id: "ktp",
     nama: "Kartu pertemanan",
-    cerita: "Kartu Tanda Pertemanan, berlaku seumur hidup.",
+    cerita: "Kartu anggota geng yang modelnya kayak KTP.",
     jumlah: 1,
     naskah: "pasfoto",
     geng: "pasangan",
     latarContoh: [C.biru],
     warna: [
       { id: "kuning", nama: "Kuning", kertas: "#FFE08A", pita: C.merah, teks: C.tinta },
-      { id: "jambu", nama: "Jambu", kertas: "#FFC9D4", pita: "#7A2230", teks: C.tinta },
+      { id: "jambu", nama: "Pink", kertas: "#FFC9D4", pita: "#7A2230", teks: C.tinta },
       { id: "hijau", nama: "Hijau", kertas: "#CDEBC4", pita: "#0F5B3E", teks: C.tinta },
     ],
     isian: [
@@ -856,7 +856,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   imlek: {
     id: "imlek",
     nama: "Imlek",
-    cerita: "Lampion, angpao, dan foto paling merah di grup.",
+    cerita: "Buat foto Imlek, ada lampion dan angpaonya.",
     jumlah: 3,
     naskah: "keluarga",
     geng: "sahabat",
@@ -868,7 +868,7 @@ export const FRAME: Record<IdFrame, Frame> = {
     isian: [
       { id: "judul", label: "Ucapan", awal: "Gong Xi Fa Cai", maks: 22 },
       { id: "tahun", label: "Tahun", awal: "Tahun Baru Imlek 2578", maks: 32 },
-      { id: "bawah", label: "Tulisan bawah", awal: "Angpaonya boleh digital", maks: 38 },
+      { id: "bawah", label: "Tulisan bawah", awal: "Angpaonya boleh transfer", maks: 38 },
     ],
     buat: (w, t, o) => {
       const slot = baris(3, 20, 92, 160, 136, 14);
@@ -908,7 +908,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   merdeka: {
     id: "merdeka",
     nama: "Tujuh belasan",
-    cerita: "Juara satu lomba ketawa tingkat RT.",
+    cerita: "Buat foto lomba atau acara 17 Agustus.",
     jumlah: 4,
     naskah: "keluarga",
     geng: "kantor",
@@ -933,7 +933,7 @@ export const FRAME: Record<IdFrame, Frame> = {
     ],
     isian: [
       { id: "judul", label: "Judul", awal: "DIRGAHAYU", maks: 14 },
-      { id: "juara", label: "Bawah judul", awal: "Juara 1 lomba ketawa", maks: 34 },
+      { id: "juara", label: "Bawah judul", awal: "Juara 1 makan kerupuk", maks: 34 },
     ],
     buat: (w, t, o) => {
       const slot = baris(4, 20, 38, 160, 112, 10);
@@ -961,7 +961,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   hajatan: {
     id: "hajatan",
     nama: "Hajatan",
-    cerita: "Janur kuning untuk nikahan, lamaran, dan syukuran.",
+    cerita: "Pakai hiasan janur, buat nikahan, lamaran, atau syukuran.",
     jumlah: 3,
     naskah: "berdua",
     geng: "pasangan",
@@ -969,7 +969,7 @@ export const FRAME: Record<IdFrame, Frame> = {
     warna: [
       {
         id: "gading",
-        nama: "Gading",
+        nama: "Krem",
         kertas: "#FFF7DF",
         garis: "#E6D08A",
         janur1: "#F2C230",
@@ -989,7 +989,7 @@ export const FRAME: Record<IdFrame, Frame> = {
       },
       {
         id: "daun",
-        nama: "Daun",
+        nama: "Hijau",
         kertas: "#E4EFDD",
         garis: "#A9C39B",
         janur1: "#7FAE6B",
@@ -999,7 +999,7 @@ export const FRAME: Record<IdFrame, Frame> = {
       },
       {
         id: "langit",
-        nama: "Langit",
+        nama: "Biru muda",
         kertas: "#DDEEFF",
         garis: "#9FC6EC",
         janur1: "#F2C230",
@@ -1009,7 +1009,7 @@ export const FRAME: Record<IdFrame, Frame> = {
       },
       {
         id: "malam",
-        nama: "Malam",
+        nama: "Biru tua",
         kertas: "#17181C",
         garis: "#B8892B",
         janur1: "#E3B95A",
@@ -1021,8 +1021,8 @@ export const FRAME: Record<IdFrame, Frame> = {
     isian: [
       { id: "nama", label: "Nama acara", awal: "Rani & Dimas", maks: 30 },
       { id: "waktu", label: "Tempat dan tanggal", awal: "Bandung, 12 Juni 2027", maks: 44 },
-      { id: "kaki1", label: "Baris bawah 1", awal: "Dari tamu yang datang", maks: 40 },
-      { id: "kaki2", label: "Baris bawah 2", awal: "demi rendangnya", maks: 40 },
+      { id: "kaki1", label: "Baris bawah 1", awal: "Terima kasih atas", maks: 40 },
+      { id: "kaki2", label: "Baris bawah 2", awal: "doa dan kehadirannya", maks: 40 },
     ],
     buat: (w, t, o) => {
       const slot = baris(3, 30, 82, 140, 130, 18);
@@ -1055,7 +1055,7 @@ export const FRAME: Record<IdFrame, Frame> = {
   sebelahan: {
     id: "sebelahan",
     nama: "Sebelahan",
-    cerita: "Dua orang di dua tempat, satu strip yang gambarnya menyambung.",
+    cerita: "Buat foto berdua dari dua tempat yang beda.",
     jumlah: 8,
     naskah: "berdua",
     geng: "pasangan",

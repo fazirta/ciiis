@@ -42,11 +42,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   pasfoto: {
     id: "pasfoto",
     nama: "Pas foto",
-    untuk: "Cocok buat siapa saja, kapan saja",
+    untuk: "Buat sendiri atau rame-rame",
     geng: "kampus",
     adegan: [
       {
-        arahan: "Muka KTP. Jangan senyum.",
+        arahan: "Jangan senyum dulu",
         latar: M,
         pose: [
           [0, 0, 0, "datar"],
@@ -56,7 +56,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: (W) => PROP.ukur(W),
       },
       {
-        arahan: "Ada lalat. Jangan gerak.",
+        arahan: "Eh, ada lalat!",
         latar: B,
         pose: [
           [0, 0, -2, "tahan"],
@@ -66,7 +66,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W * 0.62, 26 * k + 4, 1.05 * k, PROP.lalat())),
       },
       {
-        arahan: "Oke, boleh ketawa!",
+        arahan: "Nah, boleh ketawa",
         latar: M,
         pose: [
           [3, 8, 9, "ketawa"],
@@ -81,7 +81,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Terakhir, gaya bebas.",
+        arahan: "Terakhir, gaya bebas!",
         latar: B,
         pose: [
           [-1, 2, -6, "kedip", "peaceKiri"],
@@ -95,11 +95,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   bukber: {
     id: "bukber",
     nama: "Bukber",
-    untuk: "Buka bersama yang akhirnya jadi",
+    untuk: "Buat yang lagi buka bareng",
     geng: "kampus",
     adegan: [
       {
-        arahan: "Muka jam empat sore.",
+        arahan: "Lemes nunggu magrib",
         latar: "#FF9E5E",
         pose: [
           [2, 6, -9, "lemes"],
@@ -109,7 +109,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W - 22 * k, 23 * k + 1, k, PROP.jam(), 8)),
       },
       {
-        arahan: "Muka lihat es buah.",
+        arahan: "Ngiler lihat es buah",
         latar: "#F2B8C6",
         pose: [
           [4, 0, 6, "ngiler"],
@@ -119,7 +119,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 126, 1.12 * k, PROP.es())),
       },
       {
-        arahan: "Muka kekenyangan.",
+        arahan: "Kekenyangan",
         latar: "#8FB8FF",
         pose: [
           [-2, 8, -10, "adem"],
@@ -133,7 +133,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka lihat tagihan.",
+        arahan: "Kaget lihat totalnya",
         latar: "#FFD86B",
         pose: [
           [0, 0, 0, "syok"],
@@ -151,7 +151,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
     geng: "wisuda",
     adegan: [
       {
-        arahan: "Muka revisi bab empat.",
+        arahan: "Pusing revisi bab 4",
         latar: B,
         pose: [
           [0, 6, -8, "lemes"],
@@ -161,7 +161,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 119, 1.14 * k, PROP.revisi())),
       },
       {
-        arahan: "Muka ditanya kapan lulus.",
+        arahan: "Ditanya kapan lulus",
         latar: M,
         pose: [
           [0, 0, 0, "datar"],
@@ -175,7 +175,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka lulus juga!",
+        arahan: "Akhirnya lulus!",
         latar: B,
         pose: [
           [0, 6, -6, "ngakak"],
@@ -190,7 +190,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Gandeng yang nemenin.",
+        arahan: "Rangkul yang nemenin",
         latar: M,
         pose: [
           [6, 3, 10, "haru"],
@@ -204,11 +204,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   nongkrong: {
     id: "nongkrong",
     nama: "Nongkrong",
-    untuk: "Kafe, warkop, atau teras minimarket",
+    untuk: "Lagi di kafe atau warkop",
     geng: "kantor",
     adegan: [
       {
-        arahan: "Muka baca menu.",
+        arahan: "Pura-pura baca menu",
         latar: "#FFD86B",
         pose: [
           [0, 0, 0, "haru"],
@@ -218,7 +218,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 114, 0.98 * k, PROP.menu())),
       },
       {
-        arahan: "Muka lihat harganya.",
+        arahan: "Kaget lihat harganya",
         latar: "#8FD0FF",
         pose: [
           [0, 0, -3, "syok"],
@@ -232,7 +232,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka patungan kurang.",
+        arahan: "Patungannya kurang",
         latar: "#F2B8C6",
         pose: [
           [4, 2, 8, "datar"],
@@ -246,7 +246,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka ada yang kabur.",
+        arahan: "Eh, ada yang kabur!",
         latar: "#D9E27A",
         pose: [
           [2, 0, 6, "syok"],
@@ -260,11 +260,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   lebaran: {
     id: "lebaran",
     nama: "Lebaran",
-    untuk: "Ruang tamu penuh toples",
+    untuk: "Kumpul keluarga pas lebaran",
     geng: "lebaran",
     adegan: [
       {
-        arahan: "Muka capek salaman.",
+        arahan: "Capek salaman terus",
         latar: "#EAF4E4",
         pose: [
           [0, 4, -7, "lemes"],
@@ -280,7 +280,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka dikasih THR.",
+        arahan: "Yes, dapat THR!",
         latar: "#FFE9A8",
         pose: [
           [0, 0, 0, "haru"],
@@ -294,7 +294,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka nyomot nastar.",
+        arahan: "Nyomot nastar dulu",
         latar: "#BFE3D0",
         pose: [
           [3, 0, 7, "ngiler"],
@@ -304,7 +304,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 121, 0.98 * k, PROP.nastar())),
       },
       {
-        arahan: "Rapat, foto sekeluarga!",
+        arahan: "Merapat, senyum!",
         latar: "#FFE9A8",
         pose: [
           [6, 3, 9, "ketawa"],
@@ -322,11 +322,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   berdua: {
     id: "berdua",
     nama: "Berdua",
-    untuk: "Pacar, sahabat, atau kakak-adik",
+    untuk: "Sama pacar, sahabat, atau saudara",
     geng: "sahabat",
     adegan: [
       {
-        arahan: "Pura-pura baru kenal.",
+        arahan: "Pura-pura baru kenal",
         latar: "#FFD86B",
         pose: [
           [-6, 0, 0, "datar"],
@@ -339,7 +339,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Rebutan gorengan terakhir.",
+        arahan: "Rebutan gorengan",
         latar: "#8FD0FF",
         pose: [
           [4, 2, 8, "meringis"],
@@ -348,7 +348,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 111, 1.05 * k, PROP.gorengan())),
       },
       {
-        arahan: "Ngambek sebentar.",
+        arahan: "Pura-pura ngambek",
         latar: "#F2B8C6",
         pose: [
           [-5, 2, -9, "manyun"],
@@ -357,7 +357,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 25 * k, 1.05 * k, PROP.awan())),
       },
       {
-        arahan: "Baikan. Yang kompak!",
+        arahan: "Udah, baikan!",
         latar: M,
         pose: [
           [7, 3, 10, "ketawa"],
@@ -376,11 +376,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   konser: {
     id: "konser",
     nama: "Konser",
-    untuk: "Sebelum suara habis dan sesudahnya",
+    untuk: "Sebelum atau sesudah konser",
     geng: "konser",
     adegan: [
       {
-        arahan: "Muka antre dari subuh.",
+        arahan: "Ngantuk habis antre",
         latar: "#FF7EB6",
         pose: [
           [0, 5, -8, "lemes"],
@@ -389,7 +389,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 100, 0.98 * k, PROP.tiket(), -7)),
       },
       {
-        arahan: "Muka intro lagu favorit.",
+        arahan: "Lagu favorit mulai!",
         latar: "#7B2FF2",
         pose: [
           [0, 2, -4, "syok"],
@@ -402,7 +402,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka lupa liriknya.",
+        arahan: "Lupa lirik, gas aja",
         latar: "#FFE94A",
         pose: [
           [0, 0, -4, "meringis"],
@@ -415,7 +415,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka suara habis.",
+        arahan: "Suara habis, tapi puas",
         latar: "#45D6C5",
         pose: [
           [0, 4, 8, "manyun"],
@@ -428,11 +428,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   ultah: {
     id: "ultah",
     nama: "Ulang tahun",
-    untuk: "Ada yang tambah umur hari ini",
+    untuk: "Buat yang lagi ulang tahun",
     geng: "kampus",
     adegan: [
       {
-        arahan: "Pura-pura belum tahu.",
+        arahan: "Pura-pura nggak tahu",
         latar: "#8FD0FF",
         pose: [
           [0, 0, 0, "datar"],
@@ -464,7 +464,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 114, 1.02 * k, PROP.kue())),
       },
       {
-        arahan: "Kena krim kue!",
+        arahan: "Yah, kena krim!",
         latar: "#FFD86B",
         pose: [
           [0, 0, -8, "kaget"],
@@ -477,7 +477,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka dapat kado.",
+        arahan: "Asyik, dapat kado!",
         latar: M,
         pose: [
           [3, 3, 7, "haru"],
@@ -491,11 +491,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   kantor: {
     id: "kantor",
     nama: "Kantor",
-    untuk: "Senin sampai gajian",
+    untuk: "Bareng temen kantor",
     geng: "kantor",
     adegan: [
       {
-        arahan: "Muka Senin pagi.",
+        arahan: "Ngantuk, masih Senin",
         latar: "#8FB8FF",
         pose: [
           [0, 5, -8, "lemes"],
@@ -505,7 +505,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 119, 1.05 * k, PROP.kopi())),
       },
       {
-        arahan: "Muka rapat via kamera.",
+        arahan: "Senyum, lagi meeting",
         latar: "#D9DDE1",
         pose: [
           [0, 0, 0, "adem"],
@@ -519,7 +519,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka revisi jam lima.",
+        arahan: "Kesel revisi terus",
         latar: "#FFD86B",
         pose: [
           [0, 0, -4, "syok"],
@@ -533,7 +533,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka gajian!",
+        arahan: "Akhirnya gajian!",
         latar: "#BFE3D0",
         pose: [
           [-1, 2, -6, "ngakak"],
@@ -554,11 +554,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   kos: {
     id: "kos",
     nama: "Anak kos",
-    untuk: "Kamar 3 × 3, penghuninya empat",
+    untuk: "Bareng temen kos",
     geng: "sahabat",
     adegan: [
       {
-        arahan: "Muka tanggal tua.",
+        arahan: "Melas, tanggal tua",
         latar: "#D9DDE1",
         pose: [
           [0, 5, -7, "lemes"],
@@ -567,7 +567,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W - 28 * k, 32 * k + 2, 0.95 * k, PROP.kalender(), 7)),
       },
       {
-        arahan: "Muka mi ketiga hari ini.",
+        arahan: "Mi instan lagi",
         latar: "#FF9E5E",
         pose: [
           [3, 0, 6, "haru"],
@@ -576,7 +576,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W / 2, 117, 1.02 * k, PROP.mi())),
       },
       {
-        arahan: "Muka ditagih ibu kos.",
+        arahan: "Ngumpet, ada ibu kos",
         latar: "#8FD0FF",
         pose: [
           [2, 6, 5, "tahan"],
@@ -589,7 +589,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Muka dapat kiriman Ibu.",
+        arahan: "Asyik, kiriman Ibu!",
         latar: "#FFD86B",
         pose: [
           [4, 0, 8, "ngakak"],
@@ -602,17 +602,17 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   sendiri: {
     id: "sendiri",
     nama: "Sendirian",
-    untuk: "Kamera depan dan sedikit niat",
+    untuk: "Buat foto sendiri",
     geng: "sendiri",
     adegan: [
       {
-        arahan: "Muka lamaran kerja.",
+        arahan: "Pose foto lamaran",
         latar: B,
         pose: [[0, 0, 0, "senyum"]],
         prop: atur((W, k) => taruh(W - 36 * k, 112, 0.92 * k, PROP.lamaran(), -7)),
       },
       {
-        arahan: "Ada notif. Dari dia?",
+        arahan: "Eh, ada chat masuk!",
         latar: "#F2B8C6",
         pose: [[0, 0, 0, "haru"]],
         prop: atur((W, k) =>
@@ -625,7 +625,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Ternyata grup RT.",
+        arahan: "Yah, ternyata grup RT",
         latar: "#D9DDE1",
         pose: [[0, 5, -5, "lemes"]],
         prop: atur((W, k) =>
@@ -638,7 +638,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Ya sudah, gaya sendiri.",
+        arahan: "Ya udah, gaya bebas",
         latar: M,
         pose: [[-6, 0, -8, "kedip", "peace"]],
         prop: atur(
@@ -654,11 +654,11 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
   keluarga: {
     id: "keluarga",
     nama: "Keluarga",
-    untuk: "Yang susah kumpul lengkap",
+    untuk: "Mumpung lagi kumpul",
     geng: "lebaran",
     adegan: [
       {
-        arahan: "Ayah, jangan merem.",
+        arahan: "Ayah, jangan merem!",
         latar: B,
         pose: [
           [0, 0, 0, "adem"],
@@ -668,7 +668,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W - 25 * k, 25 * k, 1.05 * k, PROP.kilat())),
       },
       {
-        arahan: "Rapat dikit lagi.",
+        arahan: "Rapat dikit lagi",
         latar: "#FFD86B",
         pose: [
           [8, 2, 9, "meringis"],
@@ -681,7 +681,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         ),
       },
       {
-        arahan: "Sekarang gaya paling jelek.",
+        arahan: "Sekarang gaya jelek!",
         latar: "#8FD0FF",
         pose: [
           [0, 2, -8, "melet"],
@@ -691,7 +691,7 @@ export const NASKAH: Record<IdNaskah, Naskah> = {
         prop: atur((W, k) => taruh(W - 25 * k, 112, 0.9 * k, PROP.piala("1"), 6)),
       },
       {
-        arahan: "Semuanya bilang ciiis!",
+        arahan: "Semua bilang ciiis!",
         latar: M,
         pose: [
           [4, 2, 6, "ketawa"],
@@ -739,15 +739,15 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
   kangen: {
     id: "kangen",
     nama: "Kangen",
-    untuk: "Buat yang beda kota",
+    untuk: "Buat yang lagi LDR",
     adegan: [
       {
-        arahan: sama("Muka kangen."),
+        arahan: sama("Pasang muka kangen"),
         pose: diam(0, 0, "lemes", "manyun"),
         prop: (W) => PROP.jarak(W),
       },
       {
-        arahan: ["Pegang hatinya dari kiri.", "Pegang hatinya dari kanan."],
+        arahan: ["Pegang hatinya dari kiri", "Pegang hatinya dari kanan"],
         pose: meraih("genggam", 8, 2, ["senyum", "kedip"]),
         prop: () => di(0, 58, 0.9, tepiPutih(PROP.hatiBesar())),
       },
@@ -757,7 +757,7 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
         prop: () => di(0, 48, 0.9, tepiPutih(PROP.percik(), 1.4)),
       },
       {
-        arahan: ["Gigit kerupuk dari kiri.", "Gigit kerupuk dari kanan."],
+        arahan: ["Gigit kerupuk dari kiri", "Gigit kerupuk dari kanan"],
         pose: diam(16, 12, "kaget", "ngakak"),
         prop: () => di(0, 70, 1.05, tepiPutih(PROP.kerupuk(), 1.2)),
       },
@@ -766,25 +766,25 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
   payung: {
     id: "payung",
     nama: "Sepayung",
-    untuk: "Hujannya beda, payungnya satu",
+    untuk: "Pura-pura satu payung",
     adegan: [
       {
-        arahan: sama("Hujan. Muka nyesel."),
+        arahan: sama("Yah, kehujanan!"),
         pose: diam(0, 0, "meringis", "lemes"),
         prop: (W) => tepiPutih(PROP.hujan(W), 1.2),
       },
       {
-        arahan: ["Geser, masuk satu payung.", "Geser, masuk satu payung."],
+        arahan: ["Geser, sepayung berdua", "Geser, sepayung berdua"],
         pose: diam(16, 8, "senyum", "senyum", 6),
         prop: () => di(0, 49, 0.8, tepiPutih(PROP.payung())),
       },
       {
-        arahan: ["Jilat es krim dari kiri.", "Jilat es krim dari kanan."],
+        arahan: ["Jilat es krim dari kiri", "Jilat es krim dari kanan"],
         pose: diam(15, 10, "melet", "melet"),
         prop: () => di(0, 98, 1.12, tepiPutih(PROP.esKrim())),
       },
       {
-        arahan: ["Senderan ke kanan.", "Senderan ke kiri."],
+        arahan: ["Senderan ke kanan", "Senderan ke kiri"],
         pose: diam(18, 16, "adem", "adem"),
         prop: (W) => di(0, 30, 1, tepiPutih(PROP.bulan(W), 1.2)),
       },
@@ -793,7 +793,7 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
   ngopi: {
     id: "ngopi",
     nama: "Ngobrol",
-    untuk: "Sahabat yang lama nggak ketemu",
+    untuk: "Buat sahabat yang jarang ketemu",
     adegan: [
       {
         arahan: sama("Halo, kedengeran?"),
@@ -801,12 +801,12 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
         prop: (W) => di(0, 66, 1, tepiPutih(PROP.kaleng(W), 1.2)),
       },
       {
-        arahan: ["Bersulang ke kanan.", "Bersulang ke kiri."],
+        arahan: ["Cheers ke kanan!", "Cheers ke kiri!"],
         pose: meraih("genggam", 10, 4, ["ketawa", "ngakak"]),
         prop: () => di(0, 62, 0.98, tepiPutih(PROP.gelas())),
       },
       {
-        arahan: ["Bisikin rahasia ke kanan.", "Dekatkan telinga ke kiri."],
+        arahan: ["Bisikin rahasia ke kanan", "Dengerin dari kiri"],
         pose: diam(12, 8, "kedip", "syok"),
         prop: () => di(0, 24, 1, tepiPutih(PROP.psst(), 1.2)),
       },
@@ -816,10 +816,10 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
   adu: {
     id: "adu",
     nama: "Adu gaya",
-    untuk: "Yang nggak mau kalah",
+    untuk: "Buat yang nggak mau kalah",
     adegan: [
       {
-        arahan: ["Pelototin yang di kanan.", "Pelototin yang di kiri."],
+        arahan: ["Pelototin yang di kanan", "Pelototin yang di kiri"],
         pose: diam(10, 4, "tahan", "tahan"),
         prop: () => di(0, 60, 0.96, tepiPutih(PROP.petir())),
       },
@@ -829,12 +829,12 @@ export const SAMBUNG: Record<IdSambung, NaskahSambung> = {
         prop: () => di(0, 60, 1, tepiPutih(PROP.retak(), 1.6)),
       },
       {
-        arahan: sama("Seri. Senyum dulu."),
+        arahan: sama("Seri, damai dulu"),
         pose: diam(4, 0, "senyum", "datar"),
         prop: () => di(0, 101, 1, tepiPutih(PROP.damai())),
       },
       {
-        arahan: ["Pegang piala dari kiri.", "Pegang piala dari kanan."],
+        arahan: ["Pegang piala dari kiri", "Pegang piala dari kanan"],
         pose: diam(12, 7, "ngakak", "ngakak"),
         prop: () => di(0, 112, 1.24, tepiPutih(PROP.piala("1"))),
       },

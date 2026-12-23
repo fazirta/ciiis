@@ -135,6 +135,6 @@ export const kustomBaru = (): FrameKustom => ({
   pola: "kotak",
   sudut: 0,
   judul: "GENG KITA",
-  kaki: "difoto rame-rame",
+  kaki: "foto rame-rame",
   teks: C.tinta,
 });

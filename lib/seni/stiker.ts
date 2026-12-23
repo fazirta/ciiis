@@ -184,11 +184,11 @@ export const DAFTAR_STIKER: readonly JenisStiker[] = [
 ];
 
 export const KELOMPOK: readonly { id: KelompokStiker; nama: string }[] = [
-  { id: "pakai", nama: "Dipakai" },
-  { id: "makan", nama: "Dimakan" },
+  { id: "pakai", nama: "Aksesori" },
+  { id: "makan", nama: "Makanan" },
   { id: "benda", nama: "Benda" },
-  { id: "kata", nama: "Kata" },
-  { id: "muka", nama: "Muka" },
+  { id: "kata", nama: "Kata-kata" },
+  { id: "muka", nama: "Ekspresi" },
 ];
 
 const PETA = new Map(DAFTAR_STIKER.map((j) => [j.id, j.gambar]));

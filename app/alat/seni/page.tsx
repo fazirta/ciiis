@@ -54,7 +54,7 @@ export default function Page() {
         {DAFTAR_SAMBUNG.map((n) => {
           const f = frameSebelahan(
             WARNA_SEBELAHAN[0],
-            { kiri: "Yogyakarta", kanan: "Makassar", bawah: "Jaraknya 1.040 km, fotonya sebelahan." },
+            { kiri: "Yogyakarta", kanan: "Makassar", bawah: "Sampai ketemu bulan depan!" },
             { tanda: true },
           );
           const { w, h } = KOTAK_SEBELAHAN;

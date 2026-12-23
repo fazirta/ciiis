@@ -23,10 +23,10 @@ export const qr = (teks: string, x: number, y: number, sisi: number, warna: stri
 };
 
 export const AJAKAN = [
-  "Foto dulu, baru prasmanan.",
-  "Jangan pulang sebelum foto.",
-  "Antrenya di HP masing-masing.",
-  "Mejanya boleh ditinggal, fotonya jangan.",
+  "Foto dulu, yuk!",
+  "Jangan pulang sebelum foto!",
+  "Scan di sini buat foto",
+  "Udah foto belum?",
 ] as const;
 
 export type IsiKartu = {
@@ -39,8 +39,8 @@ export type IsiKartu = {
   jumlah: number;
 };
 const KALI: Record<number, string> = {
-  1: "Pindai, lalu pasang gaya.",
-  3: "Pindai, lalu ganti gaya tiga kali.",
+  1: "Scan QR-nya, langsung foto",
+  3: "Scan QR-nya, foto 3 kali",
 };
 export const UKURAN_KARTU = { w: 420, h: 592 } as const;
 
@@ -70,7 +70,7 @@ export function kartuMeja(k: IsiKartu) {
       .join("") +
     `<rect x="${(w - sisi) / 2}" y="${yQr}" width="${sisi}" height="${sisi}" fill="#fff"/>` +
     qr(k.tautan, (w - sisi) / 2 + 20, yQr + 20, sisi - 40) +
-    T(w / 2, yQr + sisi + 34, KALI[k.jumlah] ?? "Pindai, lalu ganti gaya empat kali.", 18, {
+    T(w / 2, yQr + sisi + 34, KALI[k.jumlah] ?? "Scan QR-nya, foto 4 kali", 18, {
       w: 700,
       c: k.teks,
       maks: w - 44,
