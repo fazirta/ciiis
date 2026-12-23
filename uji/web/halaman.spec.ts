@@ -57,7 +57,7 @@ for (const alamat of ["/", "/sebelahan", "/frame/bukber", "/photobox-online", "/
   });
 }
 
-test("alamat ngawur diarahkan dengan baik", async ({ page }) => {
+test("alamat salah dapat halaman 404", async ({ page }) => {
   const jawaban = await page.goto("/tidak-ada");
   expect(jawaban?.status()).toBe(404);
   await expect(page.getByRole("link", { name: "Mulai foto" })).toBeVisible();

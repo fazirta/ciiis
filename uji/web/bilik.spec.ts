@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { dariGaleri, dariKamera, SIMPAN, ukuranJpeg, unduh } from "./bantu";
 
-test("memotret empat kali lalu menyimpan strip", async ({ page }) => {
+test("foto empat kali lalu simpan strip", async ({ page }) => {
   await page.goto("/foto");
   await page.getByRole("link", { name: /Bukber/ }).click();
   await dariKamera(page);
-  await expect(page.getByText("Muka jam empat sore.")).toBeVisible();
+  await expect(page.getByText("Lemes nunggu magrib")).toBeVisible();
   await page.waitForURL(/hasil/, { timeout: 40_000 });
 
   await page.getByRole("button", { name: "Simpan" }).click();
@@ -20,10 +20,10 @@ test("memotret empat kali lalu menyimpan strip", async ({ page }) => {
 
   await page.goto("/riwayat");
   await expect(page.getByRole("heading", { name: "Fotoku" })).toBeVisible();
-  await expect(page.getByText("Masih kosong.")).toHaveCount(0);
+  await expect(page.getByText("Belum ada foto")).toHaveCount(0);
 });
 
-test("menghias strip dari foto galeri", async ({ page }) => {
+test("edit strip dari foto galeri", async ({ page }) => {
   await page.goto("/foto/kamera?naskah=wisuda");
   await dariGaleri(page);
   await page.waitForURL(/hasil/);
@@ -43,7 +43,7 @@ test("menghias strip dari foto galeri", async ({ page }) => {
   await expect(stiker).not.toHaveAttribute("transform", awal!);
   await page.keyboard.press("Delete");
   await expect(stiker).toHaveCount(0);
-  await page.getByRole("button", { name: "Urungkan" }).click();
+  await page.getByRole("button", { name: "Undo" }).click();
   await expect(stiker).toHaveCount(1);
 
   await page.waitForTimeout(600);
@@ -52,7 +52,7 @@ test("menghias strip dari foto galeri", async ({ page }) => {
   await expect(stiker).toHaveCount(1);
 });
 
-test("kamera yang ditolak tidak jadi jalan buntu", async ({ browser }) => {
+test("izin kamera ditolak masih bisa pakai galeri", async ({ browser }) => {
   const c = await browser.newContext({ permissions: [] });
   const page = await c.newPage();
   await page.addInitScript(() => {
@@ -60,7 +60,7 @@ test("kamera yang ditolak tidak jadi jalan buntu", async ({ browser }) => {
   });
   await page.goto("/foto/kamera?naskah=pasfoto");
   await page.getByRole("button", { name: "Nyalakan kamera" }).click();
-  await expect(page.getByRole("heading", { name: "Kameranya masih tertutup." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kamera belum diizinkan" })).toBeVisible();
   await expect(page.getByText("Pakai foto dari galeri")).toBeVisible();
   await c.close();
 });

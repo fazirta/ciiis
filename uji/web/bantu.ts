@@ -12,7 +12,7 @@ export async function dariKamera(page: Page) {
   await page.getByRole("button", { name: "Jepret", exact: true }).click();
 }
 
-export const SIMPAN = /^(Unduh|Simpan ke HP)$/;
+export const SIMPAN = /^(Download|Simpan ke HP)$/;
 
 export async function unduh(page: Page, tombol: string | RegExp) {
   const [d] = await Promise.all([
