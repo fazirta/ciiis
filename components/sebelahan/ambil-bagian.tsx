@@ -72,7 +72,7 @@ export function AmbilBagian({
               />
             ),
         }}
-        catatan="Fotonya dikunci di HP-mu sebelum dikirim, dan hilang sendiri setelah 24 jam."
+        catatan="Foto dienkripsi sebelum dikirim dan otomatis dihapus setelah 24 jam."
         simpan={(i, f) => setFoto((x) => Object.assign(x.slice(), { [i]: f }))}
         selesai={() => {
           setUlang(undefined);
@@ -97,7 +97,7 @@ export function AmbilBagian({
         <Tombol
           ragam="polos"
           ukuran="ikon"
-          aria-label="Ambil ulang semuanya"
+          aria-label="Foto ulang semua"
           onClick={() => {
             setFoto([]);
             setTinjau(false);
@@ -114,13 +114,13 @@ export function AmbilBagian({
         className="mx-4 mb-4 md:m-10"
       />
       <section className="flex flex-col gap-4 bg-white px-5 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] md:justify-center md:px-8">
-        <h1 className="text-3xl md:text-5xl">{sisi ? "Sudah pas?" : "Bagianmu sudah pas?"}</h1>
+        <h1 className="text-3xl md:text-5xl">{sisi ? "Udah oke?" : "Foto kamu udah oke?"}</h1>
         <div className="grid grid-cols-4 gap-2">
           {foto.map((f, i) => (
             <button
               key={f.id}
               type="button"
-              aria-label={`Ulang foto ${i + 1}`}
+              aria-label={`Foto ulang nomor ${i + 1}`}
               onClick={() => {
                 setUlang(i);
                 setTinjau(false);
@@ -130,12 +130,12 @@ export function AmbilBagian({
               <span className="block aspect-3/2 overflow-hidden bg-perak">
                 <FotoKecil foto={f} alt="" />
               </span>
-              <span className="mt-1 block text-sm font-bold underline underline-offset-3">Ulang</span>
+              <span className="mt-1 block text-sm font-bold underline underline-offset-3">Foto ulang</span>
             </button>
           ))}
         </div>
         <Kolom
-          label="Nama atau kotamu"
+          label="Nama atau kota kamu"
           placeholder={sisi ? "Misalnya: Makassar" : "Misalnya: Yogyakarta"}
           value={nama}
           maxLength={18}
@@ -143,10 +143,11 @@ export function AmbilBagian({
           onChange={(e) => setNama(e.target.value)}
         />
         <Tombol ragam="kuning" ukuran="besar" sibuk={maju !== null} onClick={() => void lanjut()}>
-          {maju !== null ? `Mengirim ${Math.round(maju * 100)}%` : sisi ? "Sambungkan" : "Kirim ke dia"}
+          {maju !== null ? `Mengirim ${Math.round(maju * 100)}%` : sisi ? "Gabungkan foto" : "Kirim ke dia"}
         </Tombol>
         <p className="text-sm leading-snug text-arang">
-          Fotonya dikunci dulu di HP-mu, lalu dititip di server kami di luar Indonesia paling lama 24 jam.{" "}
+          Foto dienkripsi sebelum dikirim, lalu disimpan di server di luar Indonesia. Setelah 24 jam otomatis
+          dihapus.{" "}
           <Link href="/privasi#sebelahan" target="_blank" className="font-bold underline underline-offset-3">
             Selengkapnya
           </Link>

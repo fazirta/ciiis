@@ -24,7 +24,7 @@ export function BikinSambungan() {
         await simpanTautan({
           kunci: kode,
           jenis: "sebelahan",
-          nama: `Sebelahan, ${SAMBUNG[sambung].nama}`,
+          nama: `Tema ${SAMBUNG[sambung].nama}`,
           alamat,
           dibuat: Date.now(),
           habis,

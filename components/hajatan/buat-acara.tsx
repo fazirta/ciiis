@@ -16,7 +16,9 @@ export function BuatAcara() {
           <Link href="/hajatan" aria-label="Kembali ke halaman Hajatan" className="inline-block rounded-sm">
             <Logo className="h-9 md:h-11" />
           </Link>
-          <h1 className="mt-7 mb-7 text-[14vw] md:mt-12 md:mb-9 md:text-[min(6.4vw,92px)]">Acaranya apa?</h1>
+          <h1 className="mt-7 mb-7 text-[14vw] md:mt-12 md:mb-9 md:text-[min(6.4vw,92px)]">
+            Mau bikin acara apa?
+          </h1>
         </>
       }
       awal={{ nama: "", keterangan: "", frame: "hajatan", warna: "gading", isian: {} }}

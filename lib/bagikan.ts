@@ -15,10 +15,10 @@ export async function bagikanTautan(teks: string, url: string) {
 export async function salinTautan(url: string) {
   try {
     await navigator.clipboard.writeText(url);
-    kabari("Tautannya tersalin.");
+    kabari("Link disalin.");
     return true;
   } catch {
-    kabari("Tidak bisa menyalin otomatis. Salin dari kolom alamat, ya.");
+    kabari("Gagal menyalin. Salin manual dari kolom alamat ya.");
     return false;
   }
 }

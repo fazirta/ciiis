@@ -44,7 +44,7 @@ export function Dasbor({ id }: { id: string }) {
     const muat = async () => {
       const simpanan = (await daftarTautan()).find((t) => t.kunci === id);
       const k = location.hash.slice(1) || simpanan?.alamat.split("#")[1] || "";
-      if (!k) throw new GagalMinta(403, "Tautan pengelolanya terpotong. Buka yang lengkap, ya.");
+      if (!k) throw new GagalMinta(403, "Link adminnya nggak lengkap. Coba salin ulang linknya.");
       const r = await ambilAcara(id, k);
       if (batal) return;
       if (!location.hash) history.replaceState(null, "", `#${k}`);
@@ -71,7 +71,7 @@ export function Dasbor({ id }: { id: string }) {
   if (galat)
     return (
       <main className="fixed inset-0 grid place-content-center justify-items-center bg-abu px-6 text-center">
-        <h1 className="text-4xl md:text-5xl">Halamannya tidak terbuka.</h1>
+        <h1 className="text-4xl md:text-5xl">Halaman nggak bisa dibuka</h1>
         <p className="mt-3 max-w-96 text-arang">{galat}</p>
         <Tautan href="/hajatan" ukuran="besar" className="mt-6">
           Ke halaman Hajatan
@@ -81,7 +81,7 @@ export function Dasbor({ id }: { id: string }) {
   if (!acara || !strip)
     return (
       <main className="fixed inset-0 grid place-content-center bg-abu">
-        <p className="animate-pulse font-bold">Membuka album acaramu</p>
+        <p className="animate-pulse font-bold">Membuka album</p>
       </main>
     );
 
@@ -104,7 +104,7 @@ export function Dasbor({ id }: { id: string }) {
     try {
       await hapusAcara(id, kunci);
       await hapusTautan(id);
-      kabari("Acaranya sudah dihapus dari server.");
+      kabari("Acara dan semua fotonya udah dihapus.");
       router.push("/hajatan");
     } catch (e) {
       kabari(pesanGalat(e));
@@ -129,7 +129,7 @@ export function Dasbor({ id }: { id: string }) {
           <p className="mt-4 hidden text-lg font-bold md:block">{hitungan}</p>
         </div>
         <nav
-          aria-label="Halaman pengelola"
+          aria-label="Menu admin"
           className="mt-4 flex [scrollbar-width:none] gap-1 overflow-x-auto px-3 pb-3 md:mt-8 md:grid md:overflow-visible md:px-3 md:pb-0"
         >
           {TAB.map((t) => (
@@ -149,7 +149,7 @@ export function Dasbor({ id }: { id: string }) {
           ))}
         </nav>
         <p className="mt-auto hidden px-7 text-[15px] leading-snug font-semibold md:block">
-          Semuanya hilang sendiri {tanggalPanjang(new Date(acara.habis))}. Unduh sebelum itu.
+          Album ini otomatis dihapus {tanggalPanjang(new Date(acara.habis))}. Jangan lupa download dulu.
         </p>
       </header>
 
@@ -161,7 +161,7 @@ export function Dasbor({ id }: { id: string }) {
               tombol="Simpan perubahan"
               kirim={async (d) => {
                 setAcara(await ubahAcara(id, kunci, d));
-                kabari("Tersimpan. Berlaku buat foto berikutnya.");
+                kabari("Tersimpan. Berlaku mulai foto berikutnya.");
               }}
             />
           </div>
@@ -184,10 +184,10 @@ export function Dasbor({ id }: { id: string }) {
                 </div>
                 <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
                   <div>
-                    <h2 className="text-3xl md:text-4xl">Pasang di TV atau proyektor</h2>
+                    <h2 className="text-3xl md:text-4xl">Tampilkan di TV atau proyektor</h2>
                     <p className="mt-2 max-w-130 text-arang">
-                      Buka di laptop yang tersambung ke layar, lalu tekan “Layar penuh”. Strip baru muncul
-                      sendiri paling lama sepuluh detik setelah dikirim tamu.
+                      Buka di laptop yang tersambung ke TV dan klik Layar penuh. Foto baru dari tamu otomatis
+                      muncul dalam 10 detik.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2.5">
@@ -205,7 +205,7 @@ export function Dasbor({ id }: { id: string }) {
                       onClick={() => void salinTautan(`${location.origin}${alamatLayar}`)}
                     >
                       <Copy />
-                      Salin tautannya
+                      Salin link
                     </Tombol>
                   </div>
                 </div>
@@ -217,36 +217,37 @@ export function Dasbor({ id }: { id: string }) {
                 <div className="mt-4 divide-y-2 divide-abu border-y-2 border-tinta">
                   <Sakelar
                     label="Terima foto baru"
-                    keterangan="Matikan kalau acaranya sudah selesai. Yang sudah masuk tetap ada."
+                    keterangan="Matikan kalau acaranya udah selesai. Foto yang udah masuk nggak hilang."
                     aktif={acara.terbuka}
                     ubah={(terbuka) => void ubah({ terbuka })}
                   />
                   <Sakelar
-                    label="Tamu bisa melihat album"
-                    keterangan="Kalau dimatikan, cuma kamu dan layar besar yang bisa melihat isinya."
+                    label="Tamu bisa lihat album"
+                    keterangan="Kalau dimatikan, isi album cuma bisa dilihat kamu dan layar besar."
                     aktif={acara.albumTamu}
                     ubah={(albumTamu) => void ubah({ albumTamu })}
                   />
                 </div>
-                <h3 className="mt-10 text-2xl">Tautan pengelola</h3>
+                <h3 className="mt-10 text-2xl">Link admin</h3>
                 <p className="mt-2 text-arang">
-                  Ini satu-satunya kunci halaman ini, tidak ada kata sandi yang bisa dipulihkan. Simpan di
-                  catatanmu, dan jangan dikirim ke tamu karena pemegangnya bisa menghapus album.
+                  Halaman ini cuma bisa dibuka lewat link ini, jadi simpan baik-baik. Jangan dikirim ke tamu,
+                  soalnya siapa pun yang punya link ini bisa hapus foto.
                 </p>
                 <Tombol ragam="garis" className="mt-4" onClick={() => void salinTautan(location.href)}>
                   <Copy />
-                  Salin tautan pengelola
+                  Salin link admin
                 </Tombol>
                 <h3 className="mt-10 text-2xl">Hapus acara</h3>
                 <p className="mt-2 text-arang">
-                  Semua strip dan ucapan ikut terhapus dan tidak bisa dikembalikan. Kalau dibiarkan, albumnya
-                  hilang sendiri setelah {HARI_ACARA} hari, yaitu {tanggalPanjang(new Date(acara.habis))}.
+                  Semua foto dan ucapan ikut terhapus dan nggak bisa dikembalikan. Kalau nggak dihapus,
+                  albumnya otomatis hilang setelah {HARI_ACARA} hari, yaitu{" "}
+                  {tanggalPanjang(new Date(acara.habis))}.
                 </p>
                 <div className="mt-4 flex gap-2">
                   {yakin ? (
                     <>
                       <Tombol className="bg-merah hover:bg-merah-tua" onClick={() => void hapus()}>
-                        Ya, hapus acaranya
+                        Ya, hapus acara
                       </Tombol>
                       <Tombol ragam="redup" onClick={() => setYakin(false)}>
                         Batal

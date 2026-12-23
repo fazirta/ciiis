@@ -36,10 +36,10 @@ function Hilang({ pesan }: { pesan: string }) {
         isi={isiOrang({ gaya: "pendek", baju: "#0090FF", muka: "lemes" })}
         className="hidup h-32 w-auto"
       />
-      <h1 className="mt-2 text-4xl md:text-5xl">Fotonya tidak ada di sini.</h1>
+      <h1 className="mt-2 text-4xl md:text-5xl">Foto nggak ditemukan</h1>
       <p className="mt-3 max-w-96 text-arang">{pesan}</p>
       <Tautan href="/sebelahan" ukuran="besar" className="mt-6">
-        Mulai yang baru
+        Buat baru
       </Tautan>
     </main>
   );
@@ -58,7 +58,7 @@ export function Sambungan({ kode }: { kode: string }) {
   const muat = useCallback(async () => {
     const k = decodeURIComponent(location.hash.slice(1));
     if (!k) {
-      setGalat("Tautannya terpotong. Minta dikirim ulang, lalu buka utuh sampai huruf terakhir.");
+      setGalat("Linknya nggak lengkap. Minta dikirim ulang ya.");
       return;
     }
     try {
@@ -66,9 +66,11 @@ export function Sambungan({ kode }: { kode: string }) {
       setKunci(k);
       setPeran(peranDi(kode));
       setIsi(hasil);
-      if (!hasil.a) setGalat("Foto dari yang pertama belum sampai. Minta dia mengirim ulang, ya.");
+      if (!hasil.a) setGalat("Foto dari dia belum masuk. Minta dia kirim ulang ya.");
     } catch (e) {
-      setGalat(e instanceof GagalMinta ? e.message : "Kuncinya tidak cocok. Buka tautannya utuh, ya.");
+      setGalat(
+        e instanceof GagalMinta ? e.message : "Linknya salah atau nggak lengkap. Minta dikirim ulang ya.",
+      );
       lupakanPeran(kode);
       void hapusTautan(kode);
     }
@@ -99,16 +101,14 @@ export function Sambungan({ kode }: { kode: string }) {
   if (!isi?.a || !isi.sambung)
     return (
       <main className="fixed inset-0 grid place-content-center bg-abu">
-        <p className="animate-pulse font-bold">Membuka kunci fotonya</p>
+        <p className="animate-pulse font-bold">Membuka foto</p>
       </main>
     );
 
   const { a, b, sambung } = isi;
-  const pertama = a.nama || "Temanmu";
+  const pertama = a.nama || "Temen kamu";
   const tautan = () => `${location.origin}/s/${kode}#${kunci}`;
-  const teks = b
-    ? "Fotonya sudah jadi, kita sebelahan. Buka di sini, ya."
-    : "Fotoku sudah di sebelah kiri. Sekarang giliranmu di kanan, ya.";
+  const teks = b ? "Fotonya udah jadi nih, buka di sini ya" : "Aku udah foto nih, sekarang giliran kamu ya";
 
   if (kamera)
     return (
@@ -124,7 +124,7 @@ export function Sambungan({ kode }: { kode: string }) {
           void simpanTautan({
             kunci: kode,
             jenis: "sebelahan",
-            nama: `Sebelahan dengan ${pertama}`,
+            nama: `Foto sama ${pertama}`,
             alamat: `/s/${kode}#${kunci}`,
             dibuat: Date.now(),
             habis: isi.habis,
@@ -142,7 +142,7 @@ export function Sambungan({ kode }: { kode: string }) {
       await hapusSambungan(kode, kunci);
       lupakanPeran(kode);
       void hapusTautan(kode);
-      setGalat("Sudah dihapus dari server. Tautannya tidak bisa dibuka siapa pun lagi.");
+      setGalat("Fotonya udah dihapus dan linknya nggak bisa dibuka lagi.");
     } catch (e) {
       kabari(pesanGalat(e));
     }
@@ -157,7 +157,7 @@ export function Sambungan({ kode }: { kode: string }) {
     <main className="fixed inset-0 grid grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-abu md:grid-cols-[minmax(0,1fr)_440px] md:grid-rows-[auto_minmax(0,1fr)]">
       <header className="flex h-14 items-center px-5 md:col-span-2 md:h-18 md:px-10">
         <Logo className="h-8 md:h-10" />
-        <p className="ml-auto text-sm font-semibold text-arang">Hilang sendiri {jam(isi.habis)} jam lagi</p>
+        <p className="ml-auto text-sm font-semibold text-arang">Link berakhir {jam(isi.habis)} jam lagi</p>
       </header>
       <StripSambung
         sambung={sambung}
@@ -170,25 +170,27 @@ export function Sambungan({ kode }: { kode: string }) {
       <section className="flex flex-col gap-3 bg-white px-5 pt-6 pb-[max(20px,env(safe-area-inset-bottom))] md:justify-center md:px-9">
         {b ? (
           <>
-            <h1 className="text-[34px] md:text-5xl">Jadi. Kalian sebelahan.</h1>
-            <p className="text-arang">Simpan sekarang, karena besok tautannya sudah kosong.</p>
+            <h1 className="text-[34px] md:text-5xl">Fotonya udah jadi!</h1>
+            <p className="text-arang">Simpan sekarang ya, linknya cuma berlaku 24 jam.</p>
             <Tombol ragam="kuning" ukuran="besar" className="mt-2" onClick={hias}>
-              Hias dan simpan
+              Edit dan simpan
             </Tombol>
             <Tombol ragam="garis" ukuran="besar" onClick={() => void bagikanTautan(teks, tautan())}>
               <Send />
-              {peran === 1 ? `Kabari ${pertama}` : "Kirim tautannya"}
+              {peran === 1 ? `Kabari ${pertama}` : "Kirim link"}
             </Tombol>
             {peran === 1 ? (
               <Tombol ragam="polos" ukuran="kecil" onClick={() => setKamera(true)}>
-                Ulangi bagianku
+                Foto ulang
               </Tombol>
             ) : null}
           </>
         ) : peran === 0 ? (
           <>
-            <h1 className="text-[34px] md:text-5xl">Bagianmu selesai. Sekarang giliran dia.</h1>
-            <p className="text-arang">Kirim tautannya. Begitu dia selesai, stripnya muncul di halaman ini.</p>
+            <h1 className="text-[34px] md:text-5xl">Sekarang giliran dia</h1>
+            <p className="text-arang">
+              Kirim link ini ke dia. Kalau dia udah selesai foto, hasilnya muncul di sini.
+            </p>
             <a
               href={tautanWa(teks, tautan())}
               target="_blank"
@@ -204,16 +206,16 @@ export function Sambungan({ kode }: { kode: string }) {
               </Tombol>
               <Tombol ragam="garis" className="flex-1" onClick={() => void salinTautan(tautan())}>
                 <Copy />
-                Salin
+                Salin link
               </Tombol>
             </div>
           </>
         ) : (
           <>
-            <h1 className="text-[34px] md:text-5xl">{pertama} sudah foto. Giliranmu di kanan.</h1>
+            <h1 className="text-[34px] md:text-5xl">{pertama} udah foto, sekarang giliran kamu</h1>
             <p className="text-arang">
-              Naskahnya “{SAMBUNG[sambung].nama}”, empat jepretan. Fotonya dikunci di HP-mu sebelum dikirim,
-              jadi cuma kalian berdua yang bisa lihat.
+              Temanya {SAMBUNG[sambung].nama}, fotonya 4 kali. Cuma yang punya link ini yang bisa lihat
+              hasilnya.
             </p>
             <Tombol ragam="kuning" ukuran="besar" className="mt-2" onClick={() => setKamera(true)}>
               Mulai foto
@@ -223,7 +225,7 @@ export function Sambungan({ kode }: { kode: string }) {
         {peran === null ? null : yakin ? (
           <div className="mt-1 flex items-center gap-2">
             <Tombol ukuran="kecil" className="bg-merah hover:bg-merah-tua" onClick={() => void hapus()}>
-              Ya, hapus sekarang
+              Ya, hapus
             </Tombol>
             <Tombol ragam="redup" ukuran="kecil" onClick={() => setYakin(false)}>
               Batal
@@ -235,7 +237,7 @@ export function Sambungan({ kode }: { kode: string }) {
             onClick={() => setYakin(true)}
             className="mt-1 self-start py-1 text-sm font-bold text-arang underline underline-offset-4"
           >
-            Hapus dari server sekarang
+            Hapus foto dari server
           </button>
         )}
       </section>

@@ -41,24 +41,24 @@ export function KirimAlbum({
 
   if (sudah)
     return (
-      <Lembar buka tutup={tutup} judul="Sudah masuk album.">
+      <Lembar buka tutup={tutup} judul="Udah masuk album!">
         <p className="text-arang">
-          Kalau berubah pikiran, buka lagi halaman acaranya dari HP ini, ketuk stripmu, lalu pilih tarik dari
-          album.
+          Kalau mau dihapus, buka lagi halaman acara ini dari HP yang sama, klik foto kamu, lalu pilih Hapus
+          dari album.
         </p>
         <div className="mt-6 grid gap-2.5">
           <Tombol ragam="kuning" ukuran="besar" onClick={simpan}>
             Simpan ke HP juga
           </Tombol>
           <Tautan href={`/h/${acara.id}#album`} ragam="garis" ukuran="besar">
-            Lihat albumnya
+            Lihat album
           </Tautan>
         </div>
       </Lembar>
     );
 
   return (
-    <Lembar buka tutup={tutup} judul={`Masuk album ${acara.nama}`}>
+    <Lembar buka tutup={tutup} judul={`Kirim ke album ${acara.nama}`}>
       <form
         className="grid gap-4"
         onSubmit={(e) => {
@@ -67,7 +67,7 @@ export function KirimAlbum({
         }}
       >
         <Kolom
-          label="Namamu"
+          label="Nama kamu"
           placeholder="Boleh dikosongkan"
           value={nama}
           maxLength={30}
@@ -86,14 +86,14 @@ export function KirimAlbum({
             rows={3}
             value={ucapan}
             maxLength={MAKS_UCAPAN}
-            placeholder="Buat yang punya acara"
+            placeholder="Tulis ucapan buat yang punya acara"
             onChange={(e) => setUcapan(e.target.value)}
             className="w-full resize-none rounded-md border-2 border-perak px-4 py-3 text-base leading-snug font-semibold outline-none placeholder:font-medium placeholder:text-arang/60 focus:border-tinta focus:shadow-none"
           />
         </div>
         <p className="text-[15px] leading-snug text-arang">
-          Strip dan ucapanmu bisa dilihat tuan rumah, tamu lain, dan muncul di layar acara. Disimpan di server
-          kami di luar Indonesia paling lama 30 hari.{" "}
+          Foto dan ucapan kamu bisa dilihat yang punya acara dan tamu lain, juga tampil di layar acara.
+          Disimpan di server di luar Indonesia selama 30 hari.{" "}
           <Link href="/privasi" target="_blank" className="font-bold text-tinta underline underline-offset-4">
             Selengkapnya
           </Link>
@@ -102,7 +102,7 @@ export function KirimAlbum({
           {maju === null ? "Setuju, kirim ke album" : `Mengirim ${Math.round(maju * 100)}%`}
         </Tombol>
         <Tombol ragam="polos" onClick={simpan}>
-          Tidak usah, simpan sendiri saja
+          Nggak usah, simpan di HP aja
         </Tombol>
       </form>
     </Lembar>

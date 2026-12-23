@@ -47,13 +47,12 @@ export function TabAlbum({
     return (
       <div className="grid justify-items-start gap-6 bg-abu p-6 md:flex md:items-end md:p-10 md:pb-0">
         <div className="md:flex-1 md:pb-10">
-          <h2 className="text-4xl md:text-6xl">Belum ada yang foto.</h2>
+          <h2 className="text-4xl md:text-6xl">Belum ada foto masuk</h2>
           <p className="mt-3 max-w-105 text-lg leading-snug text-arang">
-            Taruh kartu QR di meja tamu, atau kirim tautannya ke grup. Strip yang masuk langsung muncul di
-            sini.
+            Taruh kartu QR di meja tamu atau share linknya ke grup. Foto dari tamu bakal muncul di sini.
           </p>
           <Tombol className="mt-6" onClick={keKartu}>
-            Siapkan kartu QR
+            Buka kartu QR
           </Tombol>
         </div>
         <Gambar
@@ -70,7 +69,7 @@ export function TabAlbum({
       const zip = await unduhSemua(strip, setMaju);
       await unduhBerkas([new File([zip], `album ${acara.nama}.zip`)], "album.zip");
     } catch {
-      kabari("Unduhannya terputus. Coba lagi, ya.");
+      kabari("Download terputus. Coba lagi.");
     } finally {
       setMaju(null);
     }
@@ -80,7 +79,7 @@ export function TabAlbum({
     setStrip((x) => x?.map((y) => (y.id === s.id ? { ...y, sembunyi: jadi } : y)));
     try {
       await sembunyikanStrip(acara.id, s.id, kunci, jadi);
-      kabari(jadi ? "Disembunyikan dari tamu dan layar besar." : "Kelihatan lagi.");
+      kabari(jadi ? "Foto disembunyikan dari tamu dan layar besar." : "Foto ditampilkan lagi.");
     } catch (e) {
       setStrip((x) => x?.map((y) => (y.id === s.id ? { ...y, sembunyi: !jadi } : y)));
       kabari(pesanGalat(e));
@@ -108,7 +107,7 @@ export function TabAlbum({
             onClick={() =>
               void navigator.clipboard
                 .writeText(ucapan.map((s) => `${s.nama || "Tanpa nama"}: ${s.ucapan}`).join("\n"))
-                .then(() => kabari("Semua ucapan tersalin."))
+                .then(() => kabari("Semua ucapan disalin."))
             }
           >
             <Copy />
@@ -124,7 +123,7 @@ export function TabAlbum({
             onClick={() => void semua()}
           >
             <Download />
-            {maju === null ? "Unduh semua" : `Mengunduh ${Math.round(maju * 100)}%`}
+            {maju === null ? "Download semua" : `Download ${Math.round(maju * 100)}%`}
           </Tombol>
         ) : null}
       </div>
@@ -158,7 +157,7 @@ export function TabAlbum({
           ))}
         </ul>
       ) : (
-        <p className="mt-8 text-lg text-arang">Belum ada tamu yang menulis ucapan.</p>
+        <p className="mt-8 text-lg text-arang">Belum ada ucapan</p>
       )}
 
       {buka ? (
@@ -172,11 +171,11 @@ export function TabAlbum({
               onClick={() =>
                 void ambilGambar(buka)
                   .then((f) => unduhBerkas([f], "strip.zip"))
-                  .catch(() => kabari("Gambarnya gagal diambil. Coba lagi, ya."))
+                  .catch(() => kabari("Gambar gagal dimuat. Coba lagi."))
               }
             >
               <Download />
-              Unduh
+              Download
             </Tombol>
             <Tombol ragam="redup" onClick={() => void sembunyi(buka)}>
               {buka.sembunyi ? <Eye /> : <EyeOff />}

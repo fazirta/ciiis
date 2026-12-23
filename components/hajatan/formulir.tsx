@@ -43,7 +43,7 @@ export function FormulirAcara({
 
   const lanjut = async () => {
     if (!draf.nama) {
-      setGalat("Acaranya diberi nama dulu, ya.");
+      setGalat("Nama acaranya belum diisi.");
       document.getElementById("nama-acara")?.querySelector("input")?.focus();
       return;
     }
@@ -84,7 +84,7 @@ export function FormulirAcara({
             />
           </div>
           <Kolom
-            label="Tempat atau tanggal"
+            label="Tempat dan tanggal"
             placeholder="Bandung, 12 Juni 2027"
             value={keterangan}
             maxLength={60}
@@ -93,7 +93,7 @@ export function FormulirAcara({
           />
         </div>
         <fieldset className="mt-9 min-w-0">
-          <legend className="font-judul text-2xl font-extrabold tracking-tight">Framenya</legend>
+          <legend className="font-judul text-2xl font-extrabold tracking-tight">Pilih frame</legend>
           <div className="-mx-5 mt-3 flex snap-x scroll-px-5 [scrollbar-width:none] gap-4 overflow-x-auto px-5 pt-1 pb-2 md:mx-0 md:flex-wrap md:gap-x-5 md:gap-y-5 md:overflow-visible md:px-0">
             {FRAME_ACARA.map((id) => {
               const u = UKURAN_CONTOH(id);
@@ -152,7 +152,7 @@ export function FormulirAcara({
               label={x.label}
               maxLength={x.maks}
               autoComplete="off"
-              placeholder={x.awal === "{tanggal}" ? "Tanggal fotonya" : undefined}
+              placeholder={x.awal === "{tanggal}" ? "Tanggal foto" : undefined}
               value={isian[x.id] ?? (x.awal === "{tanggal}" ? "" : x.awal)}
               onChange={(e) => setUbahan((u) => ({ ...u, [frame]: { ...u[frame], [x.id]: e.target.value } }))}
             />

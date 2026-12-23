@@ -60,10 +60,7 @@ export async function buatAcara(isi: z.infer<typeof IsianAcara>) {
   const aktif = await g.daftar("hi/");
   const hidup = aktif.filter((b) => Number(b.kunci.split("~")[1]) > Date.now());
   if (hidup.length >= MAKS_ACARA)
-    throw new Tolak(
-      503,
-      "Sedang banyak acara sekaligus dan penyimpanannya penuh. Coba beberapa hari lagi, ya.",
-    );
+    throw new Tolak(503, "Penyimpanan lagi penuh. Coba bikin acara beberapa hari lagi ya.");
   await g.hapus(aktif.filter((b) => !hidup.includes(b)).map((b) => b.kunci));
   const id = kodeAcak(8);
   const kunci = kodeAcak(24);
@@ -84,7 +81,7 @@ async function ambil(id: string): Promise<Simpanan | null> {
 }
 const wajib = async (id: string) => {
   const a = await ambil(id);
-  if (!a) throw new Tolak(404, "Acaranya tidak ada, atau albumnya sudah lewat 30 hari.");
+  if (!a) throw new Tolak(404, "Acara nggak ditemukan. Mungkin udah lewat 30 hari.");
   return a;
 };
 const pengelola = (a: Simpanan, kunci: string | null) => !!kunci && samaKah(sidik(kunci), a.sidik);
@@ -95,7 +92,7 @@ export async function bacaAcara(id: string): Promise<Acara | null> {
 }
 export async function acaraPengelola(id: string, kunci: string | null) {
   const a = await wajib(id);
-  if (!pengelola(a, kunci)) throw new Tolak(403, "Tautan pengelolanya tidak cocok.");
+  if (!pengelola(a, kunci)) throw new Tolak(403, "Link adminnya salah.");
   return a;
 }
 
@@ -130,8 +127,7 @@ export async function daftarStrip(id: string, kunci: string | null): Promise<Str
   const a = await wajib(id);
   const tuan = pengelola(a, kunci);
   const layar = !!kunci && samaKah(kunci, kunciLayar(id));
-  if (!tuan && !layar && !a.albumTamu)
-    throw new Tolak(403, "Album acara ini cuma bisa dilihat tuan rumahnya.");
+  if (!tuan && !layar && !a.albumTamu) throw new Tolak(403, "Album ini cuma bisa dilihat yang punya acara.");
   const g = gudangWajib();
   const semua = (await catatanStrip(id)).filter((c) => tuan || !c.catatan.x);
   const jadi = await Promise.all(
@@ -149,9 +145,9 @@ export async function daftarStrip(id: string, kunci: string | null): Promise<Str
 
 export async function terimaStrip(id: string, ukuran: z.infer<typeof UnggahStrip>) {
   const a = await wajib(id);
-  if (!a.terbuka) throw new Tolak(403, "Album acara ini sudah ditutup tuan rumahnya.");
+  if (!a.terbuka) throw new Tolak(403, "Album ini udah ditutup sama yang punya acara.");
   if ((await catatanStrip(id)).length >= MAKS_STRIP)
-    throw new Tolak(409, `Albumnya sudah penuh, isinya ${MAKS_STRIP} strip.`);
+    throw new Tolak(409, `Albumnya udah penuh (maksimal ${MAKS_STRIP} strip).`);
   const strip = Date.now().toString(36).padStart(9, "0") + kodeAcak(8);
   const g = gudangWajib();
   return {
@@ -163,7 +159,7 @@ export async function terimaStrip(id: string, ukuran: z.infer<typeof UnggahStrip
 }
 
 const sahkan = (strip: string) => {
-  if (!POLA_STRIP.test(strip)) throw new Tolak(404, "Stripnya tidak ada.");
+  if (!POLA_STRIP.test(strip)) throw new Tolak(404, "Foto nggak ditemukan.");
 };
 
 export async function catatStrip(
@@ -174,13 +170,13 @@ export async function catatStrip(
 ) {
   await wajib(id);
   sahkan(strip);
-  if (!kunci || !samaKah(kunci, kunciTamu(id, strip))) throw new Tolak(403, "Kuncinya tidak cocok.");
+  if (!kunci || !samaKah(kunci, kunciTamu(id, strip))) throw new Tolak(403, "Foto gagal dikirim. Coba lagi.");
   const g = gudangWajib();
   const [besar, kecil] = await Promise.all([
     g.daftar(`h/${id}/b/${strip}.jpg`),
     g.daftar(`h/${id}/k/${strip}.jpg`),
   ]);
-  if (!besar.length || !kecil.length) throw new Tolak(409, "Fotonya belum sampai. Coba kirim lagi.");
+  if (!besar.length || !kecil.length) throw new Tolak(409, "Foto belum masuk. Coba kirim lagi.");
   const lama = await catatanStrip(id, strip);
   await g.taruh(`h/${id}/c/${strip}~${sandi(catatan)}`, "1", "text/plain");
   await g.hapus(lama.map((l) => l.kunci).filter((k) => !k.endsWith(`~${sandi(catatan)}`)));
@@ -203,7 +199,7 @@ export async function hapusStrip(id: string, strip: string, kunci: string | null
   const a = await wajib(id);
   sahkan(strip);
   const boleh = pengelola(a, kunci) || (!!kunci && samaKah(kunci, kunciTamu(id, strip)));
-  if (!boleh) throw new Tolak(403, "Kamu tidak bisa menghapus strip ini.");
+  if (!boleh) throw new Tolak(403, "Kamu nggak bisa hapus foto ini.");
   const catatan = await catatanStrip(id, strip);
   await gudangWajib().hapus([
     ...catatan.map((c) => c.kunci),

@@ -11,7 +11,7 @@ const Info = z.object({ sidik: z.string(), dibuat: z.number(), habis: z.number()
 export const Akses = z.string().regex(/^[\w-]{43}$/);
 export const Ukuran = z.number().int().min(200).max(MAKS_PAKET);
 
-const HILANG = "Tautannya sudah tidak berlaku. Foto Sebelahan memang hilang sendiri setelah 24 jam.";
+const HILANG = "Link ini udah nggak berlaku. Foto otomatis dihapus setelah 24 jam.";
 
 async function sapuLokal() {
   if (process.env.R2_BUCKET) return;
@@ -44,7 +44,7 @@ export async function bukaSebelahan(kode: string, akses: string | null) {
     await hapusSebelahan(kode);
     throw new Tolak(410, HILANG);
   }
-  if (!akses || !samaKah(sidik(akses), info.sidik)) throw new Tolak(403, "Tautannya tidak lengkap.");
+  if (!akses || !samaKah(sidik(akses), info.sidik)) throw new Tolak(403, "Linknya nggak lengkap.");
   return info;
 }
 

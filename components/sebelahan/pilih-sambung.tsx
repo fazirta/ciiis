@@ -64,7 +64,7 @@ export function PilihSambung() {
             <Aba teks={kanan} className="left-3/4 w-max max-w-[44%]" />
           </>
         )}
-        <span className="sr-only">Lihat adegan berikutnya</span>
+        <span className="sr-only">Lihat pose berikutnya</span>
         <svg
           viewBox={`${-W} 0 ${W * 2} ${H}`}
           aria-hidden
@@ -101,7 +101,7 @@ export function PilihSambung() {
           ukuran="besar"
           className="mt-3 w-full md:mt-0 md:w-auto"
         >
-          Foto bagianku
+          Mulai foto berdua
         </Tautan>
       </div>
     </div>

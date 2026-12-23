@@ -118,7 +118,7 @@ export function LayarBesar({
         ) : null}
         {strip.length ? null : (
           <p className="absolute inset-y-0 left-[5cqw] flex w-[58cqw] items-center font-judul text-[8.4cqw] leading-[.95] font-extrabold tracking-tight">
-            Jadi yang pertama foto, yuk.
+            Belum ada foto. Yuk, jadi yang pertama!
           </p>
         )}
         <div className="absolute inset-y-0 right-0 flex w-[29cqw] flex-col justify-center pr-[3cqw] pl-[1cqw]">
@@ -132,13 +132,13 @@ export function LayarBesar({
             <Gambar
               kotak={`0 0 ${qr.ukuran} ${qr.ukuran}`}
               isi={`<path d="${qr.d}" fill="#141414"/>`}
-              judul="Kode QR halaman foto acara ini"
+              judul="QR buat foto di acara ini"
               shapeRendering="crispEdges"
               className="size-full"
             />
           </div>
           <p className="mt-[1.4cqw] text-[1.8cqw] leading-tight font-bold">
-            Pindai, foto dari HP-mu, stripnya muncul di sini.
+            Scan buat foto. Hasilnya muncul di layar ini.
           </p>
         </div>
       </div>

@@ -51,7 +51,7 @@ export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
             );
       await unduhBerkas([berkas], "kartu.zip");
     } catch {
-      kabari("Berkasnya gagal dibuat. Coba sekali lagi, ya.");
+      kabari("File gagal dibuat. Coba lagi.");
     } finally {
       setSibuk("");
     }
@@ -63,15 +63,15 @@ export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
         <Gambar
           kotak={`0 0 ${UKURAN_KARTU.w} ${UKURAN_KARTU.h}`}
           isi={kartuMeja(tampil)}
-          judul={`Kartu meja dengan kode QR ke halaman foto ${acara.nama}`}
+          judul={`Kartu QR buat halaman foto ${acara.nama}`}
           className="h-auto w-full max-w-100 shadow-[0_10px_26px_rgb(20_20_20/.18)]"
         />
       </div>
       <div className="grid content-start gap-7">
         <div>
-          <h2 className="text-3xl md:text-4xl">Kartu buat di meja</h2>
+          <h2 className="text-3xl md:text-4xl">Kartu QR buat di meja</h2>
           <p className="mt-2 max-w-120 text-arang">
-            Cetak di kertas A4 biasa, 100% tanpa dikecilkan. Yang isi empat tinggal dipotong di garisnya.
+            Cetak di kertas A4 dengan skala 100%. Yang isi 4 kartu tinggal digunting di garisnya.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Tombol ragam="kuning" sibuk={!!sibuk} onClick={() => void unduh("4")}>
@@ -89,7 +89,7 @@ export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
           </div>
         </div>
         <div>
-          <p className="text-[15px] font-bold">Kertas</p>
+          <p className="text-[15px] font-bold">Warna kertas</p>
           <PilihWarna
             label="Warna kertas"
             warna={KERTAS}
@@ -100,7 +100,7 @@ export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
         </div>
         <div>
           <Kolom
-            label="Ajakan di kartu"
+            label="Tulisan di kartu"
             value={ajakan}
             maxLength={42}
             autoComplete="off"
@@ -121,19 +121,19 @@ export function TabKartu({ acara, tautan }: { acara: Acara; tautan: string }) {
           </div>
         </div>
         <div className="border-t-2 border-tinta pt-6">
-          <h2 className="text-2xl">Atau kirim tautannya</h2>
+          <h2 className="text-2xl">Atau share linknya</h2>
           <p className="mt-2 text-lg font-semibold break-all">{tautan}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
             <Tombol
               ukuran="kecil"
-              onClick={() => void bagikanTautan(`Foto dulu di ${acara.nama}, langsung dari HP-mu.`, tautan)}
+              onClick={() => void bagikanTautan(`Yuk foto di ${acara.nama}! Langsung dari HP kamu:`, tautan)}
             >
               <Send />
               Kirim ke tamu
             </Tombol>
             <Tombol ragam="garis" ukuran="kecil" onClick={() => void salinTautan(tautan)}>
               <Copy />
-              Salin
+              Salin link
             </Tombol>
           </div>
         </div>

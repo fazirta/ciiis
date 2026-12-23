@@ -36,7 +36,7 @@ function PilihGaya({
     tutup();
   };
   return (
-    <Lembar buka tutup={tutup} judul="Mau gaya apa?" lebar="lapang">
+    <Lembar buka tutup={tutup} judul="Pilih tema" lebar="lapang">
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4">
         {DAFTAR_NASKAH.map((n) => (
           <li key={n.id}>
@@ -62,7 +62,7 @@ function PilihGaya({
         ))}
       </ul>
       <Tombol ragam="redup" ukuran="besar" className="mt-6 w-full" onClick={() => pilih(null)}>
-        Gaya bebas, tanpa aba-aba
+        Gaya bebas, tanpa arahan pose
       </Tombol>
     </Lembar>
   );
@@ -106,7 +106,7 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
     try {
       await unduhBerkas([await ambilGambar(s)], "ciiis.zip");
     } catch {
-      kabari("Gambarnya gagal diambil. Coba lagi, ya.");
+      kabari("Gambar gagal dimuat. Coba lagi.");
     } finally {
       setSibuk(false);
     }
@@ -118,7 +118,7 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
       await tarikKiriman(k);
       setStrip((x) => x?.filter((y) => y.id !== s.id));
       setBuka(undefined);
-      kabari("Stripmu sudah keluar dari album.");
+      kabari("Foto kamu udah dihapus dari album.");
     } catch (e) {
       kabari(pesanGalat(e));
     }
@@ -162,17 +162,17 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
             onClick={() => setGaya(true)}
             className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full font-bold hover:bg-current/10"
           >
-            Gayanya: {naskah ? NASKAH[naskah].nama : "bebas"}
+            Tema: {naskah ? NASKAH[naskah].nama : "gaya bebas"}
             <ChevronDown className="size-5" strokeWidth={2.6} />
           </button>
           {terkunci ? (
             <p className="text-sm font-semibold">
-              Kamera sering dikunci di sini. Buka di Chrome atau Safari, ya.
+              Kamera sering nggak bisa dibuka dari sini. Buka pakai Chrome atau Safari ya.
             </p>
           ) : null}
           {acara.terbuka ? null : (
             <p className="text-sm font-semibold">
-              Albumnya sudah ditutup tuan rumah. Kamu masih bisa foto dan menyimpannya sendiri.
+              Albumnya udah ditutup. Kamu masih bisa foto dan simpan di HP sendiri.
             </p>
           )}
         </div>
@@ -180,13 +180,13 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
 
       {acara.albumTamu && (strip?.length || galat) ? (
         <section id="album" className="mx-auto max-w-360 px-5 pt-8 pb-16 md:px-10 md:pt-16">
-          <h2 className="text-[11vw] md:text-6xl">Sudah {strip?.length ?? 0} yang foto</h2>
+          <h2 className="text-[11vw] md:text-6xl">{strip?.length ?? 0} foto udah masuk</h2>
           {galat ? <p className="mt-3 font-semibold">{galat}</p> : null}
           {strip ? (
             <DaftarStrip
               strip={strip}
               pilih={setBuka}
-              tanda={(s) => (milik(s) ? "Punyamu" : null)}
+              tanda={(s) => (milik(s) ? "Punya kamu" : null)}
               className="mt-6 md:mt-10"
             />
           ) : null}
@@ -195,11 +195,11 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
 
       <footer className="px-5 pb-[calc(28px+env(safe-area-inset-bottom))] text-center text-[15px] font-semibold">
         <Link href="/hajatan" className="underline underline-offset-4">
-          Bikin beginian buat acaramu
+          Bikin buat acara kamu juga
         </Link>
         <span className="mx-3" />
         <Link href="/privasi" className="underline underline-offset-4">
-          Soal privasi
+          Privasi
         </Link>
       </footer>
 
@@ -214,7 +214,7 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
           <div className="flex h-[54svh] items-center justify-center rounded-md bg-abu p-4">
             <img
               src={buka.besar}
-              alt={`Strip dari ${buka.nama || "tamu"}`}
+              alt={`Foto dari ${buka.nama || "tamu"}`}
               className="max-h-full max-w-full object-contain"
             />
           </div>
@@ -226,7 +226,7 @@ export function HalamanTamu({ acara }: { acara: Acara }) {
             {milik(buka) ? (
               <Tombol ragam="redup" className="flex-1" onClick={() => void tarik(buka)}>
                 <Trash2 />
-                Tarik dari album
+                Hapus dari album
               </Tombol>
             ) : null}
           </div>
