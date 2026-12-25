@@ -7,11 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "rapikan": "prettier --write .",
-    "tipe": "next typegen && tsc --noEmit",
-    "uji": "vitest run",
-    "uji:web": "playwright test",
-    "gambar": "node alat/gambar-contoh.mjs"
+    "format": "prettier --write .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "images": "node scripts/generate-images.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
@@ -46,7 +46,7 @@
     "typescript": "npm:@typescript/typescript6@latest",
     "vitest": "5.1.2"
   },
-  "description": "Photobooth online: pas foto, tapi boleh ketawa.",
+  "description": "Free online photobooth, built with Next.js.",
   "engines": {
     "node": ">=22"
   }

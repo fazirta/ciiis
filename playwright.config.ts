@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number(process.env.PORT ?? 3100);
 
 export default defineConfig({
-  testDir: "uji/web",
+  testDir: "tests/e2e",
   outputDir: "test-results",
   fullyParallel: true,
   timeout: 60_000,

@@ -132,5 +132,5 @@ export function Pembuat() {
     });
     Object.assign(window, { daftarContoh: Object.keys(kerja), buatContoh: (k: string) => kerja[k]() });
   }, []);
-  return <p className="p-8">Jalankan npm run gambar.</p>;
+  return <p className="p-8">Jalankan npm run images.</p>;
 }
