@@ -1,91 +1,53 @@
-![Ciiis](app/opengraph-image.jpg)
-
 # Ciiis
 
-Photobooth online yang jalan di browser HP. Gratis, tanpa daftar, dan dibuat dengan Next.js.
+A photobooth that runs in your phone's browser. It's free and there's no sign-up.
 
-Fiturnya:
+Live at [ciiis.vercel.app](https://ciiis.vercel.app). The site itself is in Indonesian.
 
-- **Foto biasa.** Pilih tema, ikuti arahan posenya, lalu atur frame, filter, stiker, dan tulisannya. Hasilnya bisa disimpan sebagai strip, story, video, file cetak 4R, atau foto satuan.
-- **Sebelahan.** Foto berdua dari tempat yang berbeda. Orang pertama foto dan mengirim link, orang kedua melanjutkan dari HP-nya. Link berlaku 24 jam.
-- **Hajatan.** Photobooth untuk acara. Tamu scan QR dan foto dari HP masing-masing, hasilnya masuk ke satu album yang bisa ditampilkan di TV.
+![Photo strips made with Ciiis](app/opengraph-image.jpg)
 
-## Menjalankan di lokal
+There are three ways to use it:
 
-Butuh Node.js 22 ke atas.
+- The regular booth. Pick a theme, follow the poses, then change the frame, filter, stickers and text. You can save the result as a strip, a story, a short video, a 4R print or single photos.
+- Sebelahan, for two people in different places. One person takes their half and sends a link, the other one fills in the rest. The link works for 24 hours.
+- Hajatan, for weddings and other events. Guests scan a QR code and take photos on their own phones. The strips end up in one album, which can also be shown on a TV.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) and React 19
+- TypeScript
+- Tailwind CSS v4
+- Canvas for the strips and [Mediabunny](https://mediabunny.dev) for the videos
+- [Cloudflare R2](https://developers.cloudflare.com/r2/) for the Sebelahan and Hajatan photos
+- [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev) for the tests
+
+## Running it locally
+
+You need Node.js 26. If you use nvm, `nvm use` picks it up from `.nvmrc`.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka http://localhost:3000. Tidak perlu mengisi environment variable apa pun. Foto Sebelahan dan Hajatan disimpan di folder `.data`, hapus folder itu kalau mau mulai dari awal.
+Then open [http://localhost:3000](http://localhost:3000). There's nothing to configure: without R2 keys, shared photos go to a local `.data` folder.
 
-### Tes di HP
+Browsers only allow the camera on `localhost` and `https`. To try it on a phone, run `cloudflared tunnel --url http://localhost:3000` and open the link it prints.
 
-Browser hanya mengizinkan kamera di `localhost` dan `https`, jadi situsnya tidak bisa dites lewat alamat IP komputer. Paling gampang pakai [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/):
+Most names in the code are Indonesian. Themes and their poses are in `lib/naskah.ts`, frames are in `lib/frame.ts`. After changing either one, keep the dev server running and run `npm run images` to update the sample pictures.
 
-```bash
-npm run build
-npm start
-cloudflared tunnel --url http://localhost:3000
-```
+## Tests
 
-Nanti muncul alamat `https` sementara yang bisa dibuka di HP. Siapa pun yang tahu alamatnya bisa ikut membuka, jadi matikan setelah selesai.
+`npm test` runs the unit tests and `npm run test:e2e` runs the browser tests. For the browser tests, install Chromium once with `npx playwright install chromium`.
 
-## Script
+## Where the photos go
 
-| Perintah          | Keterangan                                                               |
-| ----------------- | ------------------------------------------------------------------------ |
-| `npm run build`   | Build untuk production                                                   |
-| `npm run lint`    | Cek kode dengan ESLint                                                   |
-| `npm run rapikan` | Format kode dengan Prettier                                              |
-| `npm run tipe`    | Cek tipe TypeScript                                                      |
-| `npm run uji`     | Unit test                                                                |
-| `npm run uji:web` | Test di browser, jalankan `npx playwright install chromium` dulu         |
-| `npm run gambar`  | Buat ulang gambar contoh, ikon, dan gambar OG (server dev harus menyala) |
+Photos from the regular booth never leave the phone. Sebelahan photos are encrypted in the browser before they're uploaded, and the key is in the part of the link after the `#`, which browsers don't send to the server. Hajatan photos are only uploaded when a guest agrees to share them, and they're deleted after 30 days.
 
-## Struktur folder
+## Deployment
 
-```
-app/          halaman dan API
-components/   komponen, dikelompokkan per fitur
-lib/          tema, frame, dan logika lain
-  mesin/      pembuat strip, filter, video, dan PDF
-  seni/       karakter, properti, dan stiker (SVG)
-  server/     penyimpanan dan API Sebelahan dan Hajatan
-alat/         script pembuat gambar contoh
-uji/          test
-```
+The site runs on Vercel. Sebelahan and Hajatan need a private R2 bucket, set through the variables in `.env.example`. Give the bucket a CORS rule that allows `GET` and `PUT` from the site's address, and lifecycle rules that delete `s/` after 1 day and `h/` and `hi/` after 31 days.
 
-Tema foto ada di `lib/naskah.ts` dan frame ada di `lib/frame.ts`. Setelah menambah atau mengubah salah satunya, jalankan `npm run gambar` supaya gambar contohnya ikut berubah.
+## License
 
-## Deploy
-
-Di Vercel, foto Sebelahan dan Hajatan disimpan di Cloudflare R2. Tanpa R2, foto biasa tetap bisa dipakai tapi dua fitur itu tidak aktif.
-
-1. Buat bucket R2, jangan dibuat publik.
-2. Buat API token dengan izin baca dan tulis untuk bucket itu.
-3. Isi environment variable sesuai `.env.example`.
-4. Pasang CORS di bucket supaya browser bisa upload langsung:
-
-   ```json
-   [
-     {
-       "AllowedOrigins": ["https://alamat-situsnya"],
-       "AllowedMethods": ["GET", "PUT"],
-       "AllowedHeaders": ["content-type", "cache-control"],
-       "MaxAgeSeconds": 3600
-     }
-   ]
-   ```
-
-5. Pasang lifecycle rule supaya foto lama terhapus otomatis:
-
-   | Prefix | Hapus setelah |
-   | ------ | ------------- |
-   | `s/`   | 1 hari        |
-   | `h/`   | 31 hari       |
-   | `hi/`  | 31 hari       |
-
-Foto Sebelahan dienkripsi di browser sebelum di-upload. Kuncinya ada di bagian hash URL, jadi tidak pernah terkirim ke server.
+No license. You're welcome to read the code, but please ask before using it somewhere else.
