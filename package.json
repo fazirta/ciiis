@@ -43,11 +43,11 @@
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
-    "typescript": "npm:@typescript/typescript6@latest",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "5.1.2"
   },
   "description": "Free online photobooth, built with Next.js.",
   "engines": {
-    "node": ">=22"
+    "node": "26.x"
   }
 }
