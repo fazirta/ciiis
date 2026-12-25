@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BuatAcara } from "@/components/hajatan/buat-acara";
+import { CreateEvent } from "@/components/event/create-event";
 
 export const metadata: Metadata = {
   title: "Buat acara",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main className="md:pl-10">
-      <BuatAcara />
+      <CreateEvent />
     </main>
   );
 }

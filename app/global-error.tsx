@@ -1,18 +1,18 @@
 "use client";
 
-import { kelasHuruf } from "@/lib/huruf";
+import { fontClasses } from "@/lib/fonts";
 import "./globals.css";
 
-export default function GalatUtama() {
+export default function GlobalError() {
   return (
-    <html lang="id" className={kelasHuruf}>
-      <body className="grid min-h-svh place-content-center gap-5 bg-merah px-6 text-center text-white">
+    <html lang="id" className={fontClasses}>
+      <body className="grid min-h-svh place-content-center gap-5 bg-red px-6 text-center text-white">
         <h1 className="text-5xl">Yah, ada yang error</h1>
         <p>Situsnya gagal dibuka, tapi foto di HP kamu aman.</p>
         <button
           type="button"
           onClick={() => location.reload()}
-          className="mx-auto h-13 rounded-full bg-white px-7 text-lg font-bold text-tinta"
+          className="mx-auto h-13 rounded-full bg-white px-7 text-lg font-bold text-ink"
         >
           Muat ulang
         </button>

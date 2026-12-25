@@ -2,17 +2,17 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { chromium } from "@playwright/test";
 
-const alamat = process.argv[2] ?? "http://localhost:3000";
-const peramban = await chromium.launch({ args: ["--font-render-hinting=none"] });
-const halaman = await peramban.newPage();
-await halaman.goto(`${alamat}/alat/contoh`, { waitUntil: "networkidle" });
-await halaman.waitForFunction(() => "daftarContoh" in window);
+const url = process.argv[2] ?? "http://localhost:3000";
+const browser = await chromium.launch({ args: ["--font-render-hinting=none"] });
+const page = await browser.newPage();
+await page.goto(`${url}/dev/samples`, { waitUntil: "networkidle" });
+await page.waitForFunction(() => "sampleIds" in window);
 
-for (const berkas of await halaman.evaluate(() => window.daftarContoh)) {
-  const data = await halaman.evaluate((k) => window.buatContoh(k), berkas);
-  const isi = Buffer.from(data.slice(data.indexOf(",") + 1), "base64");
-  await mkdir(dirname(berkas), { recursive: true });
-  await writeFile(berkas, isi);
-  console.log(berkas, `${Math.round(isi.length / 1024)} KB`);
+for (const file of await page.evaluate(() => window.sampleIds)) {
+  const dataUrl = await page.evaluate((id) => window.makeSample(id), file);
+  const image = Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, image);
+  console.log(file, `${Math.round(image.length / 1024)} KB`);
 }
-await peramban.close();
+await browser.close();

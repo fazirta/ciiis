@@ -34,7 +34,7 @@ Then open [http://localhost:3000](http://localhost:3000). There's nothing to con
 
 Browsers only allow the camera on `localhost` and `https`. To try it on a phone, run `cloudflared tunnel --url http://localhost:3000` and open the link it prints.
 
-Most names in the code are Indonesian. Themes and their poses are in `lib/naskah.ts`, frames are in `lib/frame.ts`. After changing either one, keep the dev server running and run `npm run images` to update the sample pictures.
+Themes and their poses are in `lib/themes.ts`, frames are in `lib/frames.ts`. After changing either one, keep the dev server running and run `npm run images` to update the sample pictures.
 
 ## Tests
 
@@ -46,7 +46,7 @@ Photos from the regular booth never leave the phone. Sebelahan photos are encryp
 
 ## Deployment
 
-The site runs on Vercel. Sebelahan and Hajatan need a private R2 bucket, set through the variables in `.env.example`. Give the bucket a CORS rule that allows `GET` and `PUT` from the site's address, and lifecycle rules that delete `s/` after 1 day and `h/` and `hi/` after 31 days.
+The site runs on Vercel. Sebelahan and Hajatan need a private R2 bucket, set through the variables in `.env.example`. Give the bucket a CORS rule that allows `GET` and `PUT` from the site's address, and lifecycle rules that delete `duos/` after 1 day and `events/` after 31 days.
 
 ## License
 

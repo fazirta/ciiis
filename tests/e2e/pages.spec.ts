@@ -1,0 +1,68 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const PAGES = [
+  "/",
+  "/foto",
+  "/foto/kamera",
+  "/frame",
+  "/frame/bukber",
+  "/frame/buat",
+  "/sebelahan",
+  "/sebelahan/foto",
+  "/hajatan",
+  "/hajatan/buat",
+  "/photobox-online",
+  "/photobooth-ldr",
+  "/riwayat",
+  "/bantuan",
+  "/privasi",
+  "/ketentuan",
+];
+
+const a11yIssues = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations.map((v) => `${v.id}: ${v.nodes[0].target}`);
+};
+
+for (const url of PAGES) {
+  test(`${url} looks right`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    page.on("pageerror", (e) => errors.push(String(e)));
+
+    const response = await page.goto(url, { waitUntil: "networkidle" });
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+
+    const overflow = () =>
+      page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(await overflow()).toBe(0);
+    if (page.viewportSize()!.width < 500) {
+      await page.setViewportSize({ width: 320, height: 568 });
+      expect(await overflow()).toBe(0);
+    }
+
+    expect(await a11yIssues(page)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const url of ["/", "/sebelahan", "/frame/bukber", "/photobox-online", "/photobooth-ldr"]) {
+  test(`${url} is readable on blue`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("ciiis-backdrop", "blue"));
+    await page.goto(url, { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("data-backdrop", "blue");
+    expect(await a11yIssues(page)).toEqual([]);
+  });
+}
+
+test("unknown addresses get a 404", async ({ page }) => {
+  const response = await page.goto("/nope");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("link", { name: "Mulai foto" })).toBeVisible();
+});
+
+test("dev pages are not published", async ({ request }) => {
+  for (const url of ["/dev/art", "/dev/samples"]) expect((await request.get(url)).status()).toBe(404);
+});

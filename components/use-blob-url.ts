@@ -2,19 +2,19 @@
 
 import { useEffect, useState } from "react";
 
-export function useBlobUrl(b: Blob | null | undefined) {
-  const [isi, setIsi] = useState<{ b: Blob; url: string }>();
+export function useBlobUrl(blob: Blob | null | undefined) {
+  const [current, setCurrent] = useState<{ blob: Blob; url: string }>();
   useEffect(() => {
-    if (!b) return;
-    let batal = false;
-    const url = URL.createObjectURL(b);
+    if (!blob) return;
+    let cancelled = false;
+    const url = URL.createObjectURL(blob);
     queueMicrotask(() => {
-      if (!batal) setIsi({ b, url });
+      if (!cancelled) setCurrent({ blob, url });
     });
     return () => {
-      batal = true;
+      cancelled = true;
       URL.revokeObjectURL(url);
     };
-  }, [b]);
-  return isi && isi.b === b ? isi.url : undefined;
+  }, [blob]);
+  return current && current.blob === blob ? current.url : undefined;
 }

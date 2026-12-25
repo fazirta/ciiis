@@ -4,182 +4,186 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 
 const folder = mkdtempSync(join(tmpdir(), "ciiis-"));
-let sebelahan: typeof import("@/lib/server/sebelahan");
-let hajatan: typeof import("@/lib/server/hajatan");
-let lokal: typeof import("@/lib/server/gudang-lokal");
+let duos: typeof import("@/lib/server/duos");
+let events: typeof import("@/lib/server/events");
+let files: typeof import("@/lib/server/store-local");
 
 beforeAll(async () => {
-  vi.stubEnv("RAHASIA", "rahasia-uji");
+  vi.stubEnv("SIGNING_SECRET", "test-secret");
   vi.stubEnv("R2_BUCKET", "");
   vi.spyOn(process, "cwd").mockReturnValue(folder);
-  sebelahan = await import("@/lib/server/sebelahan");
-  hajatan = await import("@/lib/server/hajatan");
-  lokal = await import("@/lib/server/gudang-lokal");
+  duos = await import("@/lib/server/duos");
+  events = await import("@/lib/server/events");
+  files = await import("@/lib/server/store-local");
 });
 afterAll(() => {
   vi.useRealTimers();
   rmSync(folder, { recursive: true, force: true });
 });
 
-const tolak = (status: number) => expect.objectContaining({ status });
-const isiBerkas = (kunci: string) => lokal.tulisBerkas(kunci, new Uint8Array([1, 2, 3]));
+const reject = (status: number) => expect.objectContaining({ status });
+const fillFile = (key: string) => files.writeStoredFile(key, new Uint8Array([1, 2, 3]));
 
-describe("tautan unggah lokal", () => {
-  const urai = (url: string) => new URL(url, "http://x").searchParams;
+describe("local upload links", () => {
+  const query = (url: string) => new URL(url, "http://x").searchParams;
 
-  test("hanya berlaku untuk berkas dan ukuran yang ditandatangani", async () => {
-    const q = urai((await lokal.lokal.tautanUnggah("s/abc/a", "image/jpeg", 500)).url);
-    expect(lokal.periksaTautan("PUT", "s/abc/a", q)).toBe(true);
-    expect(lokal.periksaTautan("GET", "s/abc/a", q)).toBe(false);
-    expect(lokal.periksaTautan("PUT", "s/abc/b", q)).toBe(false);
-    q.set("u", "999999");
-    expect(lokal.periksaTautan("PUT", "s/abc/a", q)).toBe(false);
+  test("only work for the signed file and size", async () => {
+    const q = query((await files.localStore.uploadUrl("duos/abc/a", "image/jpeg", 500)).url);
+    expect(files.verifyUrl("PUT", "duos/abc/a", q)).toBe(true);
+    expect(files.verifyUrl("GET", "duos/abc/a", q)).toBe(false);
+    expect(files.verifyUrl("PUT", "duos/abc/b", q)).toBe(false);
+    q.set("size", "999999");
+    expect(files.verifyUrl("PUT", "duos/abc/a", q)).toBe(false);
   });
 
-  test("kedaluwarsa", async () => {
+  test("expire", async () => {
     vi.useFakeTimers();
-    const q = urai((await lokal.lokal.tautanUnggah("s/abc/a", "image/jpeg", 500)).url);
+    const q = query((await files.localStore.uploadUrl("duos/abc/a", "image/jpeg", 500)).url);
     vi.advanceTimersByTime(601_000);
-    expect(lokal.periksaTautan("PUT", "s/abc/a", q)).toBe(false);
+    expect(files.verifyUrl("PUT", "duos/abc/a", q)).toBe(false);
     vi.useRealTimers();
   });
 
-  test("tidak bisa keluar dari foldernya", async () => {
-    await expect(isiBerkas("s/../../kabur")).rejects.toThrow();
-    await expect(isiBerkas("/etc/passwd")).rejects.toThrow();
+  test("cannot leave the folder", async () => {
+    await expect(fillFile("duos/../../outside")).rejects.toThrow();
+    await expect(fillFile("/etc/passwd")).rejects.toThrow();
   });
 });
 
-describe("Sebelahan", () => {
-  const akses = "a".repeat(43);
+describe("duos", () => {
+  const accessToken = "a".repeat(43);
 
-  test("cuma terbuka untuk yang memegang tautannya", async () => {
-    const { kode } = await sebelahan.buatSebelahan(akses, 500);
-    await expect(sebelahan.bukaSebelahan(kode, akses)).resolves.toBeTruthy();
-    await expect(sebelahan.bukaSebelahan(kode, "b".repeat(43))).rejects.toEqual(tolak(403));
-    await expect(sebelahan.bukaSebelahan(kode, null)).rejects.toEqual(tolak(403));
-    await expect(sebelahan.bukaSebelahan("zzzzzzzzzz", akses)).rejects.toEqual(tolak(404));
+  test("only opens for people with the link", async () => {
+    const { code } = await duos.createDuo(accessToken, 500);
+    await expect(duos.openDuo(code, accessToken)).resolves.toBeTruthy();
+    await expect(duos.openDuo(code, "b".repeat(43))).rejects.toEqual(reject(403));
+    await expect(duos.openDuo(code, null)).rejects.toEqual(reject(403));
+    await expect(duos.openDuo("zzzzzzzzzz", accessToken)).rejects.toEqual(reject(404));
   });
 
-  test("foto muncul setelah dikirim dan hilang setelah dihapus", async () => {
-    const { kode } = await sebelahan.buatSebelahan(akses, 500);
-    expect(await sebelahan.isiSebelahan(kode)).toEqual({ a: null, b: null });
-    await isiBerkas(`s/${kode}/a`);
-    expect(await sebelahan.isiSebelahan(kode)).toEqual({ a: expect.stringContaining(kode), b: null });
-    await sebelahan.hapusSebelahan(kode);
-    expect(await lokal.lokal.daftar(`s/${kode}/`)).toEqual([]);
-    await expect(sebelahan.bukaSebelahan(kode, akses)).rejects.toEqual(tolak(404));
+  test("photos show up once sent and disappear once deleted", async () => {
+    const { code } = await duos.createDuo(accessToken, 500);
+    expect(await duos.duoFiles(code)).toEqual({ a: null, b: null });
+    await fillFile(`duos/${code}/a`);
+    expect(await duos.duoFiles(code)).toEqual({ a: expect.stringContaining(code), b: null });
+    await duos.deleteDuo(code);
+    expect(await files.localStore.list(`duos/${code}/`)).toEqual([]);
+    await expect(duos.openDuo(code, accessToken)).rejects.toEqual(reject(404));
   });
 
-  test("terkunci setelah 24 jam", async () => {
-    const { kode, habis } = await sebelahan.buatSebelahan(akses, 500);
-    vi.useFakeTimers({ now: habis + 1000 });
-    await expect(sebelahan.bukaSebelahan(kode, akses)).rejects.toEqual(tolak(410));
+  test("closes after 24 hours", async () => {
+    const { code, expiresAt } = await duos.createDuo(accessToken, 500);
+    vi.useFakeTimers({ now: expiresAt + 1000 });
+    await expect(duos.openDuo(code, accessToken)).rejects.toEqual(reject(410));
     vi.useRealTimers();
-    expect(await lokal.lokal.daftar(`s/${kode}/`)).toEqual([]);
+    expect(await files.localStore.list(`duos/${code}/`)).toEqual([]);
   });
 });
 
-describe("Hajatan", () => {
-  const isian = {
-    nama: "Rani & Dimas",
-    keterangan: "Solo",
+describe("events", () => {
+  const draft = {
+    name: "Rani & Dimas",
+    details: "Solo",
     frame: "hajatan",
-    warna: "gading",
-    isian: {},
+    color: "ivory",
+    texts: {},
   } as const;
-  const catatan = { nama: "Bude", ucapan: "Samawa 🎉", w: 200, h: 600 };
+  const submission = { name: "Bude", note: "Samawa 🎉", w: 200, h: 600 };
 
-  async function tamu(id: string, isi = catatan) {
-    const t = await hajatan.terimaStrip(id, { besar: 1000, kecil: 500 });
-    await isiBerkas(`h/${id}/b/${t.strip}.jpg`);
-    await isiBerkas(`h/${id}/k/${t.strip}.jpg`);
-    await hajatan.catatStrip(id, t.strip, t.kunci, isi);
-    return t;
+  async function addStrip(id: string, data = submission) {
+    const ticket = await events.issueStripUpload(id, { full: 1000, thumb: 500 });
+    await fillFile(`events/${id}/full/${ticket.strip}.jpg`);
+    await fillFile(`events/${id}/thumb/${ticket.strip}.jpg`);
+    await events.recordStrip(id, ticket.strip, ticket.key, data);
+    return ticket;
   }
 
-  test("strip tamu masuk album, yang terbaru di depan", async () => {
-    const { acara } = await hajatan.buatAcara(isian);
-    await tamu(acara.id, { ...catatan, nama: "Pertama" });
-    await tamu(acara.id, { ...catatan, nama: "Kedua" });
-    const album = await hajatan.daftarStrip(acara.id, null);
-    expect(album.map((s) => s.nama).sort()).toEqual(["Kedua", "Pertama"]);
-    expect(album[0].waktu).toBeGreaterThanOrEqual(album[1].waktu);
-    expect(album[0].ucapan).toBe("Samawa 🎉");
+  test("guest strips land in the album, newest first", async () => {
+    const { event } = await events.createEvent(draft);
+    await addStrip(event.id, { ...submission, name: "First" });
+    await addStrip(event.id, { ...submission, name: "Second" });
+    const album = await events.listStrips(event.id, null);
+    expect(album.map((s) => s.name).sort()).toEqual(["First", "Second"]);
+    expect(album[0].time).toBeGreaterThanOrEqual(album[1].time);
+    expect(album[0].note).toBe("Samawa 🎉");
   });
 
-  test("strip baru dicatat setelah fotonya sampai dan kuncinya cocok", async () => {
-    const { acara } = await hajatan.buatAcara(isian);
-    const t = await hajatan.terimaStrip(acara.id, { besar: 1000, kecil: 500 });
-    await expect(hajatan.catatStrip(acara.id, t.strip, t.kunci, catatan)).rejects.toEqual(tolak(409));
-    await expect(hajatan.catatStrip(acara.id, t.strip, "ngawur", catatan)).rejects.toEqual(tolak(403));
+  test("a strip is recorded once its photo has arrived and the key matches", async () => {
+    const { event } = await events.createEvent(draft);
+    const ticket = await events.issueStripUpload(event.id, { full: 1000, thumb: 500 });
+    await expect(events.recordStrip(event.id, ticket.strip, ticket.key, submission)).rejects.toEqual(
+      reject(409),
+    );
+    await expect(events.recordStrip(event.id, ticket.strip, "wrong", submission)).rejects.toEqual(
+      reject(403),
+    );
   });
 
-  test("yang disembunyikan tinggal terlihat oleh tuan rumah", async () => {
-    const { acara, kunci } = await hajatan.buatAcara(isian);
-    const { strip } = await tamu(acara.id);
-    await expect(hajatan.sembunyikanStrip(acara.id, strip, null, true)).rejects.toEqual(tolak(403));
-    await hajatan.sembunyikanStrip(acara.id, strip, kunci, true);
-    expect(await hajatan.daftarStrip(acara.id, null)).toEqual([]);
-    expect(await hajatan.daftarStrip(acara.id, kunci)).toMatchObject([{ id: strip, sembunyi: true }]);
-    await hajatan.sembunyikanStrip(acara.id, strip, kunci, false);
-    expect(await hajatan.daftarStrip(acara.id, null)).toHaveLength(1);
+  test("hidden strips are only visible to the host", async () => {
+    const { event, key } = await events.createEvent(draft);
+    const { strip } = await addStrip(event.id);
+    await expect(events.setStripHidden(event.id, strip, null, true)).rejects.toEqual(reject(403));
+    await events.setStripHidden(event.id, strip, key, true);
+    expect(await events.listStrips(event.id, null)).toEqual([]);
+    expect(await events.listStrips(event.id, key)).toMatchObject([{ id: strip, hidden: true }]);
+    await events.setStripHidden(event.id, strip, key, false);
+    expect(await events.listStrips(event.id, null)).toHaveLength(1);
   });
 
-  test("album tertutup masih bisa tampil di layar besar", async () => {
-    const { acara, kunci } = await hajatan.buatAcara(isian);
-    await tamu(acara.id);
-    await hajatan.ubahAcara(acara.id, kunci, { albumTamu: false });
-    await expect(hajatan.daftarStrip(acara.id, null)).rejects.toEqual(tolak(403));
-    expect(await hajatan.daftarStrip(acara.id, hajatan.kunciLayar(acara.id))).toHaveLength(1);
+  test("a closed album still shows on the big screen", async () => {
+    const { event, key } = await events.createEvent(draft);
+    await addStrip(event.id);
+    await events.updateEvent(event.id, key, { guestAlbum: false });
+    await expect(events.listStrips(event.id, null)).rejects.toEqual(reject(403));
+    expect(await events.listStrips(event.id, events.screenKey(event.id))).toHaveLength(1);
   });
 
-  test("tidak menerima foto lagi setelah ditutup", async () => {
-    const { acara, kunci } = await hajatan.buatAcara(isian);
-    await hajatan.ubahAcara(acara.id, kunci, { terbuka: false });
-    await expect(hajatan.terimaStrip(acara.id, { besar: 1000, kecil: 500 })).rejects.toEqual(tolak(403));
+  test("takes no more photos once closed", async () => {
+    const { event, key } = await events.createEvent(draft);
+    await events.updateEvent(event.id, key, { isOpen: false });
+    await expect(events.issueStripUpload(event.id, { full: 1000, thumb: 500 })).rejects.toEqual(reject(403));
   });
 
-  test("tamu cuma bisa menghapus stripnya sendiri", async () => {
-    const { acara } = await hajatan.buatAcara(isian);
-    const [a, b] = [await tamu(acara.id), await tamu(acara.id)];
-    await expect(hajatan.hapusStrip(acara.id, a.strip, b.kunci)).rejects.toEqual(tolak(403));
-    await hajatan.hapusStrip(acara.id, a.strip, a.kunci);
-    expect((await hajatan.daftarStrip(acara.id, null)).map((s) => s.id)).toEqual([b.strip]);
+  test("guests can only delete their own strip", async () => {
+    const { event } = await events.createEvent(draft);
+    const [a, b] = [await addStrip(event.id), await addStrip(event.id)];
+    await expect(events.deleteStrip(event.id, a.strip, b.key)).rejects.toEqual(reject(403));
+    await events.deleteStrip(event.id, a.strip, a.key);
+    expect((await events.listStrips(event.id, null)).map((s) => s.id)).toEqual([b.strip]);
   });
 
-  test("menghapus acara membersihkan semua berkasnya", async () => {
-    const { acara, kunci } = await hajatan.buatAcara(isian);
-    await tamu(acara.id);
-    await expect(hajatan.hapusAcara(acara.id, "ngawur")).rejects.toEqual(tolak(403));
-    await hajatan.hapusAcara(acara.id, kunci);
-    expect(await lokal.lokal.daftar(`h/${acara.id}/`)).toEqual([]);
-    expect(await hajatan.bacaAcara(acara.id)).toBeNull();
+  test("deleting an event removes all its files", async () => {
+    const { event, key } = await events.createEvent(draft);
+    await addStrip(event.id);
+    await expect(events.deleteEvent(event.id, "wrong")).rejects.toEqual(reject(403));
+    await events.deleteEvent(event.id, key);
+    expect(await files.localStore.list(`events/${event.id}/`)).toEqual([]);
+    expect(await events.readEvent(event.id)).toBeNull();
   });
 
-  test("kunci pengelola tidak pernah ikut terkirim", async () => {
-    const { acara, kunci } = await hajatan.buatAcara(isian);
-    const umum = JSON.stringify([acara, await hajatan.bacaAcara(acara.id)]);
-    expect(umum).not.toContain(kunci);
-    expect(umum).not.toContain("sidik");
+  test("the host key is never sent out", async () => {
+    const { event, key } = await events.createEvent(draft);
+    const publicJson = JSON.stringify([event, await events.readEvent(event.id)]);
+    expect(publicJson).not.toContain(key);
+    expect(publicJson).not.toContain("hash");
   });
 });
 
-describe("isian acara", () => {
-  test("spasi berlebih dan karakter aneh dirapikan", () => {
-    const { nama } = hajatan.IsianAcara.parse({
-      nama: "  Rani\n\t& \u202eDimas  ",
-      keterangan: "",
+describe("event form", () => {
+  test("cleans up extra spaces and odd characters", () => {
+    const { name } = events.EventDraft.parse({
+      name: "  Rani\n\t& \u202eDimas  ",
+      details: "",
       frame: "hajatan",
-      warna: "",
-      isian: {},
+      color: "",
+      texts: {},
     });
-    expect(nama).toBe("Rani & Dimas");
+    expect(name).toBe("Rani & Dimas");
   });
 
-  test("nama kosong dan frame asing ditolak", () => {
-    const dasar = { nama: "A", keterangan: "", frame: "hajatan", warna: "", isian: {} };
-    expect(hajatan.IsianAcara.safeParse({ ...dasar, nama: "   " }).success).toBe(false);
-    expect(hajatan.IsianAcara.safeParse({ ...dasar, frame: "apa" }).success).toBe(false);
+  test("rejects an empty name or an unknown frame", () => {
+    const base = { name: "A", details: "", frame: "hajatan", color: "", texts: {} };
+    expect(events.EventDraft.safeParse({ ...base, name: "   " }).success).toBe(false);
+    expect(events.EventDraft.safeParse({ ...base, frame: "unknown" }).success).toBe(false);
   });
 });

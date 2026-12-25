@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
-@custom-variant tidur (@media (min-aspect-ratio: 1/1));
+@custom-variant wide (@media (min-aspect-ratio: 1/1));
 @custom-variant short (@media (max-height: 520px));
-@custom-variant lapang (@container (min-height: 150px));
+@custom-variant roomy (@container (min-height: 150px));
 
 @theme {
   --color-*: initial;
   --color-white: #fff;
   --color-black: #000;
-  --color-merah: #db1514;
-  --color-merah-tua: #a30d0c;
-  --color-biru: #0090ff;
-  --color-biru-tua: #0059b3;
-  --color-kuning: #ffc414;
-  --color-hijau: #1e8a5a;
-  --color-tinta: #141414;
-  --color-arang: #48515a;
-  --color-perak: #c3cad2;
-  --color-abu: #eef1f4;
-  --color-marun: #7a2230;
-  --color-gading: #fff7df;
-  --color-latar: var(--latar);
-  --color-seberang: var(--seberang);
-  --color-pada-latar: var(--pada-latar);
-  --color-pada-seberang: var(--pada-seberang);
+  --color-red: #db1514;
+  --color-red-dark: #a30d0c;
+  --color-blue: #0090ff;
+  --color-blue-dark: #0059b3;
+  --color-yellow: #ffc414;
+  --color-green: #1e8a5a;
+  --color-ink: #141414;
+  --color-charcoal: #48515a;
+  --color-silver: #c3cad2;
+  --color-gray: #eef1f4;
+  --color-maroon: #7a2230;
+  --color-ivory: #fff7df;
+  --color-backdrop: var(--backdrop);
+  --color-opposite: var(--opposite);
+  --color-on-backdrop: var(--on-backdrop);
+  --color-on-opposite: var(--on-opposite);
 
-  --font-judul: var(--font-gabarito);
-  --font-isi: var(--font-jakarta);
-  --font-struk: var(--font-mono);
+  --font-heading: var(--font-gabarito);
+  --font-body: var(--font-jakarta);
+  --font-receipt: var(--font-mono);
 
   --radius-*: initial;
   --radius-sm: 6px;
@@ -36,22 +36,22 @@
   --radius-xl: 28px;
   --radius-full: 999px;
 
-  --ease-pantul: cubic-bezier(0.34, 1.45, 0.5, 1);
-  --ease-keluar: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.45, 0.5, 1);
+  --ease-exit: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 :root {
   color-scheme: light;
-  --latar: #db1514;
-  --seberang: #0090ff;
-  --pada-latar: #fff;
-  --pada-seberang: #141414;
+  --backdrop: #db1514;
+  --opposite: #0090ff;
+  --on-backdrop: #fff;
+  --on-opposite: #141414;
 }
-:root[data-latar="genap"] {
-  --latar: #0090ff;
-  --seberang: #db1514;
-  --pada-latar: #141414;
-  --pada-seberang: #fff;
+:root[data-backdrop="blue"] {
+  --backdrop: #0090ff;
+  --opposite: #db1514;
+  --on-backdrop: #141414;
+  --on-opposite: #fff;
 }
 
 @layer base {
@@ -61,17 +61,17 @@
     scroll-padding-top: 24px;
   }
   body {
-    font-family: var(--font-isi), system-ui, sans-serif;
+    font-family: var(--font-body), system-ui, sans-serif;
     font-weight: 500;
     line-height: 1.55;
-    color: var(--color-tinta);
+    color: var(--color-ink);
     background: #fff;
     text-rendering: optimizeLegibility;
   }
   h1,
   h2,
   h3 {
-    font-family: var(--font-judul), system-ui, sans-serif;
+    font-family: var(--font-heading), system-ui, sans-serif;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.025em;
@@ -87,7 +87,7 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-tinta);
+    outline: 3px solid var(--color-ink);
     outline-offset: 3px;
     box-shadow: 0 0 0 3px #fff;
   }
@@ -103,55 +103,55 @@
   text[font-family="Mono"] {
     font-family: var(--font-mono);
   }
-  text[font-family="Spidol"] {
-    font-family: var(--font-spidol);
+  text[font-family="Marker"] {
+    font-family: var(--font-marker);
   }
-  text[font-family="Ketik"] {
-    font-family: var(--font-ketik);
+  text[font-family="Typewriter"] {
+    font-family: var(--font-typewriter);
   }
 }
 
 @layer components {
-  .keluar-mesin {
-    animation: keluar-mesin 1.6s linear;
+  .eject {
+    animation: eject 1.6s linear;
   }
-  .hidup .mata {
+  .alive .eyes {
     transform-box: fill-box;
     transform-origin: center;
-    animation: kedip 4.6s var(--jeda, 1s) infinite;
+    animation: blink 4.6s var(--delay, 1s) infinite;
   }
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .sambung-kiri,
-    .sambung-kanan {
+    .join-left,
+    .join-right {
       animation: linear both;
       animation-timeline: view();
       animation-range: entry 35% cover 48%;
     }
-    .sambung-kiri {
-      animation-name: dari-kiri;
+    .join-left {
+      animation-name: from-left;
       transform-origin: bottom right;
     }
-    .sambung-kanan {
-      animation-name: dari-kanan;
+    .join-right {
+      animation-name: from-right;
       transform-origin: bottom left;
     }
   }
 }
 
-@keyframes dari-kiri {
+@keyframes from-left {
   from {
     transform: translateX(-22%) rotate(-9deg);
   }
 }
-@keyframes dari-kanan {
+@keyframes from-right {
   from {
     transform: translateX(22%) rotate(9deg);
   }
 }
-@keyframes kedip {
+@keyframes blink {
   0%,
   96%,
   100% {
@@ -161,7 +161,7 @@
     transform: scaleY(0.08);
   }
 }
-@keyframes keluar-mesin {
+@keyframes eject {
   0% {
     translate: 0 -104%;
   }
@@ -178,18 +178,18 @@
     translate: 0 -12%;
   }
 }
-@keyframes jemur {
+@keyframes hang {
   from {
     transform: translateY(-110%) rotate(9deg);
   }
 }
-@keyframes copot {
+@keyframes drop {
   to {
     transform: translateY(130%) rotate(14deg);
     opacity: 0;
   }
 }
-@keyframes bolak {
+@keyframes slide {
   from {
     translate: -100% 0;
   }
@@ -203,7 +203,7 @@
     opacity: 0;
   }
 }
-@keyframes kilat {
+@keyframes flash {
   from {
     opacity: 0.95;
   }
@@ -211,7 +211,7 @@
     opacity: 0;
   }
 }
-@keyframes masuk {
+@keyframes enter {
   from {
     scale: 0.92;
     opacity: 0;

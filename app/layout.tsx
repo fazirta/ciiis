@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Kabar } from "@/components/ui/kabar";
-import { kelasHuruf } from "@/lib/huruf";
-import { SKRIP_LATAR } from "@/lib/skrip-latar";
-import { ALAMAT } from "@/lib/alamat";
+import { Toaster } from "@/components/ui/toaster";
+import { fontClasses } from "@/lib/fonts";
+import { BACKDROP_SCRIPT } from "@/lib/backdrop-script";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(ALAMAT),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Ciiis - Photobooth Online Gratis", template: "%s | Ciiis" },
   description:
     "Photobooth online gratis di browser HP, tanpa aplikasi dan tanpa daftar. Banyak pilihan tema, frame, filter, dan stiker.",
@@ -25,11 +25,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" data-latar="ganjil" className={kelasHuruf} suppressHydrationWarning>
+    <html lang="id" data-backdrop="red" className={fontClasses} suppressHydrationWarning>
       <body className="antialiased">
-        <script dangerouslySetInnerHTML={{ __html: SKRIP_LATAR }} />
+        <script dangerouslySetInnerHTML={{ __html: BACKDROP_SCRIPT }} />
         {children}
-        <Kabar />
+        <Toaster />
       </body>
     </html>
   );

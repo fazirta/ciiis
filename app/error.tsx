@@ -1,17 +1,17 @@
 "use client";
 
-import { Halangan } from "@/components/situs/halangan";
-import { Tautan, Tombol } from "@/components/ui/tombol";
+import { Notice } from "@/components/site/notice";
+import { LinkButton, Button } from "@/components/ui/button";
 
-export default function Galat({ retry }: { error: unknown; retry: () => void }) {
+export default function ErrorPage({ retry }: { error: unknown; retry: () => void }) {
   return (
-    <Halangan judul="Yah, ada yang error" isi="Halaman ini gagal dimuat, tapi foto di HP kamu aman.">
-      <Tombol ukuran="besar" onClick={() => retry()}>
+    <Notice title="Yah, ada yang error" content="Halaman ini gagal dimuat, tapi foto di HP kamu aman.">
+      <Button size="large" onClick={() => retry()}>
         Coba lagi
-      </Tombol>
-      <Tautan href="/riwayat" ragam="garis" ukuran="besar">
+      </Button>
+      <LinkButton href="/riwayat" variant="outline" size="large">
         Buka Fotoku
-      </Tautan>
-    </Halangan>
+      </LinkButton>
+    </Notice>
   );
 }

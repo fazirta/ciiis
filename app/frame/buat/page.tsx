@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PembuatFrame } from "@/components/frame/pembuat-frame";
+import { FrameBuilder } from "@/components/frame/frame-builder";
 
 export const metadata: Metadata = {
   title: "Bikin frame photobooth sendiri",
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <Suspense fallback={<main className="fixed inset-0 bg-abu" />}>
-      <PembuatFrame />
+    <Suspense fallback={<main className="fixed inset-0 bg-gray" />}>
+      <FrameBuilder />
     </Suspense>
   );
 }

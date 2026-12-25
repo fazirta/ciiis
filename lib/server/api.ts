@@ -1,55 +1,56 @@
 import { z } from "zod";
-import { gudang } from "./gudang";
+import { store } from "./store";
 
-export class Tolak extends Error {
+export class HttpError extends Error {
   constructor(
     readonly status: number,
-    pesan: string,
+    message: string,
   ) {
-    super(pesan);
+    super(message);
   }
 }
 
-export const jawab = (isi: unknown, status = 200) =>
-  Response.json(isi, { status, headers: { "cache-control": "no-store" } });
+export const respond = (body: unknown, status = 200) =>
+  Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
-export const jalur =
+export const handler =
   <C>(f: (req: Request, ctx: C) => Promise<unknown>) =>
   async (req: Request, ctx: C) => {
     try {
-      return jawab((await f(req, ctx)) ?? { oke: true });
+      return respond((await f(req, ctx)) ?? { ok: true });
     } catch (e) {
-      if (e instanceof Tolak) return jawab({ pesan: e.message }, e.status);
-      if (e instanceof z.ZodError) return jawab({ pesan: "Data yang diisi belum lengkap." }, 400);
+      if (e instanceof HttpError) return respond({ message: e.message }, e.status);
+      if (e instanceof z.ZodError) return respond({ message: "Data yang diisi belum lengkap." }, 400);
       console.error(e);
-      return jawab({ pesan: "Server lagi bermasalah. Coba lagi nanti ya." }, 500);
+      return respond({ message: "Server lagi bermasalah. Coba lagi nanti ya." }, 500);
     }
   };
 
-export async function isi<T extends z.ZodType>(req: Request, skema: T): Promise<z.infer<T>> {
-  const teks = await req.text();
-  if (teks.length > 20_000) throw new Tolak(413, "Teksnya kepanjangan.");
+export async function parseBody<T extends z.ZodType>(req: Request, schema: T): Promise<z.infer<T>> {
+  const text = await req.text();
+  if (text.length > 20_000) throw new HttpError(413, "Teksnya kepanjangan.");
   try {
-    return skema.parse(JSON.parse(teks));
+    return schema.parse(JSON.parse(text));
   } catch (e) {
     if (e instanceof z.ZodError) throw e;
-    throw new Tolak(400, "Datanya nggak terbaca. Coba lagi.");
+    throw new HttpError(400, "Datanya nggak terbaca. Coba lagi.");
   }
 }
 
-export function gudangWajib() {
-  if (!gudang) throw new Tolak(503, "Fitur ini belum aktif di server.");
-  return gudang;
+export function requireStore() {
+  if (!store) throw new HttpError(503, "Fitur ini belum aktif di server.");
+  return store;
 }
 
-const catatan = new Map<string, number[]>();
-export function batasi(req: Request, nama: string, maks: number, detik: number) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "lokal";
-  const kunci = `${nama}|${ip}`;
-  const kini = Date.now();
-  const baru = (catatan.get(kunci) ?? []).filter((t) => t > kini - detik * 1000);
-  if (baru.length >= maks) throw new Tolak(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.");
-  baru.push(kini);
-  if (catatan.size > 5000) catatan.clear();
-  catatan.set(kunci, baru);
+const hits = new Map<string, number[]>();
+export function rateLimit(req: Request, name: string, max: number, seconds: number) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  const key = `${name}|${ip}`;
+  const now = Date.now();
+  const recent = (hits.get(key) ?? []).filter((t) => t > now - seconds * 1000);
+  if (recent.length >= max)
+    throw new HttpError(429, "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.");
+  recent.push(now);
+  if (hits.size > 5000) hits.clear();
+  hits.set(key, recent);
 }

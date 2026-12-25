@@ -1,19 +1,19 @@
-import { Halangan } from "@/components/situs/halangan";
-import { Tautan } from "@/components/ui/tombol";
-import { HARI_ACARA } from "@/lib/acara";
+import { Notice } from "@/components/site/notice";
+import { LinkButton } from "@/components/ui/button";
+import { EVENT_DAYS } from "@/lib/event";
 
 export default function NotFound() {
   return (
-    <Halangan
-      judul="Acara nggak ditemukan"
-      isi={`Album otomatis dihapus ${HARI_ACARA} hari setelah dibuat. Kalau acaranya masih baru, coba scan lagi QR-nya.`}
+    <Notice
+      title="Acara nggak ditemukan"
+      content={`Album otomatis dihapus ${EVENT_DAYS} hari setelah dibuat. Kalau acaranya masih baru, coba scan lagi QR-nya.`}
     >
-      <Tautan href="/foto" ukuran="besar">
+      <LinkButton href="/foto" size="large">
         Mulai foto
-      </Tautan>
-      <Tautan href="/hajatan" ragam="garis" ukuran="besar">
+      </LinkButton>
+      <LinkButton href="/hajatan" variant="outline" size="large">
         Tentang Hajatan
-      </Tautan>
-    </Halangan>
+      </LinkButton>
+    </Notice>
   );
 }

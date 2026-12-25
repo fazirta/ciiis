@@ -1,50 +1,50 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { r2, uraiDaftar } from "@/lib/server/gudang-r2";
+import { r2, parseList } from "@/lib/server/store-r2";
 
-const gudang = r2({ akun: "akun", ember: "ciiis", accessKeyId: "id", secretAccessKey: "rahasia" });
-const berkas = (kunci: string) =>
-  `<Contents><Key>${kunci}</Key><LastModified>2026-12-01T00:00:00.000Z</LastModified><Size>12</Size></Contents>`;
-const daftar = (isi: string, lanjut = "") =>
-  `<?xml version="1.0"?><ListBucketResult>${isi}${lanjut && `<NextContinuationToken>${lanjut}</NextContinuationToken>`}</ListBucketResult>`;
+const store = r2({ accountId: "account", bucket: "ciiis", accessKeyId: "id", secretAccessKey: "top-secret" });
+const file = (key: string) =>
+  `<Contents><Key>${key}</Key><LastModified>2026-12-01T00:00:00.000Z</LastModified><Size>12</Size></Contents>`;
+const list = (items: string, next = "") =>
+  `<?xml version="1.0"?><ListBucketResult>${items}${next && `<NextContinuationToken>${next}</NextContinuationToken>`}</ListBucketResult>`;
 
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
-test("membaca daftar berkas dari XML", () => {
-  const { isi, lanjut } = uraiDaftar(daftar(berkas("h/a&amp;b/k/1.jpg"), "abc="));
-  expect(isi).toEqual([{ kunci: "h/a&b/k/1.jpg", ukuran: 12, diubah: Date.UTC(2026, 11, 1) }]);
-  expect(lanjut).toBe("abc=");
+test("reads the file list from XML", () => {
+  const { files, cursor } = parseList(list(file("events/a&amp;b/thumb/1.jpg"), "abc="));
+  expect(files).toEqual([{ key: "events/a&b/thumb/1.jpg", size: 12, modifiedAt: Date.UTC(2026, 11, 1) }]);
+  expect(cursor).toBe("abc=");
 });
 
-test("daftar panjang diambil sampai habis", async () => {
-  const jawaban = [daftar(berkas("s/1"), "lanjut"), daftar(berkas("s/2"))];
-  const ambil = vi.fn(async (_: Request) => new Response(jawaban.shift()));
-  vi.stubGlobal("fetch", ambil);
-  expect((await gudang.daftar("s/")).map((b) => b.kunci)).toEqual(["s/1", "s/2"]);
-  expect(ambil.mock.calls[1][0].url).toContain("continuation-token=lanjut");
+test("follows a long list to the end", async () => {
+  const responses = [list(file("duos/1"), "more"), list(file("duos/2"))];
+  const load = vi.fn(async (_: Request) => new Response(responses.shift()));
+  vi.stubGlobal("fetch", load);
+  expect((await store.list("duos/")).map((file) => file.key)).toEqual(["duos/1", "duos/2"]);
+  expect(load.mock.calls[1][0].url).toContain("continuation-token=more");
 });
 
-describe("tautan bertanda tangan", () => {
-  test("unggahan dikunci ke jenis dan ukurannya", async () => {
-    const { url, kepala } = await gudang.tautanUnggah("h/x/b/1.jpg", "image/jpeg", 1234);
+describe("signed links", () => {
+  test("locks an upload to its type and size", async () => {
+    const { url, headers } = await store.uploadUrl("events/x/full/1.jpg", "image/jpeg", 1234);
     const q = new URL(url).searchParams;
     expect(q.get("X-Amz-SignedHeaders")).toBe("cache-control;content-length;content-type;host");
     expect(q.get("X-Amz-Expires")).toBe("600");
-    expect(kepala).toEqual({ "content-type": "image/jpeg", "cache-control": "private, max-age=7200" });
+    expect(headers).toEqual({ "content-type": "image/jpeg", "cache-control": "private, max-age=7200" });
   });
 
-  test("tautan unduh sama selama satu jam supaya gambarnya tidak dimuat ulang", async () => {
+  test("reuses a download link for an hour so images stay cached", async () => {
     vi.useFakeTimers({ now: Date.UTC(2026, 11, 29, 10, 5) });
-    const a = await gudang.tautanUnduh("h/x/k/1.jpg");
+    const a = await store.downloadUrl("events/x/thumb/1.jpg");
     vi.setSystemTime(Date.UTC(2026, 11, 29, 10, 55));
-    expect(await gudang.tautanUnduh("h/x/k/1.jpg")).toBe(a);
+    expect(await store.downloadUrl("events/x/thumb/1.jpg")).toBe(a);
     vi.setSystemTime(Date.UTC(2026, 11, 29, 11, 1));
-    expect(await gudang.tautanUnduh("h/x/k/1.jpg")).not.toBe(a);
+    expect(await store.downloadUrl("events/x/thumb/1.jpg")).not.toBe(a);
   });
 
-  test("kunci rahasianya tidak ikut di tautan", async () => {
-    expect(await gudang.tautanUnduh("h/x/k/1.jpg")).not.toContain("rahasia");
+  test("never puts the secret in a link", async () => {
+    expect(await store.downloadUrl("events/x/thumb/1.jpg")).not.toContain("top-secret");
   });
 });

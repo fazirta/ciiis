@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { ALAMAT } from "@/lib/alamat";
+import { SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/alat/"] },
-    sitemap: `${ALAMAT}/sitemap.xml`,
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/dev/"] },
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

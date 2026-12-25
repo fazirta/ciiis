@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { ALAMAT } from "@/lib/alamat";
-import { DAFTAR_FRAME } from "@/lib/frame";
+import { SITE_URL } from "@/lib/site";
+import { FRAME_LIST } from "@/lib/frames";
 
-const HALAMAN = [
+const PAGES = [
   "",
   "/foto",
   "/frame",
@@ -17,5 +17,5 @@ const HALAMAN = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...HALAMAN, ...DAFTAR_FRAME.map((f) => `/frame/${f.id}`)].map((x) => ({ url: ALAMAT + x }));
+  return [...PAGES, ...FRAME_LIST.map((f) => `/frame/${f.id}`)].map((x) => ({ url: SITE_URL + x }));
 }

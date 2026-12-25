@@ -1,18 +1,18 @@
-import { Halangan } from "@/components/situs/halangan";
-import { Tautan } from "@/components/ui/tombol";
+import { Notice } from "@/components/site/notice";
+import { LinkButton } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <Halangan
-      judul="Halaman nggak ditemukan"
-      isi="Mungkin alamatnya salah ketik atau halamannya udah dihapus."
+    <Notice
+      title="Halaman nggak ditemukan"
+      content="Mungkin alamatnya salah ketik atau halamannya udah dihapus."
     >
-      <Tautan href="/foto" ukuran="besar">
+      <LinkButton href="/foto" size="large">
         Mulai foto
-      </Tautan>
-      <Tautan href="/" ragam="garis" ukuran="besar">
+      </LinkButton>
+      <LinkButton href="/" variant="outline" size="large">
         Ke beranda
-      </Tautan>
-    </Halangan>
+      </LinkButton>
+    </Notice>
   );
 }
