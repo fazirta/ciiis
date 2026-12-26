@@ -46,7 +46,7 @@ async function sealPart(key: string, duoTheme: DuoThemeId, { name, photos }: Par
 }
 
 async function fetchPart(url: string, key: string, side: 0 | 1) {
-  const r = await fetch(url);
+  const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) throw new Error("Packet download failed");
   const { header, files } = await unpack<PartHeader>(key, await r.arrayBuffer());
   const photos = header.photos.map((photo, i): Photo => ({

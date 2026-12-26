@@ -84,7 +84,7 @@ export const fileName = (s: Pick<EventStrip, "name" | "time">) =>
     .join(" ");
 
 export async function fetchImage(s: EventStrip) {
-  const r = await fetch(s.full);
+  const r = await fetch(s.full, { cache: "no-store" });
   if (!r.ok) throw new Error("Image download failed");
   return new File([await r.blob()], `${fileName(s)}.jpg`, { type: "image/jpeg" });
 }
