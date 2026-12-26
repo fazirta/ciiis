@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import { z } from "zod";
 import { EVENT_DAYS, MAX_STRIPS, MAX_NOTE, type EventInfo, type EventStrip } from "../event";
 import { FRAME_LIST, type FrameId } from "../frames";
@@ -97,6 +98,7 @@ const requireEvent = async (id: string) => {
 const isHost = (event: StoredEvent, key: string | null) => !!key && safeEqual(hash(key), event.hash);
 
 export async function readEvent(id: string): Promise<EventInfo | null> {
+  await io();
   const event = await load(id);
   return event && publicInfo(event);
 }
