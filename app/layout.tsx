@@ -3,7 +3,7 @@ import { VisitStats } from "@/components/site/visit-stats";
 import { Toaster } from "@/components/ui/toaster";
 import { fontClasses } from "@/lib/fonts";
 import { BACKDROP_SCRIPT } from "@/lib/backdrop-script";
-import { SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: { default: "Ciiis - Photobooth Online Gratis", template: "%s | Ciiis" },
   description:
     "Photobooth online gratis di browser HP, tanpa aplikasi dan tanpa daftar. Banyak pilihan tema, frame, filter, dan stiker.",
+  authors: [AUTHOR],
   openGraph: { siteName: "Ciiis", locale: "id_ID", type: "website" },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },

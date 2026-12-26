@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/drawing";
+import { AUTHOR, GITHUB_URL } from "@/lib/site";
 import { BackdropPicker } from "./backdrop-picker";
 
 const LINKS = [
@@ -65,9 +66,15 @@ export function Footer() {
           ))}
         </nav>
       </div>
+      <div className="mx-auto mt-14 flex max-w-360 flex-wrap gap-x-6 gap-y-1 px-5 text-white/80 md:mt-20 md:px-10 [&_a]:inline-block [&_a]:py-1 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
+        <p>
+          Dibuat oleh <a href={AUTHOR.url}>{AUTHOR.name}</a>
+        </p>
+        <a href={GITHUB_URL}>GitHub</a>
+      </div>
       <Logo
         expression="#141414"
-        className="mx-auto -mb-[9vw] block h-auto w-[min(92vw,1240px)] pt-16 md:pt-24"
+        className="mx-auto -mb-[9vw] block h-auto w-[min(92vw,1240px)] pt-10 md:pt-14"
       />
     </footer>
   );
