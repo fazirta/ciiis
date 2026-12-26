@@ -35,7 +35,8 @@ export function r2({ accountId, bucket, ...credentials }: Options): ObjectStore 
   };
   return {
     async put(key, body, type) {
-      ensureOk(await client.fetch(url(key), { method: "PUT", body, headers: { "content-type": type } }));
+      const headers = { "content-type": type, "content-length": String(Buffer.byteLength(body)) };
+      ensureOk(await client.fetch(url(key), { method: "PUT", body, headers }));
     },
     async read(key) {
       const r = await client.fetch(url(key));

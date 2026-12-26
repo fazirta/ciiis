@@ -26,6 +26,13 @@ test("follows a long list to the end", async () => {
   expect(load.mock.calls[1][0].url).toContain("continuation-token=more");
 });
 
+test("sends the content length R2 asks for", async () => {
+  const load = vi.fn(async (_: Request) => new Response());
+  vi.stubGlobal("fetch", load);
+  await store.put("events/x/info.json", '{"name":"Résépsi"}', "application/json");
+  expect(load.mock.calls[0][0].headers.get("content-length")).toBe("20");
+});
+
 describe("signed links", () => {
   test("locks an upload to its type and size", async () => {
     const { url, headers } = await store.uploadUrl("events/x/full/1.jpg", "image/jpeg", 1234);
