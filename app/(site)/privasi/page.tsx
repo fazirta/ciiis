@@ -87,9 +87,14 @@ const SECTIONS: Section[] = [
         </p>
         <p>
           Seperti situs lain, server kami menerima alamat IP dan jenis browser saat kamu membuka halaman.
-          Alamat IP dipakai sementara untuk membatasi spam. Kami tidak memasang iklan, cookie pelacak, atau
-          skrip dari pihak ketiga.
+          Alamat IP dipakai sementara untuk membatasi spam.
         </p>
+        <p>
+          Kami memakai Vercel Analytics dan Speed Insights untuk melihat seberapa ramai dan seberapa cepat
+          situs ini. Yang dicatat antara lain halaman yang dibuka, jenis perangkat, browser, dan perkiraan
+          kota. Keduanya tidak memakai cookie, dan link acara atau link Sebelahan kamu tidak ikut dicatat.
+        </p>
+        <p>Kami tidak memasang iklan atau cookie pelacak.</p>
       </>
     ),
   },

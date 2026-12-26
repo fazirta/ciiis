@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { VisitStats } from "@/components/site/visit-stats";
 import { Toaster } from "@/components/ui/toaster";
 import { fontClasses } from "@/lib/fonts";
 import { BACKDROP_SCRIPT } from "@/lib/backdrop-script";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: BACKDROP_SCRIPT }} />
         {children}
         <Toaster />
+        {process.env.VERCEL ? <VisitStats /> : null}
       </body>
     </html>
   );
