@@ -5,7 +5,7 @@ import { FRAME_LIST, type FrameId } from "../frames";
 import { requireStore, HttpError } from "./api";
 import { sign, randomCode, safeEqual, hash } from "./secret";
 
-const MAX_EVENTS = 60;
+const MAX_STORED_BYTES = 8e9;
 const ID_PATTERN = /^[a-z2-9]{8}$/;
 const STRIP_PATTERN = /^[a-z0-9]{17}$/;
 const JPEG = "image/jpeg";
@@ -60,11 +60,9 @@ async function sweepLocal() {
 export async function createEvent(draft: z.infer<typeof EventDraft>) {
   const store = requireStore();
   await sweepLocal();
-  const active = await store.list("active/");
-  const live = active.filter((file) => Number(file.key.split("~")[1]) > Date.now());
-  if (live.length >= MAX_EVENTS)
+  const storedBytes = (await store.list("events/")).reduce((sum, file) => sum + file.size, 0);
+  if (storedBytes >= MAX_STORED_BYTES)
     throw new HttpError(503, "Penyimpanan lagi penuh. Coba bikin acara beberapa hari lagi ya.");
-  await store.remove(active.filter((file) => !live.includes(file)).map((file) => file.key));
   const id = randomCode(8);
   const key = randomCode(24);
   const createdAt = Date.now();
@@ -79,7 +77,6 @@ export async function createEvent(draft: z.infer<typeof EventDraft>) {
     hash: hash(key),
   };
   await store.put(infoKey(id), JSON.stringify(event), "application/json");
-  await store.put(`active/${id}~${expiresAt}`, "1", "text/plain");
   return { event: publicInfo(event), key };
 }
 
@@ -115,12 +112,9 @@ export async function updateEvent(id: string, key: string | null, patch: z.infer
 }
 
 export async function deleteEvent(id: string, key: string | null) {
-  const event = await eventForHost(id, key);
+  await eventForHost(id, key);
   const store = requireStore();
-  await store.remove([
-    ...(await store.list(`events/${id}/`)).map((file) => file.key),
-    `active/${id}~${event.expiresAt}`,
-  ]);
+  await store.remove((await store.list(`events/${id}/`)).map((file) => file.key));
 }
 
 type StripData = z.infer<typeof StripSubmission> & { hidden?: 1 };

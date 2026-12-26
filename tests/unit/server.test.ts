@@ -98,6 +98,14 @@ describe("events", () => {
     return ticket;
   }
 
+  test("stops taking new events once storage is nearly full", async () => {
+    const list = vi.spyOn(files.localStore, "list");
+    list.mockResolvedValue([{ key: "events/x/full/1.jpg", size: 8e9, modifiedAt: Date.now() }]);
+    await expect(events.createEvent(draft)).rejects.toEqual(reject(503));
+    list.mockRestore();
+    await expect(events.createEvent(draft)).resolves.toBeTruthy();
+  });
+
   test("guest strips land in the album, newest first", async () => {
     const { event } = await events.createEvent(draft);
     await addStrip(event.id, { ...submission, name: "First" });
