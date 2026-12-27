@@ -117,6 +117,12 @@ export const useSession = create<SessionState>()((set, get) => ({
   },
 }));
 
+export async function forgetSession(id?: string) {
+  await useSession.getState().restore();
+  const session = useSession.getState();
+  if (!id || session.id === id) session.startNew();
+}
+
 let timer: ReturnType<typeof setTimeout> | undefined;
 const save = () => {
   clearTimeout(timer);

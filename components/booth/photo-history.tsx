@@ -10,7 +10,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { LinkButton, Button } from "@/components/ui/button";
 import { longDate } from "@/lib/frames";
 import { personArt } from "@/lib/art/people";
-import { useSession } from "@/lib/session";
+import { forgetSession, useSession } from "@/lib/session";
 import {
   listHistory,
   listLinks,
@@ -61,7 +61,7 @@ export function PhotoHistory() {
     router.push("/foto/hasil");
   };
   const discard = async (item: HistoryItem) => {
-    await deleteHistory(item.id);
+    await Promise.all([deleteHistory(item.id), forgetSession(item.id)]);
     setItems((x) => x?.filter((y) => y.id !== item.id));
     setSelected(undefined);
   };
@@ -132,6 +132,7 @@ export function PhotoHistory() {
                   className="bg-red hover:bg-red-dark"
                   onClick={() => {
                     void clearHistory();
+                    void forgetSession();
                     setItems([]);
                   }}
                 >

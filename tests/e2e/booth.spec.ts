@@ -21,6 +21,12 @@ test("take four photos and save the strip", async ({ page }) => {
   await page.goto("/riwayat");
   await expect(page.getByRole("heading", { name: "Fotoku" })).toBeVisible();
   await expect(page.getByText("Belum ada foto")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Hapus semua" }).click();
+  await page.getByRole("button", { name: "Ya, hapus semua" }).click();
+  await expect(page.getByText("Belum ada foto")).toBeVisible();
+  await page.goto("/foto", { waitUntil: "networkidle" });
+  await expect(page.getByText("Foto terakhir kamu masih ada")).toHaveCount(0);
 });
 
 test("edit a strip made from gallery photos", async ({ page }) => {
