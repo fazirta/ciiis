@@ -3,7 +3,7 @@ import { requireStore, HttpError } from "./api";
 import { randomCode, safeEqual, hash } from "./secret";
 
 export const DUO_LIFETIME = 24 * 3600 * 1000;
-const MAX_PACKET = 8 * 1024 * 1024;
+const MAX_PACKET = 4 * 1024 * 1024;
 const CODE_PATTERN = /^[a-z2-9]{10}$/;
 const OCTET_STREAM = "application/octet-stream";
 
