@@ -21,7 +21,8 @@ const text = (max: number) =>
         .join("")
         .replace(/[\p{Cc}\p{Cf}]/gu, (c) => (c === "\u200d" ? c : " "))
         .replace(/\s+/g, " ")
-        .trim(),
+        .trim()
+        .toWellFormed(),
     );
 const frameId = z.enum(FRAME_LIST.map((f) => f.id) as [FrameId, ...FrameId[]]);
 
@@ -153,13 +154,14 @@ export async function listStrips(id: string, key: string | null): Promise<EventS
   return strips.sort((a, b) => b.time - a.time);
 }
 
+const albumFull = () => new HttpError(409, `Albumnya udah penuh (maksimal ${MAX_STRIPS} strip).`);
+
 export async function issueStripUpload(id: string, size: z.infer<typeof StripUpload>) {
   const event = await requireEvent(id);
   if (!event.isOpen) throw new HttpError(403, "Album ini udah ditutup sama yang punya acara.");
-  if ((await stripRecords(id)).length >= MAX_STRIPS)
-    throw new HttpError(409, `Albumnya udah penuh (maksimal ${MAX_STRIPS} strip).`);
-  const strip = Date.now().toString(36).padStart(9, "0") + randomCode(8);
   const store = requireStore();
+  if ((await store.list(`events/${id}/full/`)).length >= MAX_STRIPS) throw albumFull();
+  const strip = Date.now().toString(36).padStart(9, "0") + randomCode(8);
   return {
     strip,
     key: guestKey(id, strip),
@@ -188,9 +190,10 @@ export async function recordStrip(
     store.list(`events/${id}/thumb/${strip}.jpg`),
   ]);
   if (!full.length || !thumb.length) throw new HttpError(409, "Foto belum masuk. Coba kirim lagi.");
-  const previous = await stripRecords(id, strip);
+  const records = await stripRecords(id);
+  if (records.some((record) => record.id === strip)) return;
+  if (records.length >= MAX_STRIPS) throw albumFull();
   await store.put(`events/${id}/records/${strip}~${encode(data)}`, "1", "text/plain");
-  await store.remove(previous.map((record) => record.key).filter((k) => !k.endsWith(`~${encode(data)}`)));
 }
 
 export async function setStripHidden(id: string, strip: string, key: string | null, hidden: boolean) {

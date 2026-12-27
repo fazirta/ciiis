@@ -138,6 +138,29 @@ describe("events", () => {
     expect(await events.listStrips(event.id, null)).toHaveLength(1);
   });
 
+  test("a guest cannot bring back a hidden strip by sending it again", async () => {
+    const { event, key } = await events.createEvent(draft);
+    const { strip, key: guestKey } = await addStrip(event.id);
+    await events.setStripHidden(event.id, strip, key, true);
+    await events.recordStrip(event.id, strip, guestKey, { ...submission, note: "Changed" });
+    expect(await events.listStrips(event.id, null)).toEqual([]);
+    expect(await events.listStrips(event.id, key)).toMatchObject([{ hidden: true, note: submission.note }]);
+  });
+
+  test("an album holds at most 200 strips", async () => {
+    const { event } = await events.createEvent(draft);
+    const folder = `events/${event.id}`;
+    const late = await events.issueStripUpload(event.id, { full: 1000, thumb: 500 });
+    const others = Array.from({ length: 200 }, (_, i) => String(i).padStart(17, "0"));
+    await Promise.all([
+      fillFile(`${folder}/thumb/${late.strip}.jpg`),
+      ...[late.strip, ...others].map((strip) => fillFile(`${folder}/full/${strip}.jpg`)),
+      ...others.map((strip) => fillFile(`${folder}/records/${strip}~e30`)),
+    ]);
+    await expect(events.recordStrip(event.id, late.strip, late.key, submission)).rejects.toEqual(reject(409));
+    await expect(events.issueStripUpload(event.id, { full: 1000, thumb: 500 })).rejects.toEqual(reject(409));
+  });
+
   test("a closed album still shows on the big screen", async () => {
     const { event, key } = await events.createEvent(draft);
     await addStrip(event.id);
@@ -187,6 +210,11 @@ describe("event form", () => {
       texts: {},
     });
     expect(name).toBe("Rani & Dimas");
+  });
+
+  test("replaces half an emoji", () => {
+    const { note } = events.StripSubmission.parse({ name: "", note: "Selamat \ud83c", w: 200, h: 600 });
+    expect(note).toBe("Selamat \ufffd");
   });
 
   test("rejects an empty name or an unknown frame", () => {
