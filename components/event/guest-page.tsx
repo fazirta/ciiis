@@ -76,7 +76,12 @@ export function GuestPage({ event }: { event: EventInfo }) {
   const [pickingTheme, setPickingTheme] = useState(false);
   const [open, setOpen] = useState<EventStrip>();
   const [busy, setBusy] = useState(false);
-  const { strips, error, setStrips } = useAlbum(event.id, undefined, 30_000, event.guestAlbum);
+  const { strips, error, setStrips } = useAlbum(
+    event.id,
+    undefined,
+    30_000,
+    event.guestAlbum || mySent(event.id).length > 0,
+  );
   const inApp = useSyncExternalStore(
     subscribeNever,
     () => !!inAppBrowser(),
@@ -176,9 +181,11 @@ export function GuestPage({ event }: { event: EventInfo }) {
         </div>
       </section>
 
-      {event.guestAlbum && (strips?.length || error) ? (
+      {strips?.length || error ? (
         <section id="album" className="mx-auto max-w-360 px-5 pt-8 pb-16 md:px-10 md:pt-16">
-          <h2 className="text-[11vw] md:text-6xl">{strips?.length ?? 0} foto udah masuk</h2>
+          <h2 className="text-[11vw] md:text-6xl">
+            {event.guestAlbum ? `${strips?.length ?? 0} foto udah masuk` : "Foto kamu"}
+          </h2>
           {error ? <p className="mt-3 font-semibold">{error}</p> : null}
           {strips ? (
             <StripList

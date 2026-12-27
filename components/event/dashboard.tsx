@@ -220,7 +220,7 @@ export function Dashboard({ id }: { id: string }) {
                   />
                   <Toggle
                     label="Tamu bisa lihat album"
-                    description="Kalau dimatikan, isi album cuma bisa dilihat kamu dan layar besar."
+                    description="Kalau dimatikan, tamu cuma bisa lihat foto yang dia kirim sendiri."
                     checked={event.guestAlbum}
                     onChange={(guestAlbum) => void update({ guestAlbum })}
                   />

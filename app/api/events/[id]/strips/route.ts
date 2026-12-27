@@ -4,7 +4,7 @@ import { listStrips, issueStripUpload, StripUpload } from "@/lib/server/events";
 type Ctx = RouteContext<"/api/events/[id]/strips">;
 
 export const GET = handler<Ctx>(async (req, ctx) =>
-  listStrips((await ctx.params).id, req.headers.get("x-key")),
+  listStrips((await ctx.params).id, req.headers.get("x-key"), req.headers.get("x-sent")),
 );
 
 export const POST = handler<Ctx>(async (req, ctx) => {

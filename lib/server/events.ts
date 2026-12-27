@@ -133,20 +133,35 @@ async function stripRecords(event: string, strip = "") {
 
 export const screenKey = (id: string) => sign("screen", id);
 
-export async function listStrips(id: string, key: string | null): Promise<EventStrip[]> {
+const ownStrips = (event: string, sent: string | null) =>
+  new Set(
+    (sent ?? "")
+      .split(",", 60)
+      .map((pair) => pair.split("."))
+      .filter(([strip, key]) => key && safeEqual(key, guestKey(event, strip)))
+      .map(([strip]) => strip),
+  );
+
+export async function listStrips(
+  id: string,
+  key: string | null,
+  sent: string | null = null,
+): Promise<EventStrip[]> {
   const event = await requireEvent(id);
   const host = isHost(event, key);
-  const screen = !!key && safeEqual(key, screenKey(id));
-  if (!host && !screen && !event.guestAlbum)
-    throw new HttpError(403, "Album ini cuma bisa dilihat yang punya acara.");
+  const canBrowse = host || event.guestAlbum || (!!key && safeEqual(key, screenKey(id)));
+  const own = ownStrips(id, sent);
+  if (!canBrowse && !own.size) throw new HttpError(403, "Album ini cuma bisa dilihat yang punya acara.");
   const store = requireStore();
-  const all = (await stripRecords(id)).filter((record) => host || !record.data.hidden);
+  const all = (await stripRecords(id)).filter(
+    (record) => host || own.has(record.id) || (canBrowse && !record.data.hidden),
+  );
   const strips = await Promise.all(
     all.map(async ({ id: strip, data }) => ({
       id: strip,
       time: timeOf(strip),
       ...data,
-      hidden: !!data.hidden,
+      hidden: host && !!data.hidden,
       thumb: await store.downloadUrl(`events/${id}/thumb/${strip}.jpg`),
       full: await store.downloadUrl(`events/${id}/full/${strip}.jpg`),
     })),

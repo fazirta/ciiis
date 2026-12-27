@@ -18,8 +18,12 @@ export const updateEvent = (
 ) => request<EventInfo>("PATCH", `/api/events/${id}`, { body: patch, ...withKey(key) });
 export const deleteEvent = (id: string, key: string) => request("DELETE", `/api/events/${id}`, withKey(key));
 
-export const fetchAlbum = (id: string, key?: string) =>
-  request<EventStrip[]>("GET", `/api/events/${id}/strips`, withKey(key));
+export const fetchAlbum = (id: string, key?: string) => {
+  const sent = mySent(id).map(({ strip, key }) => `${strip}.${key}`);
+  return request<EventStrip[]>("GET", `/api/events/${id}/strips`, {
+    headers: key ? { "x-key": key } : { "x-sent": sent.join() },
+  });
+};
 export const setStripHidden = (id: string, strip: string, key: string, hidden: boolean) =>
   request("PATCH", `/api/events/${id}/strips/${strip}`, { body: { hidden }, ...withKey(key) });
 export const deleteStrip = (id: string, strip: string, key: string) =>

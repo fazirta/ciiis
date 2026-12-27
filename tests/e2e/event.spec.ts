@@ -22,12 +22,13 @@ test("from creating an event to a guest strip in the album", async ({ page, brow
   await page.getByRole("button", { name: "Buat acara" }).click();
   await page.waitForURL(/\/h\/[a-z2-9]{8}\/kelola#/);
   const manageUrl = page.url();
+  const guestUrl = manageUrl.split("/kelola")[0];
   const card = await download(page, "PDF isi 4 kartu");
   expect(card.data.subarray(0, 8).toString()).toBe("%PDF-1.4");
   await expectAccessible(page);
 
   const guest = await (await browser.newContext()).newPage();
-  await guest.goto(manageUrl.split("/kelola")[0]);
+  await guest.goto(guestUrl);
   await expect(guest.getByRole("heading", { level: 1 })).toContainText("Sinta & Bagas");
   await expectAccessible(guest);
   await guest.getByRole("button", { name: "Mulai foto" }).click();
@@ -52,8 +53,15 @@ test("from creating an event to a guest strip in the album", async ({ page, brow
   await page.getByRole("button", { name: "Album" }).click();
   await strip.click();
   await page.getByRole("button", { name: "Sembunyikan" }).click();
-  await guest.goto(manageUrl.split("/kelola")[0]);
-  await expect(guest.getByRole("heading", { level: 1 })).toBeVisible();
+  const otherGuest = await (await browser.newContext()).newPage();
+  await otherGuest.goto(guestUrl, { waitUntil: "networkidle" });
+  await expect(otherGuest.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(otherGuest.getByRole("button", { name: /Buka strip/ })).toHaveCount(0);
+
+  await guest.goto(guestUrl);
+  await guest.getByRole("button", { name: /Buka strip/ }).click();
+  await guest.getByRole("button", { name: "Hapus dari album" }).click();
+  await expect(guest.getByText("Foto kamu udah dihapus dari album.")).toBeVisible();
   await expect(guest.getByRole("button", { name: /Buka strip/ })).toHaveCount(0);
 });
 

@@ -178,6 +178,20 @@ describe("events", () => {
     expect(await events.listStrips(event.id, events.screenKey(event.id))).toHaveLength(1);
   });
 
+  test("guests always see their own strip, even hidden or in a private album", async () => {
+    const { event, key } = await events.createEvent(draft);
+    const [a, b] = [await addStrip(event.id), await addStrip(event.id)];
+    await events.setStripHidden(event.id, a.strip, key, true);
+    const sent = `${a.strip}.${a.key}`;
+    const listed = async (header: string) =>
+      (await events.listStrips(event.id, null, header)).map((s) => s.id).sort();
+    expect(await listed(sent)).toEqual([a.strip, b.strip].sort());
+    expect(await listed(`${a.strip}.${b.key}`)).toEqual([b.strip]);
+    await events.updateEvent(event.id, key, { guestAlbum: false });
+    expect(await listed(sent)).toEqual([a.strip]);
+    await expect(listed(`${a.strip}.${b.key}`)).rejects.toEqual(reject(403));
+  });
+
   test("takes no more photos once closed", async () => {
     const { event, key } = await events.createEvent(draft);
     await events.updateEvent(event.id, key, { isOpen: false });
