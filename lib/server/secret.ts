@@ -7,7 +7,7 @@ export const DATA_DIR = join(process.cwd(), ".data");
 let cached: string | undefined;
 function secret() {
   if (cached) return cached;
-  const env = process.env.SIGNING_SECRET || process.env.R2_SECRET_ACCESS_KEY;
+  const env = process.env.SIGNING_SECRET;
   if (env) return (cached = env);
   const path = join(DATA_DIR, "secret");
   try {

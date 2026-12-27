@@ -12,12 +12,12 @@ export type ObjectStore = {
   downloadUrl: (key: string) => Promise<string>;
 };
 
-export const URL_LIFETIME = 2 * 3600;
-
-const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, VERCEL } = process.env;
+const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, SIGNING_SECRET, VERCEL } =
+  process.env;
+const canSign = SIGNING_SECRET || !VERCEL;
 
 export const store: ObjectStore | null =
-  R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET
+  R2_ACCOUNT_ID && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && R2_BUCKET && canSign
     ? r2({
         accountId: R2_ACCOUNT_ID,
         bucket: R2_BUCKET,
