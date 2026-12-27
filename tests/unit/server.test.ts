@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 const folder = mkdtempSync(join(tmpdir(), "ciiis-"));
 let duos: typeof import("@/lib/server/duos");
@@ -23,6 +24,14 @@ afterAll(() => {
 
 const reject = (status: number) => expect.objectContaining({ status });
 const fillFile = (key: string) => files.writeStoredFile(key, new Uint8Array([1, 2, 3]));
+
+test("only reads JSON requests", async () => {
+  const { parseBody } = await import("@/lib/server/api");
+  const post = (type: string) =>
+    new Request("http://x", { method: "POST", body: "{}", headers: { "content-type": type } });
+  await expect(parseBody(post("text/plain"), z.object({}))).rejects.toEqual(reject(415));
+  await expect(parseBody(post("application/json"), z.object({}))).resolves.toEqual({});
+});
 
 describe("local upload links", () => {
   const query = (url: string) => new URL(url, "http://x").searchParams;

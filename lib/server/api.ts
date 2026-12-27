@@ -27,6 +27,8 @@ export const handler =
   };
 
 export async function parseBody<T extends z.ZodType>(req: Request, schema: T): Promise<z.infer<T>> {
+  if (!req.headers.get("content-type")?.startsWith("application/json"))
+    throw new HttpError(415, "Datanya nggak terbaca. Coba lagi.");
   const text = await req.text();
   if (text.length > 20_000) throw new HttpError(413, "Teksnya kepanjangan.");
   try {
