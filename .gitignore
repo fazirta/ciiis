@@ -6,6 +6,7 @@ docs/
 certificates/
 test-results/
 playwright-report/
+public/licenses.txt
 
 .env*
 !.env.example

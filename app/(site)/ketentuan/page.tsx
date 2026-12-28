@@ -84,6 +84,16 @@ const SECTIONS: Section[] = [
     ),
   },
   {
+    id: "pustaka",
+    title: "Pustaka open source",
+    content: (
+      <p>
+        Ciiis memakai beberapa pustaka dan font open source. Daftar dan lisensinya ada di{" "}
+        <a href="/licenses.txt">file ini</a>.
+      </p>
+    ),
+  },
+  {
     id: "layanan",
     title: "Ketersediaan layanan",
     content: (

@@ -63,6 +63,10 @@ test("unknown addresses get a 404", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Mulai foto" })).toBeVisible();
 });
 
+test("the terms link to the open source licenses", async ({ request }) => {
+  expect(await (await request.get("/licenses.txt")).text()).toContain("github.com/Vanilagy/mediabunny");
+});
+
 test("dev pages are not published", async ({ request }) => {
   for (const url of ["/dev/art", "/dev/samples"]) expect((await request.get(url)).status()).toBe(404);
 });
