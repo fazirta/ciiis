@@ -19,12 +19,12 @@ const STORAGE = [
   {
     what: "Sebelahan",
     where: "Dienkripsi dulu sebelum dikirim, jadi cuma bisa dibuka lewat linknya.",
-    howLong: "24 jam",
+    howLong: "Link aktif 24 jam",
   },
   {
     what: "Hajatan",
     where: "Masuk ke album acara kalau tamunya setuju. Yang punya acara bisa hapus kapan aja.",
-    howLong: "30 hari",
+    howLong: "Album aktif 30 hari",
   },
 ];
 

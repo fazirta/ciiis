@@ -93,7 +93,7 @@ export function SendToAlbum({
         </div>
         <p className="text-[15px] leading-snug text-charcoal">
           Foto dan ucapan kamu bisa dilihat yang punya acara dan tamu lain, juga tampil di layar acara.
-          Disimpan di server di luar Indonesia selama 30 hari.{" "}
+          Disimpan di server di luar Indonesia selama sekitar sebulan.{" "}
           <Link href="/privasi" target="_blank" className="font-bold text-ink underline underline-offset-4">
             Selengkapnya
           </Link>

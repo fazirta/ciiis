@@ -72,7 +72,7 @@ export function TakePart({
               />
             ),
         }}
-        note="Foto dienkripsi sebelum dikirim dan otomatis dihapus setelah 24 jam."
+        note="Foto dienkripsi sebelum dikirim, dan linknya cuma aktif 24 jam."
         onSave={(i, photo) => setPhotos((x) => Object.assign(x.slice(), { [i]: photo }))}
         onDone={() => {
           setRetake(undefined);
@@ -150,8 +150,8 @@ export function TakePart({
               : "Kirim ke dia"}
         </Button>
         <p className="text-sm leading-snug text-charcoal">
-          Foto dienkripsi sebelum dikirim, lalu disimpan di server di luar Indonesia. Setelah 24 jam otomatis
-          dihapus.{" "}
+          Foto dienkripsi sebelum dikirim, lalu disimpan di server di luar Indonesia. Link berlaku 24 jam,
+          setelah itu filenya dihapus otomatis.{" "}
           <Link href="/privasi#sebelahan" target="_blank" className="font-bold underline underline-offset-3">
             Selengkapnya
           </Link>

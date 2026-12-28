@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 const SUMMARY = [
   { what: "Foto biasa", who: "Hanya kamu", until: "Sampai kamu hapus" },
-  { what: "Sebelahan", who: "Orang yang punya link", until: "24 jam" },
-  { what: "Hajatan", who: "Pemilik acara dan tamu", until: `${EVENT_DAYS} hari` },
+  { what: "Sebelahan", who: "Orang yang punya link", until: "Sekitar 2 hari" },
+  { what: "Hajatan", who: "Pemilik acara, tamu, dan pengelola Ciiis", until: "Sekitar sebulan" },
 ];
 
 const SECTIONS: Section[] = [
@@ -30,6 +30,11 @@ const SECTIONS: Section[] = [
           <Link href="/riwayat">Fotoku</Link>, dan kamu bisa menghapusnya kapan saja dari sana. Browser juga
           bisa menghapusnya sendiri. Safari, misalnya, menghapus data situs yang tidak dibuka selama 7 hari.
         </p>
+        <p>
+          Selain itu, browser menyimpan foto asli dari sesi terakhir, frame buatan kamu, serta link Sebelahan
+          dan Hajatan yang pernah kamu buat atau kirim. Semuanya hilang kalau kamu menghapus data situs ini
+          lewat pengaturan browser.
+        </p>
       </>
     ),
   },
@@ -44,8 +49,9 @@ const SECTIONS: Section[] = [
           waktu pembuatannya, jadi kami tidak bisa melihat isinya.
         </p>
         <p>
-          Link berlaku selama 24 jam. Setelah itu filenya dihapus dari server paling lambat satu hari
-          kemudian. Kalau mau dihapus lebih cepat, klik “Hapus foto dari server” di halaman hasilnya.
+          Link berlaku selama 24 jam. Setelah itu fotonya tidak bisa dibuka lagi, dan filenya terhapus
+          otomatis sekitar dua hari setelah dikirim. Kalau mau dihapus lebih cepat, klik “Hapus foto dari
+          server” di halaman hasilnya.
         </p>
         <p>
           Siapa pun yang punya link lengkapnya bisa melihat dan menghapus foto kamu, jadi jangan bagikan ke
@@ -66,12 +72,17 @@ const SECTIONS: Section[] = [
         </p>
         <p>
           Foto di album tidak dienkripsi seperti Sebelahan karena harus bisa tampil di layar acara. Siapa pun
-          yang punya link atau QR acara bisa melihat albumnya, kecuali pemilik acara menutupnya.
+          yang punya link atau QR acara bisa melihat albumnya, kecuali pemilik acara menyembunyikan albumnya
+          dari tamu. Kami juga bisa membukanya, tapi hanya kalau ada laporan pelanggaran atau diwajibkan oleh
+          hukum.
         </p>
         <p>
           Pemilik acara bisa menyembunyikan atau menghapus foto mana pun. Tamu bisa menghapus fotonya sendiri
-          dari HP yang dipakai untuk mengirim. Semua foto dihapus otomatis setelah {EVENT_DAYS} hari, atau
-          lebih cepat kalau acaranya dihapus.
+          dari HP yang dipakai untuk mengirim.
+        </p>
+        <p>
+          Album tidak bisa dibuka lagi {EVENT_DAYS} hari setelah acara dibuat. File fotonya terhapus otomatis
+          dari server sekitar 32 hari setelah dikirim, atau langsung kalau acaranya dihapus.
         </p>
       </>
     ),
@@ -82,8 +93,8 @@ const SECTIONS: Section[] = [
     content: (
       <>
         <p>
-          Foto Sebelahan dan Hajatan disimpan di layanan cloud yang servernya berada di luar Indonesia. Kami
-          juga mencantumkan informasi ini di dekat tombol kirim.
+          Situs ini berjalan di Vercel, dan foto Sebelahan serta Hajatan disimpan di Cloudflare R2. Servernya
+          berada di luar Indonesia. Kami juga mencantumkan informasi ini di dekat tombol kirim.
         </p>
         <p>
           Seperti situs lain, server kami menerima alamat IP dan jenis browser saat kamu membuka halaman.

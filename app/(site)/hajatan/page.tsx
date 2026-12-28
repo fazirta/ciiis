@@ -81,19 +81,19 @@ const QUESTIONS = [
   },
   {
     question: "Maksimal berapa foto?",
-    answer: `Satu acara bisa nampung ${MAX_STRIPS} strip dan disimpan ${EVENT_DAYS} hari sejak dibuat. Setelah itu otomatis dihapus, jadi jangan lupa di-download dulu.`,
+    answer: `Satu acara bisa nampung ${MAX_STRIPS} strip. Albumnya bisa dibuka sampai ${EVENT_DAYS} hari sejak acaranya dibuat, jadi jangan lupa di-download dulu.`,
   },
   {
     question: "Kalau sinyal di gedungnya jelek?",
     answer:
-      "Yang dikirim cuma satu gambar di bawah 1 MB, jadi sinyal pas-pasan harusnya masih bisa. Kalau bener-bener nggak ada sinyal, fotonya tetap bisa disimpan di HP tamu.",
+      "Yang dikirim cuma hasil stripnya, sekitar 1 MB, jadi sinyal pas-pasan harusnya masih bisa. Kalau bener-bener nggak ada sinyal, fotonya tetap bisa disimpan di HP tamu.",
   },
   {
     question: "Siapa aja yang bisa lihat albumnya?",
     answer: (
       <>
-        Semua yang punya link atau QR acaranya. Kalau mau, albumnya bisa ditutup biar cuma kamu yang bisa
-        lihat. Tamu juga bisa hapus fotonya sendiri. Lengkapnya ada di{" "}
+        Semua yang punya link atau QR acaranya. Kalau maunya cuma kamu yang bisa lihat, matikan “Tamu bisa
+        lihat album” di pengaturan. Tamu juga bisa hapus fotonya sendiri. Lengkapnya ada di{" "}
         <Link href="/privasi">halaman privasi</Link>.
       </>
     ),

@@ -11,7 +11,7 @@ const Info = z.object({ hash: z.string(), createdAt: z.number(), expiresAt: z.nu
 export const AccessToken = z.string().regex(/^[\w-]{43}$/);
 export const Size = z.number().int().min(200).max(MAX_PACKET);
 
-const GONE = "Link ini udah nggak berlaku. Foto otomatis dihapus setelah 24 jam.";
+const GONE = "Link ini udah nggak berlaku. Link Sebelahan cuma aktif 24 jam.";
 
 async function sweepLocal() {
   if (process.env.R2_BUCKET) return;

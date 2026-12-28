@@ -77,8 +77,8 @@ const SECTIONS: Section[] = [
     title: "Batas penyimpanan",
     content: (
       <p>
-        Satu acara bisa menampung {MAX_STRIPS} strip dan disimpan selama {EVENT_DAYS} hari. Link Sebelahan
-        berlaku 24 jam. Download fotonya sebelum itu, karena foto yang sudah terhapus tidak bisa dikembalikan.
+        Satu acara bisa menampung {MAX_STRIPS} strip, dan albumnya bisa dibuka selama {EVENT_DAYS} hari. Link
+        Sebelahan berlaku 24 jam. Download fotonya sebelum itu, karena setelahnya tidak bisa dibuka lagi.
         Detailnya ada di <Link href="/privasi">kebijakan privasi</Link>.
       </p>
     ),

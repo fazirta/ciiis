@@ -8,7 +8,7 @@ import { Logo } from "@/components/drawing";
 import { Toggle } from "@/components/ui/fields";
 import { notify } from "@/components/ui/toaster";
 import { buttonClass, LinkButton, Button } from "@/components/ui/button";
-import { EVENT_DAYS, eventColor, type EventInfo } from "@/lib/event";
+import { eventColor, type EventInfo } from "@/lib/event";
 import { copyLink } from "@/lib/share";
 import { longDate } from "@/lib/frames";
 import { fetchEvent, deleteEvent, updateEvent } from "@/lib/event-client";
@@ -149,7 +149,7 @@ export function Dashboard({ id }: { id: string }) {
           ))}
         </nav>
         <p className="mt-auto hidden px-7 text-[15px] leading-snug font-semibold md:block">
-          Album ini otomatis dihapus {longDate(new Date(event.expiresAt))}. Jangan lupa download dulu.
+          Album ini cuma bisa dibuka sampai {longDate(new Date(event.expiresAt))}. Jangan lupa download dulu.
         </p>
       </header>
 
@@ -237,8 +237,7 @@ export function Dashboard({ id }: { id: string }) {
                 <h3 className="mt-10 text-2xl">Hapus acara</h3>
                 <p className="mt-2 text-charcoal">
                   Semua foto dan ucapan ikut terhapus dan nggak bisa dikembalikan. Kalau nggak dihapus,
-                  albumnya otomatis hilang setelah {EVENT_DAYS} hari, yaitu{" "}
-                  {longDate(new Date(event.expiresAt))}.
+                  albumnya masih bisa dibuka sampai {longDate(new Date(event.expiresAt))}.
                 </p>
                 <div className="mt-4 flex gap-2">
                   {confirming ? (

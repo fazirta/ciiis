@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <Notice
       title="Acara nggak ditemukan"
-      content={`Album otomatis dihapus ${EVENT_DAYS} hari setelah dibuat. Kalau acaranya masih baru, coba scan lagi QR-nya.`}
+      content={`Album cuma bisa dibuka sampai ${EVENT_DAYS} hari setelah dibuat. Kalau acaranya masih baru, coba scan lagi QR-nya.`}
     >
       <LinkButton href="/foto" size="large">
         Mulai foto

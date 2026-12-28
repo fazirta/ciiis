@@ -76,7 +76,7 @@ const QUESTIONS = [
   {
     question: "Fotonya aman nggak?",
     answer:
-      "Aman. Fotonya dienkripsi sebelum dikirim dan cuma bisa dibuka lewat linknya. Setelah 24 jam otomatis dihapus.",
+      "Aman. Fotonya dienkripsi sebelum dikirim dan cuma bisa dibuka lewat linknya. Linknya mati setelah 24 jam, terus filenya dihapus otomatis.",
   },
 ];
 
