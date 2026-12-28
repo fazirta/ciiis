@@ -13,6 +13,5 @@ public/licenses.txt
 *.pem
 *.tsbuildinfo
 next-env.d.ts
-AGENTS.md
 .DS_Store
 npm-debug.log*
