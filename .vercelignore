@@ -1,0 +1,6 @@
+.data
+.env*
+!.env.example
+docs
+playwright-report
+test-results

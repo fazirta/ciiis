@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+const REQUIRED = {
+  NEXT_PUBLIC_SITE_URL: /^https:\/\/[^/]+$/,
+  NEXT_PUBLIC_CONTACT_EMAIL: /^\S+@\S+$/,
+  R2_ACCOUNT_ID: /^[0-9a-f]{32}$/,
+};
+if (process.env.VERCEL)
+  for (const [name, format] of Object.entries(REQUIRED))
+    if (!format.test(process.env[name] ?? "")) throw new Error(`${name} is missing or invalid`);
+
 const dev = process.env.NODE_ENV !== "production";
 const r2 = process.env.R2_ACCOUNT_ID ? ` https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : "";
 
@@ -25,6 +34,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   devIndicators: false,
+  outputFileTracingExcludes: { "/*": ["./.data/**/*"] },
   turbopack: {
     rules: {
       "*.css": {
