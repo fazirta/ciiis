@@ -4,8 +4,6 @@ A photobooth that runs in your phone's browser. It's free and there's no sign-up
 
 Live at [ciiis.vercel.app](https://ciiis.vercel.app). The site itself is in Indonesian.
 
-Made by [Muhammad Fazil Tirtana](https://faziltirtana.com).
-
 ![Photo strips made with Ciiis](app/opengraph-image.jpg)
 
 There are three ways to use it:

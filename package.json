@@ -1,7 +1,7 @@
 {
   "name": "ciiis",
   "version": "1.0.0",
-  "description": "Free online photobooth, built with Next.js.",
+  "description": "A free online photobooth that runs in your browser.",
   "author": "Muhammad Fazil Tirtana (https://faziltirtana.com)",
   "private": true,
   "engines": {
