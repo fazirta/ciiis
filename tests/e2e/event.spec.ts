@@ -53,6 +53,7 @@ test("from creating an event to a guest strip in the album", async ({ page, brow
   await page.getByRole("button", { name: "Album" }).click();
   await strip.click();
   await page.getByRole("button", { name: "Sembunyikan" }).click();
+  await expect(page.getByText("Foto disembunyikan dari tamu dan layar besar.")).toBeVisible();
   const otherGuest = await (await browser.newContext()).newPage();
   await otherGuest.goto(guestUrl, { waitUntil: "networkidle" });
   await expect(otherGuest.getByRole("heading", { level: 1 })).toBeVisible();
