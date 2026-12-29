@@ -12,6 +12,7 @@ import { person } from "@/lib/art/people";
 export const metadata: Metadata = {
   title: "Bantuan",
   description: "Kamera nggak nyala, foto nggak ketemu, atau hasil cetak kepotong? Cek caranya di sini.",
+  alternates: { canonical: "/bantuan" },
 };
 
 const PANICKED =

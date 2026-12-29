@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Photobooth buat nikahan dan acara",
   description:
     "Bikin photobooth sendiri buat acara kamu. Cetak QR, taruh di meja, tamu foto dari HP masing-masing, hasilnya masuk ke satu album. Gratis.",
+  alternates: { canonical: "/hajatan" },
 };
 
 const SAMPLE_EVENT: EventInfo = {

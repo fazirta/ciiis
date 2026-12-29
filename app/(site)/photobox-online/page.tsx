@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Photobox online yang bisa dicetak",
   description:
     "Foto pakai photobox online gratis, download file 4R isi dua strip, lalu cetak di tempat cetak foto terdekat. Ada contoh chat buat tempat cetaknya juga.",
+  alternates: { canonical: "/photobox-online" },
 };
 
 const MESSAGES =

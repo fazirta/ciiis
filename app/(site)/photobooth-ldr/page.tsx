@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Photobooth LDR online gratis",
   description:
     "Photobooth online buat yang lagi LDR. Fotonya gantian lewat satu link, nanti digabung jadi satu strip berdua. Gratis, tanpa aplikasi.",
+  alternates: { canonical: "/photobooth-ldr" },
 };
 
 const STORIES = [

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Foto bareng jarak jauh",
   description:
     "Photobooth buat berdua walau beda kota. Kamu foto duluan, kirim linknya, nanti foto kalian digabung jadi satu strip.",
+  alternates: { canonical: "/sebelahan" },
 };
 
 const TEXTS = { left: "Rani", right: "Dimas", bottom: "Nanti foto beneran ya" };

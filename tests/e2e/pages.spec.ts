@@ -63,6 +63,17 @@ test("unknown addresses get a 404", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Mulai foto" })).toBeVisible();
 });
 
+test("pages in the sitemap name themselves as canonical", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  expect(paths.length).toBeGreaterThan(10);
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    expect(canonical && new URL(canonical).pathname, path).toBe(path);
+  }
+});
+
 test("the terms link to the open source licenses", async ({ request }) => {
   expect(await (await request.get("/licenses.txt")).text()).toContain("github.com/Vanilagy/mediabunny");
 });

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Pilih tema foto",
   description:
     "Ada 12 tema foto, mulai dari bukber, wisuda, sampai lebaran. Tiap tema ada arahan posenya. Bisa juga foto gaya bebas.",
+  alternates: { canonical: "/foto" },
 };
 
 export default function Page() {

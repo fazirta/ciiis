@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Clothesline } from "@/components/home/clothesline";
 import { EventTable } from "@/components/home/event-table";
@@ -9,6 +10,8 @@ import { Header } from "@/components/site/header";
 import { Faq } from "@/components/site/faq";
 import { LinkButton } from "@/components/ui/button";
 import { FRAME_LIST } from "@/lib/frames";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const STORAGE = [
   {

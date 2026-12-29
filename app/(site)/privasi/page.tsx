@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Kebijakan privasi",
   description:
     "Penjelasan soal foto kamu di Ciiis: disimpan di mana, siapa yang bisa melihat, dan kapan dihapus.",
+  alternates: { canonical: "/privasi" },
 };
 
 const SUMMARY = [

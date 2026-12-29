@@ -6,6 +6,7 @@ import { EVENT_DAYS, MAX_STRIPS } from "@/lib/event";
 export const metadata: Metadata = {
   title: "Syarat dan ketentuan",
   description: "Syarat dan ketentuan memakai Ciiis untuk foto biasa, Sebelahan, dan Hajatan.",
+  alternates: { canonical: "/ketentuan" },
 };
 
 const SECTIONS: Section[] = [
