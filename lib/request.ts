@@ -9,6 +9,21 @@ export class RequestError extends Error {
   }
 }
 
+const RETRY_DELAYS = [700, 2500];
+export const isTemporary = (e: unknown) => e instanceof RequestError && (e.status === 0 || e.status >= 500);
+
+export async function withRetry<T>(run: () => Promise<T>): Promise<T> {
+  for (const delay of RETRY_DELAYS) {
+    try {
+      return await run();
+    } catch (e) {
+      if (!isTemporary(e)) throw e;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  return run();
+}
+
 export async function request<T>(
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   url: string,
@@ -30,8 +45,8 @@ export async function request<T>(
   return response;
 }
 
-export function upload(target: UploadTarget, blob: Blob, progress?: (n: number) => void) {
-  return new Promise<void>((resolve, reject) => {
+const send = (target: UploadTarget, blob: Blob, progress?: (n: number) => void) =>
+  new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", target.url);
     for (const [k, v] of Object.entries(target.headers)) xhr.setRequestHeader(k, v);
@@ -41,7 +56,15 @@ export function upload(target: UploadTarget, blob: Blob, progress?: (n: number) 
     xhr.onerror = () => reject(new RequestError(0, "Koneksi terputus pas kirim foto. Coba lagi."));
     xhr.send(blob);
   });
-}
+export const upload = (...args: Parameters<typeof send>) => withRetry(() => send(...args));
+
+export const download = (url: string) =>
+  withRetry(async () => {
+    const r = await fetch(url, { cache: "no-store" }).catch(() => null);
+    const blob = r?.ok && (await r.blob().catch(() => null));
+    if (!blob) throw new RequestError(r?.ok ? 0 : (r?.status ?? 0), "Foto gagal dimuat. Coba lagi.");
+    return blob;
+  });
 
 export const errorMessage = (e: unknown) =>
   e instanceof RequestError ? e.message : "Ada yang error. Coba lagi ya.";

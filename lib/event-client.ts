@@ -1,5 +1,5 @@
 import type { AlbumUpdate, EventInfo, EventDraft, EventStrip } from "./event";
-import { request, upload } from "./request";
+import { download, request, upload, withRetry } from "./request";
 import { toBlob } from "./render/canvas";
 import { renderPreview } from "./render/export";
 import { drawFrame, type Design } from "./design";
@@ -10,7 +10,7 @@ const withKey = (key?: string) => (key ? { headers: { "x-key": key } } : {});
 export const createEvent = (draft: EventDraft) =>
   request<{ event: EventInfo; key: string }>("POST", "/api/events", { body: draft });
 export const fetchEvent = (id: string, key: string) =>
-  request<{ event: EventInfo; screen: string }>("GET", `/api/events/${id}`, withKey(key));
+  withRetry(() => request<{ event: EventInfo; screen: string }>("GET", `/api/events/${id}`, withKey(key)));
 export const updateEvent = (
   id: string,
   key: string,
@@ -49,10 +49,10 @@ export async function sendStrip(
   await upload(ticket.thumb, thumb);
   await upload(ticket.full, full, progress);
   const art = drawFrame(design);
-  await request("PUT", `/api/events/${id}/strips/${ticket.strip}`, {
-    body: { ...message, w: Math.round(art.w), h: Math.round(art.h) },
-    ...withKey(ticket.key),
-  });
+  const body = { ...message, w: Math.round(art.w), h: Math.round(art.h) };
+  await withRetry(() =>
+    request("PUT", `/api/events/${id}/strips/${ticket.strip}`, { body, ...withKey(ticket.key) }),
+  );
   rememberSent({ event: id, strip: ticket.strip, key: ticket.key });
   return ticket.strip;
 }
@@ -87,11 +87,8 @@ export const fileName = (s: Pick<EventStrip, "name" | "time">) =>
     .filter(Boolean)
     .join(" ");
 
-export async function fetchImage(s: EventStrip) {
-  const r = await fetch(s.full, { cache: "no-store" });
-  if (!r.ok) throw new Error("Image download failed");
-  return new File([await r.blob()], `${fileName(s)}.jpg`, { type: "image/jpeg" });
-}
+export const fetchImage = async (s: EventStrip) =>
+  new File([await download(s.full)], `${fileName(s)}.jpg`, { type: "image/jpeg" });
 
 export async function downloadAll(strips: readonly EventStrip[], progress: (n: number) => void) {
   const { downloadZip } = await import("client-zip");

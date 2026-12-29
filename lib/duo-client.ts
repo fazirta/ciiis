@@ -1,5 +1,5 @@
 import type { DuoThemeId } from "./themes";
-import { request, upload } from "./request";
+import { download, request, upload, withRetry } from "./request";
 import { toBlob, canvas } from "./render/canvas";
 import { decodePhoto } from "./render/photo";
 import type { Photo } from "./design";
@@ -46,9 +46,8 @@ async function sealPart(key: string, duoTheme: DuoThemeId, { name, photos }: Par
 }
 
 async function fetchPart(url: string, key: string, side: 0 | 1) {
-  const r = await fetch(url, { cache: "no-store" });
-  if (!r.ok) throw new Error("Packet download failed");
-  const { header, files } = await unpack<PartHeader>(key, await r.arrayBuffer());
+  const sealed = await download(url);
+  const { header, files } = await unpack<PartHeader>(key, await sealed.arrayBuffer());
   const photos = header.photos.map((photo, i): Photo => ({
     ...photo,
     id: crypto.randomUUID(),
@@ -75,7 +74,7 @@ export const checkDuo = async (code: string, key: string) =>
   request<DuoStatus>("GET", `/api/duos/${code}`, { headers: await headers(key) });
 
 export async function fetchDuo(code: string, key: string): Promise<Duo> {
-  const r = await checkDuo(code, key);
+  const r = await withRetry(() => checkDuo(code, key));
   const [a, b] = await Promise.all([
     r.a ? fetchPart(r.a, key, 0) : null,
     r.b ? fetchPart(r.b, key, 1) : null,
