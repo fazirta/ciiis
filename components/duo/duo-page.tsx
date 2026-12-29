@@ -8,7 +8,7 @@ import { notify } from "@/components/ui/toaster";
 import { buttonClass, LinkButton, Button } from "@/components/ui/button";
 import { shareLink, copyLink, whatsAppLink } from "@/lib/share";
 import { longDate } from "@/lib/frames";
-import { RequestError, errorMessage } from "@/lib/request";
+import { RequestError, errorMessage, isTemporary } from "@/lib/request";
 import { DUO_THEMES } from "@/lib/themes";
 import { saveSide, forgetSide, savedSide } from "@/lib/duo-side";
 import {
@@ -28,7 +28,7 @@ import { duoDesign, DuoStrip } from "./duo-strip";
 const INTERVAL = 7000;
 const hoursLeft = (expiresAt: number) => Math.max(1, Math.round((expiresAt - Date.now()) / 3_600_000));
 
-function Missing({ message }: { message: string }) {
+function Missing({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <main className="fixed inset-0 grid place-content-center justify-items-center bg-gray px-6 text-center">
       <Drawing
@@ -36,11 +36,19 @@ function Missing({ message }: { message: string }) {
         content={personArt({ style: "short", shirt: "#0090FF", expression: "tired" })}
         className="alive h-32 w-auto"
       />
-      <h1 className="mt-2 text-4xl md:text-5xl">Foto nggak ditemukan</h1>
+      <h1 className="mt-2 text-4xl md:text-5xl">
+        {onRetry ? "Fotonya belum bisa dibuka" : "Foto nggak ditemukan"}
+      </h1>
       <p className="mt-3 max-w-96 text-charcoal">{message}</p>
-      <LinkButton href="/sebelahan" size="large" className="mt-6">
-        Buat baru
-      </LinkButton>
+      {onRetry ? (
+        <Button size="large" className="mt-6" onClick={onRetry}>
+          Coba lagi
+        </Button>
+      ) : (
+        <LinkButton href="/sebelahan" size="large" className="mt-6">
+          Buat baru
+        </LinkButton>
+      )}
     </main>
   );
 }
@@ -50,6 +58,7 @@ export function Duo({ code }: { code: string }) {
   const [key, setKey] = useState("");
   const [content, setContent] = useState<DuoContent>();
   const [error, setError] = useState("");
+  const [canRetry, setCanRetry] = useState(false);
   const [side, setSide] = useState<0 | 1 | null>(null);
   const [camera, setCamera] = useState(false);
   const [isNew, setIsNew] = useState(false);
@@ -71,8 +80,11 @@ export function Duo({ code }: { code: string }) {
       setError(
         e instanceof RequestError ? e.message : "Linknya salah atau nggak lengkap. Minta dikirim ulang ya.",
       );
-      forgetSide(code);
-      void deleteLink(code);
+      setCanRetry(isTemporary(e));
+      if (e instanceof RequestError && [404, 410].includes(e.status)) {
+        forgetSide(code);
+        void deleteLink(code);
+      }
     }
   }, [code]);
 
@@ -97,7 +109,13 @@ export function Duo({ code }: { code: string }) {
     };
   }, [code, key, waiting, load]);
 
-  if (error) return <Missing message={error} />;
+  if (error) {
+    const retry = () => {
+      setError("");
+      void load();
+    };
+    return <Missing message={error} onRetry={canRetry ? retry : undefined} />;
+  }
   if (!content?.a || !content.duoTheme)
     return (
       <main className="fixed inset-0 grid place-content-center bg-gray">
@@ -142,6 +160,7 @@ export function Duo({ code }: { code: string }) {
       await deleteDuo(code, key);
       forgetSide(code);
       void deleteLink(code);
+      setCanRetry(false);
       setError("Fotonya udah dihapus dan linknya nggak bisa dibuka lagi.");
     } catch (e) {
       notify(errorMessage(e));

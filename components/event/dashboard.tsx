@@ -12,7 +12,7 @@ import { eventColor, type EventInfo } from "@/lib/event";
 import { copyLink } from "@/lib/share";
 import { longDate } from "@/lib/frames";
 import { fetchEvent, deleteEvent, updateEvent } from "@/lib/event-client";
-import { RequestError, errorMessage } from "@/lib/request";
+import { RequestError, errorMessage, isTemporary } from "@/lib/request";
 import { listLinks, deleteLink, saveLink } from "@/lib/storage";
 import { EventForm } from "./event-form";
 import { BigScreen } from "./big-screen";
@@ -35,6 +35,8 @@ export function Dashboard({ id }: { id: string }) {
   const [event, setEvent] = useState<EventInfo>();
   const [screen, setScreen] = useState("");
   const [error, setError] = useState("");
+  const [canRetry, setCanRetry] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [pickedTab, setPickedTab] = useState<TabId>();
   const [confirming, setConfirming] = useState(false);
   const { strips, setStrips } = useAlbum(id, key, 12_000, !!event);
@@ -61,21 +63,36 @@ export function Dashboard({ id }: { id: string }) {
       });
     };
     load().catch((e) => {
-      if (!cancelled) setError(errorMessage(e));
+      if (cancelled) return;
+      setCanRetry(isTemporary(e));
+      setError(errorMessage(e));
     });
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, attempt]);
 
   if (error)
     return (
       <main className="fixed inset-0 grid place-content-center justify-items-center bg-gray px-6 text-center">
         <h1 className="text-4xl md:text-5xl">Halaman nggak bisa dibuka</h1>
         <p className="mt-3 max-w-96 text-charcoal">{error}</p>
-        <LinkButton href="/hajatan" size="large" className="mt-6">
-          Ke halaman Hajatan
-        </LinkButton>
+        {canRetry ? (
+          <Button
+            size="large"
+            className="mt-6"
+            onClick={() => {
+              setError("");
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Coba lagi
+          </Button>
+        ) : (
+          <LinkButton href="/hajatan" size="large" className="mt-6">
+            Ke halaman Hajatan
+          </LinkButton>
+        )}
       </main>
     );
   if (!event || !strips)
