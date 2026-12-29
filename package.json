@@ -2,7 +2,7 @@
   "name": "ciiis",
   "version": "1.0.0",
   "description": "A free online photobooth that runs in your browser.",
-  "author": "Muhammad Fazil Tirtana (https://faziltirtana.com)",
+  "author": "Muhammad Fazil Tirtana (https://github.com/fazirta)",
   "private": true,
   "engines": {
     "node": "26.x"

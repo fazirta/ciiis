@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Logo } from "@/components/drawing";
-import { AUTHOR, GITHUB_URL } from "@/lib/site";
+import { Drawing, Logo } from "@/components/drawing";
+import { SKIN } from "@/lib/art/base";
+import { personArt } from "@/lib/art/people";
+import { AUTHOR } from "@/lib/site";
 import { BackdropPicker } from "./backdrop-picker";
 
 const LINKS = [
@@ -31,6 +33,8 @@ const LINKS = [
     ],
   },
 ] as const;
+
+const PORTRAIT = personArt({ style: "short", skin: SKIN.b, shirt: "#22304A", motif: "buttoned" });
 
 export function Footer() {
   return (
@@ -66,16 +70,25 @@ export function Footer() {
           ))}
         </nav>
       </div>
-      <div className="mx-auto mt-14 flex max-w-360 flex-wrap gap-x-6 gap-y-1 px-5 text-white/80 md:mt-20 md:px-10 [&_a]:inline-block [&_a]:py-1 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
-        <p>
-          Dibuat oleh <a href={AUTHOR.url}>{AUTHOR.name}</a>
-        </p>
-        <a href={GITHUB_URL}>GitHub</a>
+      <div className="@container mx-auto mt-12 grid w-[min(92vw,1240px)] *:col-start-1 *:row-start-1 md:mt-20">
+        <Logo expression="#141414" className="mt-10.5 -mb-[9vw] h-auto w-full md:mt-0" />
+        <a
+          href={AUTHOR.url}
+          className="group mr-[1.5%] flex items-end gap-2 self-start justify-self-end md:mt-[8cqw] md:gap-[1.3cqw]"
+        >
+          <Drawing
+            box="-33 -69 66 93"
+            content={PORTRAIT}
+            className="alive h-auto w-[min(42px,11.7cqw)] -rotate-4 rounded-[2px] border-[2.5px] border-white bg-backdrop transition-[rotate] duration-300 ease-bounce group-hover:rotate-3 md:w-[7.1cqw] md:border-[.4cqw]"
+          />
+          <span className="pb-0.5 whitespace-nowrap md:pb-[1cqw]">
+            <span className="block text-xs text-white/75 md:text-[max(13px,1.3cqw)]">Dibuat oleh</span>
+            <span className="block font-heading text-[min(15.5px,4.3cqw)] leading-tight font-extrabold tracking-tight group-hover:underline md:text-[max(15px,1.85cqw)]">
+              Fazil Tirtana
+            </span>
+          </span>
+        </a>
       </div>
-      <Logo
-        expression="#141414"
-        className="mx-auto -mb-[9vw] block h-auto w-[min(92vw,1240px)] pt-10 md:pt-14"
-      />
     </footer>
   );
 }

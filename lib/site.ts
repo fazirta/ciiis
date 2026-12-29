@@ -2,5 +2,4 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || `http://localhost:${
 
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
-export const AUTHOR = { name: "Muhammad Fazil Tirtana", url: "https://faziltirtana.com" };
-export const GITHUB_URL = "https://github.com/fazirta";
+export const AUTHOR = { name: "Muhammad Fazil Tirtana", url: "https://github.com/fazirta" };
