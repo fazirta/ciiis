@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { EventStrip } from "@/lib/event";
 import { fetchAlbum } from "@/lib/event-client";
 import { errorMessage } from "@/lib/request";
@@ -8,9 +8,12 @@ import { errorMessage } from "@/lib/request";
 export function useAlbum(id: string, key: string | undefined, delay: number, active = true) {
   const [strips, setStrips] = useState<EventStrip[]>();
   const [error, setError] = useState("");
+  const version = useRef("");
   const load = useCallback(async () => {
     try {
-      setStrips(await fetchAlbum(id, key));
+      const album = await fetchAlbum(id, key, version.current);
+      version.current = album.version;
+      if (album.strips) setStrips(album.strips);
       setError("");
     } catch (e) {
       setError(errorMessage(e));

@@ -1,6 +1,6 @@
 import { io } from "next/cache";
 import { z } from "zod";
-import { EVENT_DAYS, MAX_STRIPS, MAX_NOTE, type EventInfo, type EventStrip } from "../event";
+import { EVENT_DAYS, MAX_STRIPS, MAX_NOTE, type AlbumUpdate, type EventInfo } from "../event";
 import { FRAME_LIST, type FrameId } from "../frames";
 import { requireStore, HttpError } from "./api";
 import { sign, randomCode, safeEqual, hash } from "./secret";
@@ -146,7 +146,8 @@ export async function listStrips(
   id: string,
   key: string | null,
   sent: string | null = null,
-): Promise<EventStrip[]> {
+  seen: string | null = null,
+): Promise<AlbumUpdate> {
   const event = await requireEvent(id);
   const host = isHost(event, key);
   const canBrowse = host || event.guestAlbum || (!!key && safeEqual(key, screenKey(id)));
@@ -156,6 +157,9 @@ export async function listStrips(
   const all = (await stripRecords(id)).filter(
     (record) => host || own.has(record.id) || (canBrowse && !record.data.hidden),
   );
+  const linkHour = new Date().toISOString().slice(0, 13);
+  const version = hash([linkHour, ...all.map((record) => record.key)].join());
+  if (version === seen) return { version };
   const strips = await Promise.all(
     all.map(async ({ id: strip, data }) => ({
       id: strip,
@@ -166,7 +170,7 @@ export async function listStrips(
       full: await store.downloadUrl(`events/${id}/full/${strip}.jpg`),
     })),
   );
-  return strips.sort((a, b) => b.time - a.time);
+  return { version, strips: strips.sort((a, b) => b.time - a.time) };
 }
 
 const albumFull = () => new HttpError(409, `Albumnya udah penuh (maksimal ${MAX_STRIPS} strip).`);

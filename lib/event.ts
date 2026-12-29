@@ -29,6 +29,7 @@ export type EventStrip = {
   thumb: string;
   full: string;
 };
+export type AlbumUpdate = { version: string; strips?: EventStrip[] };
 
 type FieldMap = { name?: string; details?: string };
 const EVENT_FIELDS = {

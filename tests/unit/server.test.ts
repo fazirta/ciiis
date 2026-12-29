@@ -106,6 +106,8 @@ describe("events", () => {
     await events.recordStrip(id, ticket.strip, ticket.key, data);
     return ticket;
   }
+  const stripsFor = async (...args: Parameters<typeof events.listStrips>) =>
+    (await events.listStrips(...args)).strips!;
 
   test("stops taking new events once storage is nearly full", async () => {
     const list = vi.spyOn(files.localStore, "list");
@@ -119,10 +121,25 @@ describe("events", () => {
     const { event } = await events.createEvent(draft);
     await addStrip(event.id, { ...submission, name: "First" });
     await addStrip(event.id, { ...submission, name: "Second" });
-    const album = await events.listStrips(event.id, null);
+    const album = await stripsFor(event.id, null);
     expect(album.map((s) => s.name).sort()).toEqual(["First", "Second"]);
     expect(album[0].time).toBeGreaterThanOrEqual(album[1].time);
     expect(album[0].note).toBe("Samawa 🎉");
+  });
+
+  test("the album is only sent again when it changes or its links get old", async () => {
+    vi.useFakeTimers({ now: Date.UTC(2026, 11, 29, 10, 5) });
+    const { event } = await events.createEvent(draft);
+    await addStrip(event.id);
+    const { version } = await events.listStrips(event.id, null);
+    const update = () => events.listStrips(event.id, null, null, version);
+    expect(await update()).toEqual({ version });
+    vi.setSystemTime(Date.UTC(2026, 11, 29, 11, 0));
+    expect((await update()).strips).toHaveLength(1);
+    vi.setSystemTime(Date.UTC(2026, 11, 29, 10, 6));
+    await addStrip(event.id);
+    expect((await update()).strips).toHaveLength(2);
+    vi.useRealTimers();
   });
 
   test("a strip is recorded once its photo has arrived and the key matches", async () => {
@@ -141,10 +158,10 @@ describe("events", () => {
     const { strip } = await addStrip(event.id);
     await expect(events.setStripHidden(event.id, strip, null, true)).rejects.toEqual(reject(403));
     await events.setStripHidden(event.id, strip, key, true);
-    expect(await events.listStrips(event.id, null)).toEqual([]);
-    expect(await events.listStrips(event.id, key)).toMatchObject([{ id: strip, hidden: true }]);
+    expect(await stripsFor(event.id, null)).toEqual([]);
+    expect(await stripsFor(event.id, key)).toMatchObject([{ id: strip, hidden: true }]);
     await events.setStripHidden(event.id, strip, key, false);
-    expect(await events.listStrips(event.id, null)).toHaveLength(1);
+    expect(await stripsFor(event.id, null)).toHaveLength(1);
   });
 
   test("a guest cannot bring back a hidden strip by sending it again", async () => {
@@ -152,8 +169,8 @@ describe("events", () => {
     const { strip, key: guestKey } = await addStrip(event.id);
     await events.setStripHidden(event.id, strip, key, true);
     await events.recordStrip(event.id, strip, guestKey, { ...submission, note: "Changed" });
-    expect(await events.listStrips(event.id, null)).toEqual([]);
-    expect(await events.listStrips(event.id, key)).toMatchObject([{ hidden: true, note: submission.note }]);
+    expect(await stripsFor(event.id, null)).toEqual([]);
+    expect(await stripsFor(event.id, key)).toMatchObject([{ hidden: true, note: submission.note }]);
   });
 
   test("an album holds at most 200 strips", async () => {
@@ -174,8 +191,8 @@ describe("events", () => {
     const { event, key } = await events.createEvent(draft);
     await addStrip(event.id);
     await events.updateEvent(event.id, key, { guestAlbum: false });
-    await expect(events.listStrips(event.id, null)).rejects.toEqual(reject(403));
-    expect(await events.listStrips(event.id, events.screenKey(event.id))).toHaveLength(1);
+    await expect(stripsFor(event.id, null)).rejects.toEqual(reject(403));
+    expect(await stripsFor(event.id, events.screenKey(event.id))).toHaveLength(1);
   });
 
   test("guests always see their own strip, even hidden or in a private album", async () => {
@@ -184,7 +201,7 @@ describe("events", () => {
     await events.setStripHidden(event.id, a.strip, key, true);
     const sent = `${a.strip}.${a.key}`;
     const listed = async (header: string) =>
-      (await events.listStrips(event.id, null, header)).map((s) => s.id).sort();
+      (await stripsFor(event.id, null, header)).map((s) => s.id).sort();
     expect(await listed(sent)).toEqual([a.strip, b.strip].sort());
     expect(await listed(`${a.strip}.${b.key}`)).toEqual([b.strip]);
     await events.updateEvent(event.id, key, { guestAlbum: false });
@@ -203,7 +220,7 @@ describe("events", () => {
     const [a, b] = [await addStrip(event.id), await addStrip(event.id)];
     await expect(events.deleteStrip(event.id, a.strip, b.key)).rejects.toEqual(reject(403));
     await events.deleteStrip(event.id, a.strip, a.key);
-    expect((await events.listStrips(event.id, null)).map((s) => s.id)).toEqual([b.strip]);
+    expect((await stripsFor(event.id, null)).map((s) => s.id)).toEqual([b.strip]);
   });
 
   test("deleting an event removes all its files", async () => {
