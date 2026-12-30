@@ -265,7 +265,10 @@ export function Editor() {
           label="Menu edit"
           tabs={event ? TABS.filter((t) => EVENT_TABS.includes(t.id)) : TABS}
           value={tab}
-          onChange={setPickedTab}
+          onChange={(id) => {
+            setPrinting(false);
+            setPickedTab(id);
+          }}
         />
       </section>
 

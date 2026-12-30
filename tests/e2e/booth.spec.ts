@@ -80,6 +80,8 @@ test("draw on a strip, erase it and bring it back", async ({ page }) => {
 
   await page.getByRole("button", { name: "Penghapus" }).click();
   const line = (await lines.boundingBox())!;
+  expect(line.width).toBeGreaterThan(85);
+  expect(line.height).toBeLessThan(15);
   await page.mouse.click(line.x + line.width / 2, line.y + line.height / 2);
   await expect(lines).toHaveCount(0);
   await page.getByRole("button", { name: "Undo" }).click();
@@ -88,6 +90,30 @@ test("draw on a strip, erase it and bring it back", async ({ page }) => {
   await page.waitForTimeout(600);
   await page.reload();
   await expect(page.locator("svg path[stroke='#DB1514'][fill='none']")).toHaveCount(1);
+});
+
+test("a quick flick keeps its full length", async ({ page }) => {
+  await page.goto("/foto/kamera?frame=film");
+  await fromGallery(page);
+  await page.waitForURL(/hasil/);
+  await page.getByRole("tab", { name: "Coret" }).click();
+  await page.getByRole("button", { name: "Spidol" }).click();
+  const area = page.getByRole("img", { name: "Area coretan" });
+  const box = (await area.boundingBox())!;
+  const [x, y] = [box.x + 20, Math.max(box.y, 0) + 160];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await area.evaluate(
+    (svg, [x, y]) => {
+      const send = (type: string, clientX: number) =>
+        svg.dispatchEvent(new PointerEvent(type, { pointerId: 1, clientX, clientY: y, bubbles: true }));
+      for (const step of [30, 60, 90]) send("pointermove", x + step);
+      send("pointerup", x + 90);
+    },
+    [x, y],
+  );
+  await page.mouse.up();
+  expect((await area.locator("path").boundingBox())!.width).toBeGreaterThan(85);
 });
 
 test("every camera button fits on a small laptop", async ({ page, isMobile }) => {

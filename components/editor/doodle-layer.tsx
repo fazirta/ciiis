@@ -28,8 +28,8 @@ export function DoodleLayer({
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const pointers = useRef(new Set<number>());
-  const drawing = useRef<number | null>(null);
-  const [draft, setDraft] = useState<Stroke | null>(null);
+  const drawing = useRef<{ pointer: number; stroke?: Stroke } | null>(null);
+  const [draft, setDraft] = useState<Stroke>();
   const finished = useMemo(() => strokes.map(drawStroke).join(""), [strokes]);
 
   const toUnits = (e: { clientX: number; clientY: number }) => {
@@ -47,34 +47,34 @@ export function DoodleLayer({
     pointers.current.add(e.pointerId);
     if (pointers.current.size > 1) {
       drawing.current = null;
-      setDraft(null);
+      setDraft(undefined);
       return;
     }
     svg.current?.setPointerCapture(e.pointerId);
-    drawing.current = e.pointerId;
-    if (brush === "eraser") erase(e);
-    else setDraft({ id: crypto.randomUUID(), ...brush, points: [...toUnits(e)] });
+    drawing.current = { pointer: e.pointerId };
+    if (brush === "eraser") return erase(e);
+    drawing.current.stroke = { id: crypto.randomUUID(), ...brush, points: [...toUnits(e)] };
+    setDraft(drawing.current.stroke);
   };
   const move = (e: PointerEvent) => {
-    if (drawing.current !== e.pointerId) return;
-    if (brush === "eraser") return erase(e);
+    const line = drawing.current;
+    if (line?.pointer !== e.pointerId) return;
+    if (!line.stroke) return erase(e);
     const events = e.nativeEvent.getCoalescedEvents?.() ?? [];
-    const added = (events.length ? events : [e.nativeEvent]).map(toUnits);
-    setDraft((stroke) => {
-      if (!stroke) return stroke;
-      const points = [...stroke.points];
-      for (const [x, y] of added)
-        if (Math.hypot(x - points[points.length - 2], y - points[points.length - 1]) * scale >= MIN_STEP)
-          points.push(x, y);
-      return points.length === stroke.points.length ? stroke : { ...stroke, points };
-    });
+    const points = [...line.stroke.points];
+    for (const [x, y] of (events.length ? events : [e.nativeEvent]).map(toUnits))
+      if (Math.hypot(x - points[points.length - 2], y - points[points.length - 1]) * scale >= MIN_STEP)
+        points.push(x, y);
+    line.stroke = { ...line.stroke, points };
+    setDraft(line.stroke);
   };
   const release = (e: PointerEvent) => {
     pointers.current.delete(e.pointerId);
-    if (drawing.current !== e.pointerId) return;
+    const line = drawing.current;
+    if (line?.pointer !== e.pointerId) return;
     drawing.current = null;
-    if (draft && e.type === "pointerup") onAdd(draft);
-    setDraft(null);
+    setDraft(undefined);
+    if (line.stroke && e.type === "pointerup") onAdd(line.stroke);
   };
 
   return (
