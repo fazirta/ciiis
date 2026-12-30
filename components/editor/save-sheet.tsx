@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, Download, Share } from "lucide-react";
+import { Copy, Download, Share, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useBlobUrl } from "@/components/use-blob-url";
@@ -24,6 +24,8 @@ import { drawFrame, type Design } from "@/lib/design";
 import { useSession } from "@/lib/session";
 import { saveHistory } from "@/lib/storage";
 import { copyImage, downloadFiles } from "@/lib/download";
+import { shareLink } from "@/lib/share";
+import { SITE_URL } from "@/lib/site";
 
 const FORMATS = [
   { id: "strip", name: "Strip", details: "Strip utuh, cocok buat dikirim di chat." },
@@ -106,8 +108,9 @@ export function SaveSheet({ design, onClose }: { design: Design; onClose: () => 
   }, [output, design]);
 
   const send = async () => {
+    const withLink = { files, text: `Foto di ${SITE_URL}` };
     try {
-      await navigator.share({ files });
+      await navigator.share(os !== "ios" && navigator.canShare(withLink) ? withLink : { files });
       setDone(true);
     } catch (e) {
       if ((e as Error).name !== "AbortError") notify("Menu share nggak bisa dibuka. Download aja dulu.");
@@ -248,9 +251,20 @@ export function SaveSheet({ design, onClose }: { design: Design; onClose: () => 
             </p>
           ) : null}
           {done ? (
-            <Link href="/foto" className="py-2 text-center font-bold underline underline-offset-4">
-              Foto lagi
-            </Link>
+            <div className="grid justify-items-center gap-1 border-t-2 border-gray pt-3">
+              <Button
+                variant="plain"
+                onClick={() =>
+                  void shareLink("Foto di sini yuk, gratis dan langsung dari browser:", SITE_URL)
+                }
+              >
+                <UserPlus />
+                Ajak temen foto
+              </Button>
+              <Link href="/foto" className="py-2 font-bold underline underline-offset-4">
+                Foto lagi
+              </Link>
+            </div>
           ) : null}
         </div>
       </div>
