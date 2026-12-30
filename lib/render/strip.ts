@@ -1,6 +1,7 @@
 import { isRound, type FrameArt, type Slot } from "../frames";
 import { sceneWidth } from "../art/people";
 import { flowerPath } from "../art/shapes";
+import { drawStroke, type Stroke } from "../art/doodle";
 import { drawSticker, type Sticker } from "../art/stickers";
 import { canvas, paint, loadFonts, type Ctx } from "./canvas";
 
@@ -11,6 +12,7 @@ export type StripContent = {
   photos: readonly (PreparedPhoto | null)[];
   prop?: (slot: Slot) => string;
   stickers?: readonly Sticker[];
+  strokes?: readonly Stroke[];
   emptyBackground?: (slot: Slot) => string;
   backImage?: CanvasImageSource;
   frontImage?: CanvasImageSource;
@@ -72,7 +74,16 @@ function paintFull(ctx: Ctx, image: CanvasImageSource, w: number, h: number) {
 }
 
 export function paintStrip(ctx: Ctx, content: StripContent, scale: number) {
-  const { frame, photos, prop, stickers = [], emptyBackground, backImage, frontImage } = content;
+  const {
+    frame,
+    photos,
+    prop,
+    stickers = [],
+    strokes = [],
+    emptyBackground,
+    backImage,
+    frontImage,
+  } = content;
   ctx.save();
   ctx.scale(scale, scale);
   paint(ctx, frame.back);
@@ -99,6 +110,7 @@ export function paintStrip(ctx: Ctx, content: StripContent, scale: number) {
     paint(ctx, drawSticker(sticker));
     ctx.restore();
   }
+  for (const stroke of strokes) paint(ctx, drawStroke(stroke));
   ctx.restore();
 }
 

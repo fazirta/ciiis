@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { findFrame, longDate, type FrameId } from "./frames";
 import type { CustomFrame } from "./custom-frame";
+import { resizeStroke } from "./art/doodle";
 import { clearPhotoCache } from "./render/photo";
 import type { ThemeId } from "./themes";
 import { isDuo, drawFrame, newDesign, type Photo, type Design } from "./design";
@@ -30,20 +31,21 @@ const newId = () => crypto.randomUUID();
 const MAX_HISTORY = 40;
 const MERGE_WINDOW = 600;
 
-function rescaleStickers(previous: Design, patch: Partial<Design>): Partial<Design> {
-  if (!previous.stickers.length) return patch;
+function rescaleDecorations(previous: Design, patch: Partial<Design>): Partial<Design> {
+  if (!previous.stickers.length && !previous.strokes.length) return patch;
   const a = drawFrame(previous);
   const b = drawFrame({ ...previous, ...patch });
   if (a.w === b.w && a.h === b.h) return patch;
-  const s = Math.sqrt((b.w * b.h) / (a.w * a.h));
+  const [kx, ky] = [b.w / a.w, b.h / a.h];
   return {
     ...patch,
     stickers: previous.stickers.map((sticker) => ({
       ...sticker,
-      x: (sticker.x * b.w) / a.w,
-      y: (sticker.y * b.h) / a.h,
-      s: sticker.s * s,
+      x: sticker.x * kx,
+      y: sticker.y * ky,
+      s: sticker.s * Math.sqrt(kx * ky),
     })),
+    strokes: previous.strokes.map((stroke) => resizeStroke(stroke, kx, ky)),
   };
 }
 
@@ -79,9 +81,9 @@ export const useSession = create<SessionState>()((set, get) => ({
   selectFrame: (id, patch) => {
     const previous = get().design;
     const theme = previous.photos.length ? previous.theme : (findFrame(id)?.theme ?? previous.theme);
-    get().update(rescaleStickers(previous, { frame: id, theme, ...patch }));
+    get().update(rescaleDecorations(previous, { frame: id, theme, ...patch }));
   },
-  selectCustomFrame: (custom) => get().update(rescaleStickers(get().design, { frame: "custom", custom })),
+  selectCustomFrame: (custom) => get().update(rescaleDecorations(get().design, { frame: "custom", custom })),
   selectTheme: (theme) => get().update({ theme }),
   setPhotos: (photos) => set((s) => ({ design: { ...s.design, photos }, past: [], changeKey: "" })),
   startNew: (initial) => {
@@ -105,14 +107,20 @@ export const useSession = create<SessionState>()((set, get) => ({
   },
   open: (id, createdAt, design) => {
     clearPhotoCache();
-    set({ id, createdAt, design, ready: true, past: [], changeKey: "" });
+    set({
+      id,
+      createdAt,
+      design: { ...newDesign(design.date), ...design },
+      ready: true,
+      past: [],
+      changeKey: "",
+    });
   },
   restore: async () => {
     if (get().ready) return;
     const previous = await loadSession();
     if (get().ready) return;
-    if (previous)
-      get().open(previous.id, previous.createdAt, { ...newDesign(longDate()), ...previous.design });
+    if (previous) get().open(previous.id, previous.createdAt, previous.design);
     else get().startNew();
   },
 }));

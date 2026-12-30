@@ -49,7 +49,7 @@ function Option({
       >
         <CanvasThumb
           cacheKey={cacheKey}
-          render={() => renderPreview({ ...design, stickers: [] }, 260, landscape ? 320 : 150)}
+          render={() => renderPreview({ ...design, stickers: [], strokes: [] }, 260, landscape ? 320 : 150)}
           className={cn("w-auto", landscape ? "h-17 md:h-22" : HEIGHT)}
         />
       </span>

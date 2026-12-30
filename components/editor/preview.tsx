@@ -22,6 +22,7 @@ export function Preview({
   design,
   zoomed,
   focus,
+  fingers = 1,
   printing,
   centerRef,
   className,
@@ -30,6 +31,7 @@ export function Preview({
   design: Design;
   zoomed?: boolean;
   focus?: number;
+  fingers?: 1 | 2;
   printing?: boolean;
   centerRef?: RefObject<number>;
   className?: string;
@@ -37,7 +39,8 @@ export function Preview({
 }) {
   const [container, size] = useSize();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const drag = useRef<{ id: number; y: number; initial: number } | null>(null);
+  const pointers = useRef(new Map<number, number>());
+  const drag = useRef<{ y: number; initial: number } | null>(null);
   const [shift, setShift] = useState(0);
   const { frame, custom, color, texts, watermark, date, photos, filter, strength, showProps } = design;
   const art = useMemo(
@@ -72,6 +75,7 @@ export function Preview({
           theme: null,
           event: null,
           stickers: [],
+          strokes: [],
         },
         1000,
       );
@@ -95,16 +99,25 @@ export function Preview({
     if (centerRef && height) centerRef.current = 0.5 - y / height;
   }, [centerRef, height, y]);
 
+  const middle = () => {
+    const held = Array.from(pointers.current.values());
+    return held.reduce((sum, n) => sum + n, 0) / held.length;
+  };
+  const grab = () => {
+    drag.current = pointers.current.size >= fingers ? { y: middle(), initial: y } : null;
+  };
   const press = (e: PointerEvent<HTMLDivElement>) => {
-    if (!overflow || slot || drag.current) return;
-    drag.current = { id: e.pointerId, y: e.clientY, initial: y };
+    if (!overflow || slot) return;
+    pointers.current.set(e.pointerId, e.clientY);
+    grab();
   };
   const move = (e: PointerEvent) => {
-    const t = drag.current;
-    if (t && t.id === e.pointerId) setShift(clamp(t.initial + e.clientY - t.y));
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, e.clientY);
+    if (drag.current) setShift(clamp(drag.current.initial + middle() - drag.current.y));
   };
   const release = (e: PointerEvent) => {
-    if (drag.current?.id === e.pointerId) drag.current = null;
+    if (pointers.current.delete(e.pointerId)) grab();
   };
 
   return (
@@ -114,6 +127,9 @@ export function Preview({
       onPointerMove={move}
       onPointerUp={release}
       onPointerCancel={release}
+      onWheel={(e) => {
+        if (overflow && !slot) setShift(clamp(y - e.deltaY));
+      }}
     >
       <div ref={container} className="absolute inset-0">
         {printing && scale ? (

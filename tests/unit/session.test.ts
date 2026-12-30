@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import type { Photo } from "@/lib/design";
+import type { Design, Photo } from "@/lib/design";
 import { useSession } from "@/lib/session";
 
 const photo = (id: string): Photo => ({
@@ -44,12 +44,20 @@ describe("undo", () => {
   });
 });
 
-test("stickers move along when the paper size changes", () => {
-  current().update({ stickers: [{ ...sticker }] });
+test("stickers and doodles move along when the paper size changes", () => {
+  const stroke = { id: "b", pen: "marker", color: "#DB1514", size: 3, points: [100, 300] } as const;
+  current().update({ stickers: [{ ...sticker }], strokes: [stroke] });
   current().selectFrame("ktp");
-  const [s] = current().design.stickers;
-  expect(s.x).toBeGreaterThan(100);
-  expect(s.y).toBeLessThan(300);
+  const { stickers, strokes } = current().design;
+  expect(stickers[0].x).toBeGreaterThan(100);
+  expect(stickers[0].y).toBeLessThan(300);
+  expect(strokes[0].points).toEqual([stickers[0].x, stickers[0].y]);
+});
+
+test("opens photos saved before doodles existed", () => {
+  const { strokes: _, ...saved } = current().design;
+  current().open("old", 0, saved as Design);
+  expect(current().design.strokes).toEqual([]);
 });
 
 test("changing the frame before taking photos also changes the theme", () => {

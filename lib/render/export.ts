@@ -28,6 +28,7 @@ export async function loadDesign(design: Design, side = 1920): Promise<StripCont
     photos,
     prop: (s) => slotProp(design, s),
     stickers: design.stickers,
+    strokes: design.strokes,
     backImage: custom?.background ? await createImageBitmap(custom.background) : undefined,
     frontImage: custom?.overlay ? await createImageBitmap(custom.overlay.image) : undefined,
   };

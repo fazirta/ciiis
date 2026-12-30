@@ -58,10 +58,39 @@ test("edit a strip made from gallery photos", async ({ page }) => {
   await expect(sticker).toHaveCount(1);
 });
 
+test("draw on a strip, erase it and bring it back", async ({ page }) => {
+  await page.goto("/foto/kamera?frame=film");
+  await fromGallery(page);
+  await page.waitForURL(/hasil/);
+  await page.getByRole("tab", { name: "Coret" }).click();
+  const area = page.getByRole("img", { name: "Area coretan" });
+  const lines = area.locator("path");
+  const box = (await page.locator('canvas[aria-label="Pratinjau strip foto"]').boundingBox())!;
+  const y = Math.max(box.y, 0) + 160;
+
+  await page.getByRole("button", { name: "Spidol" }).click();
+  await page.mouse.move(box.x + 20, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 110, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(lines).toHaveCount(1);
+
+  await page.getByRole("button", { name: "Penghapus" }).click();
+  const line = (await lines.boundingBox())!;
+  await page.mouse.click(line.x + line.width / 2, line.y + line.height / 2);
+  await expect(lines).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(lines).toHaveCount(1);
+
+  await page.waitForTimeout(600);
+  await page.reload();
+  await expect(page.locator("svg path[stroke='#DB1514'][fill='none']")).toHaveCount(1);
+});
+
 test("every camera button fits on a small laptop", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have their own layout");
   await page.setViewportSize({ width: 1280, height: 600 });
-  await page.goto("/foto/kamera?frame=pasfoto");
+  await page.goto("/foto/kamera?frame=bunga");
   await page.getByRole("button", { name: "Nyalakan kamera" }).click();
   for (const name of ["Jepret", "Galeri", "Putar", "Pengaturan kamera"])
     await expect(page.getByRole("button", { name, exact: true }).first()).toBeInViewport({ ratio: 1 });

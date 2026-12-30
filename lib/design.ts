@@ -11,6 +11,7 @@ import { drawCustomFrame, customPhotoCount, type CustomFrame } from "./custom-fr
 import { THEMES, DUO_THEMES, type ThemeId, type DuoThemeId } from "./themes";
 import { findFilter, type FilterId } from "./render/filters";
 import type { Crop } from "./render/strip";
+import type { Stroke } from "./art/doodle";
 import type { Sticker } from "./art/stickers";
 import { sceneWidth } from "./art/people";
 
@@ -39,6 +40,7 @@ export type Design = {
   filter: FilterId | null;
   strength: number;
   stickers: Sticker[];
+  strokes: Stroke[];
   watermark: boolean;
   date: string;
   event: { id: string; name: string } | null;
@@ -55,6 +57,7 @@ export const newDesign = (date: string): Design => ({
   filter: null,
   strength: 1,
   stickers: [],
+  strokes: [],
   watermark: true,
   date,
   event: null,

@@ -6,6 +6,7 @@ import {
   Download,
   GalleryVertical,
   Images,
+  PenLine,
   Send,
   Shuffle,
   Sticker,
@@ -20,9 +21,12 @@ import { TabBar } from "@/components/ui/tabs";
 import { buttonClass, LinkButton, Button } from "@/components/ui/button";
 import { FRAME_LIST } from "@/lib/frames";
 import { isDuo, photoCount } from "@/lib/design";
+import { PEN_SIZES } from "@/lib/art/doodle";
 import { personArt } from "@/lib/art/people";
 import { useSession } from "@/lib/session";
 import { whir } from "@/lib/sound";
+import { DoodleLayer } from "./doodle-layer";
+import { DoodleTab, INITIAL_BRUSH } from "./doodle-tab";
 import { PhotoLayer } from "./photo-layer";
 import { StickerLayer } from "./sticker-layer";
 import { SaveSheet } from "./save-sheet";
@@ -37,11 +41,12 @@ const TABS = [
   { id: "frame", name: "Frame", Icon: GalleryVertical },
   { id: "filter", name: "Filter", Icon: Blend },
   { id: "stickers", name: "Stiker", Icon: Sticker },
+  { id: "doodle", name: "Coret", Icon: PenLine },
   { id: "text", name: "Tulisan", Icon: Type },
   { id: "photos", name: "Foto", Icon: Images },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
-const EVENT_TABS: readonly TabId[] = ["filter", "stickers", "photos"];
+const EVENT_TABS: readonly TabId[] = ["filter", "stickers", "doodle", "photos"];
 
 const pickRandom = <X,>(x: readonly X[]) => x[Math.floor(Math.random() * x.length)];
 
@@ -77,6 +82,7 @@ export function Editor() {
   const [pickedTab, setPickedTab] = useState<TabId>();
   const [sticker, setSticker] = useState<string | null>(null);
   const [photo, setPhoto] = useState(0);
+  const [brush, setBrush] = useState(INITIAL_BRUSH);
   const center = useRef(0.5);
   const [sheet, setSheet] = useState<"save" | "album">();
   const [printing, setPrinting] = useState(() => query.has("new"));
@@ -176,7 +182,8 @@ export function Editor() {
           className="absolute inset-x-4 top-1 bottom-4 md:inset-x-10 md:top-4 md:bottom-12"
           printing={printing}
           centerRef={center}
-          zoomed={tab === "stickers" || tab === "photos"}
+          zoomed={tab === "stickers" || tab === "doodle" || tab === "photos"}
+          fingers={tab === "doodle" ? 2 : 1}
           focus={tab === "photos" && inUse ? selectedPhoto : undefined}
         >
           {(art, scale) => (
@@ -211,6 +218,23 @@ export function Editor() {
                   setSticker(null);
                 }}
               />
+              <DoodleLayer
+                art={art}
+                scale={scale}
+                strokes={design.strokes}
+                active={tab === "doodle"}
+                brush={
+                  brush.erasing
+                    ? "eraser"
+                    : {
+                        pen: brush.pen,
+                        color: brush.color,
+                        size: PEN_SIZES.find((x) => x.id === brush.size)!.size * (art.w > 200 ? 1.6 : 1),
+                      }
+                }
+                onAdd={(stroke) => update({ strokes: [...design.strokes, stroke] })}
+                onErase={(strokes) => update({ strokes: [...strokes] }, "erase")}
+              />
             </>
           )}
         </Preview>
@@ -225,6 +249,9 @@ export function Editor() {
           {tab === "filter" ? <FilterTab /> : null}
           {tab === "stickers" ? (
             <StickerTab selected={sticker} onSelect={setSticker} center={center} />
+          ) : null}
+          {tab === "doodle" ? (
+            <DoodleTab brush={brush} onChange={(patch) => setBrush((b) => ({ ...b, ...patch }))} />
           ) : null}
           {tab === "text" ? <TextTab /> : null}
           {tab === "photos" ? <PhotoTab selected={selectedPhoto} onSelect={setPhoto} /> : null}
