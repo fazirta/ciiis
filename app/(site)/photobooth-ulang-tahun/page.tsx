@@ -149,7 +149,7 @@ export default function Page() {
           />
           <div className="px-5 pt-5 md:pt-6 md:text-center">
             <h1 className="max-w-[8em] text-[15.5vw] md:mx-auto md:text-[min(7.6vw,13svh)]">
-              Photobooth buat ulang tahun
+              Photobooth ulang tahun
             </h1>
             <p className="mt-4 max-w-100 text-[17px] leading-snug font-semibold md:mx-auto md:mt-6 md:max-w-140 md:text-xl">
               Ganti nama sama umurnya, terus foto tiup lilin bareng. Kuenya udah digambar, jadi belum beli kue
