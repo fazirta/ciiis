@@ -4,6 +4,7 @@ export type FilterId =
   | "sunset"
   | "ac"
   | "vintage"
+  | "flash"
   | "mono"
   | "receipt"
   | "newsprint"
@@ -52,6 +53,11 @@ export const FILTERS: readonly Filter[] = [
       grain: 0.09,
       vignette: 0.35,
     },
+  },
+  {
+    id: "flash",
+    name: "Flash",
+    recipe: { brightness: 0.1, contrast: 1.22, saturation: 1.08, warmth: -0.03, vignette: 0.55, grain: 0.06 },
   },
   { id: "mono", name: "Hitam putih", recipe: { contrast: 1.18, saturation: 0, grain: 0.05, vignette: 0.2 } },
   { id: "receipt", name: "Struk", recipe: { mode: 1, cells: 230, brightness: 0.06, contrast: 1.2 } },

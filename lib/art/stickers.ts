@@ -1,4 +1,5 @@
 import { C, T, sanitize, line, type FontName } from "./base";
+import { DAISY } from "./frame-art";
 import { cracker } from "./people";
 import { PROP, bubble, whiteOutline } from "./props";
 
@@ -91,6 +92,14 @@ export const STICKERS: readonly StickerKind[] = [
   define("heart", "Hati", "things", `<g transform="scale(3)">${PROP.heart("#FF5C77")}</g>`, 3),
   define("sparkle", "Kilau", "things", `<g transform="scale(2)">${PROP.sparkle()}</g>`, 3),
   define("flowers", "Bunga", "things", PROP.flowers()),
+  define("daisy", "Aster", "things", `<g transform="scale(1.9)">${DAISY(C.ink)}</g>`),
+  define("calendar", "Tanggal tua", "things", `<g transform="scale(1.2)">${PROP.calendar()}</g>`),
+  define(
+    "postmark",
+    "Cap pos",
+    "things",
+    `<g transform="rotate(-11)"><circle r="29" fill="#fff" stroke="#274690" stroke-width="2.6"/><circle r="22" fill="none" stroke="#274690" stroke-width="1.4"/>${T(0, -5, "KOTA", 8, { f: "Gabarito", w: 800, c: "#274690" })}${T(0, 5.4, "KANGEN", 10.4, { f: "Gabarito", w: 900, c: "#274690", max: 38 })}${T(0, 14, "24 JAM", 7, { f: "Gabarito", w: 800, c: "#274690" })}${line("M32 -9q5 -5.4 10 0t10 0M33 0q5 -5.4 10 0t10 0M32 9q5 -5.4 10 0t10 0", 2.4, "#274690")}</g>`,
+  ),
   define(
     "megaphone",
     "Toa",
@@ -141,6 +150,19 @@ export const STICKERS: readonly StickerKind[] = [
     "Baru bangun",
     "words",
     `<rect x="-47" y="-14" width="94" height="28" rx="4" fill="${C.yellow}" stroke="${C.ink}" stroke-width="2.4"/>${T(0, 5, "baru bangun", 14, { f: "Marker", w: 400 })}`,
+  ),
+  define(
+    "hundred",
+    "Nilai 100",
+    "words",
+    `<g transform="rotate(-8)">${T(0, 9, "100", 34, { f: "Marker", w: 400, c: C.red })}${line("M-30 17Q0 12 31 15M-24 24Q2 19 27 22", 3.2, C.red)}</g>`,
+  ),
+  define(
+    "circled",
+    "Lingkaran",
+    "words",
+    line("M30 -24C4 -36 -44 -30 -47 -2C-50 26 6 32 34 20C58 9 52 -20 20 -27C4 -30 -14 -30 -28 -26", 4, C.red),
+    0,
   ),
   define("truce", "Damai", "words", PROP.truce()),
   define("revision", "Revisi", "words", PROP.revision()),
