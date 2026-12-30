@@ -35,6 +35,12 @@ const nextConfig: NextConfig = {
   agentRules: false,
   devIndicators: false,
   outputFileTracingExcludes: { "/*": ["./.data/**/*"] },
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/sample-loader.ts",
+    imageSizes: [160, 320],
+    deviceSizes: [480, 640, 960],
+  },
   turbopack: {
     rules: {
       "*.css": {

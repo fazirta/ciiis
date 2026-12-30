@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-const SAMPLES = ["polos", "bukber", "wisuda", "ultah"].map((id) => `public/samples/${id}.webp`);
+const SAMPLES = ["polos", "bukber", "wisuda", "ultah"].map((id) => `public/samples/480/${id}.webp`);
 
 export async function fromGallery(page: Page, count = 4) {
   await page.getByRole("button", { name: "Nyalakan kamera" }).waitFor();

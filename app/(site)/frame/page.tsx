@@ -5,7 +5,7 @@ import { MyFrames } from "@/components/frame/my-frames";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { cn } from "@/lib/cn";
-import { sampleSize } from "@/lib/samples";
+import { samplePath, sampleSize } from "@/lib/samples";
 import { FRAME_LIST } from "@/lib/frames";
 
 export const metadata: Metadata = {
@@ -32,11 +32,11 @@ export default function Page() {
               <li key={f.id} className={cn(w > 480 && "col-span-2", "flex flex-col")}>
                 <Link href={`/frame/${f.id}`} className="group block rounded-sm">
                   <Image
-                    src={`/samples/${f.id}.webp`}
+                    src={samplePath(f.id)}
                     alt={`Contoh frame ${f.name}`}
                     width={w}
                     height={h}
-                    unoptimized
+                    sizes={w > 480 ? "(min-width: 48rem) 30vw, 54vw" : "(min-width: 48rem) 15vw, 27vw"}
                     className="h-auto w-full shadow-[0_4px_12px_rgb(20_20_20/.15)] transition-[rotate,scale] duration-300 ease-bounce group-hover:scale-103 group-hover:-rotate-2"
                   />
                   <span className="mt-3 block font-heading text-lg leading-tight font-extrabold tracking-tight group-hover:underline md:text-xl">

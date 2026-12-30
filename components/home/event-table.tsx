@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Drawing } from "@/components/drawing";
 import { LinkButton } from "@/components/ui/button";
+import { samplePath } from "@/lib/samples";
 import { SITE_URL } from "@/lib/site";
 import { HEADLINES, CARD_SIZE, tableCard } from "@/lib/art/cards";
 
@@ -29,19 +30,19 @@ export function EventTable() {
         </div>
         <div className="relative h-100 md:h-170 md:self-end">
           <Image
-            src="/samples/hajatan.webp"
+            src={samplePath("hajatan")}
             alt=""
             width={480}
             height={1440}
-            unoptimized
+            sizes="(min-width: 48rem) 214px, 134px"
             className="absolute top-[4%] left-0 h-full w-auto -rotate-8 md:top-[10%] md:left-[3%] md:h-[94%]"
           />
           <Image
-            src="/samples/lebaran.webp"
+            src={samplePath("lebaran")}
             alt=""
             width={480}
             height={1440}
-            unoptimized
+            sizes="(min-width: 48rem) 214px, 134px"
             className="absolute top-[12%] right-[-4%] h-full w-auto rotate-10 md:top-[22%] md:right-[2%] md:h-[94%]"
           />
           <Drawing

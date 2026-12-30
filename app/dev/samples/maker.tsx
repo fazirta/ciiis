@@ -18,6 +18,7 @@ import { THEMES, DUO_THEMES, type ThemeId } from "@/lib/themes";
 import { C, T } from "@/lib/art/base";
 import { LOGO_BOX, iconArt, logoArt } from "@/lib/art/logo";
 import { sceneWidth } from "@/lib/art/people";
+import { sampleWidths } from "@/lib/samples";
 
 const GUEST_THEMES = ["bukber", "keluarga", "kantor", "konser", "nongkrong", "lebaran"] as const;
 const guestStrip = (theme: ThemeId) => {
@@ -105,6 +106,13 @@ async function shareCard() {
   return el;
 }
 
+function shrink(source: HTMLCanvasElement, width: number) {
+  const [el, ctx] = canvas(width, Math.round((source.height * width) / source.width));
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(source, 0, 0, el.width, el.height);
+  return el;
+}
+
 const dataUrl = async (el: HTMLCanvasElement, type: string, quality?: number) => {
   const blob = await toBlob(el, type, quality);
   return new Promise<string>((resolve) => {
@@ -124,9 +132,15 @@ export function SampleMaker() {
       "app/opengraph-image.jpg": async () => dataUrl(await shareCard(), "image/jpeg", 0.9),
       "public/samples/duo.webp": async () => dataUrl(await duoStrip("kangen", 2.4), "image/webp", 0.86),
     };
-    for (const f of FRAME_LIST)
-      jobs[`public/samples/${f.id}.webp`] = async () =>
-        dataUrl(await strip(f, f.id === "ktp" ? 1.6 : 2.4), "image/webp", QUALITY[f.id] ?? 0.86);
+    for (const f of FRAME_LIST) {
+      const full = () => strip(f, f.id === "ktp" ? 1.6 : 2.4);
+      const widths = sampleWidths(f.id);
+      for (const width of widths) {
+        const quality = QUALITY[f.id] ?? (width === widths.at(-1) ? 0.86 : 0.8);
+        jobs[`public/samples/${width}/${f.id}.webp`] = async () =>
+          dataUrl(shrink(await full(), width), "image/webp", quality);
+      }
+    }
     GUEST_THEMES.forEach((themeId, i) => {
       jobs[`public/samples/guest-${i + 1}.webp`] = async () =>
         dataUrl(await guestStrip(themeId), "image/webp", 0.82);

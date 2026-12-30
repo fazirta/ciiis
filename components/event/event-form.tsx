@@ -7,7 +7,7 @@ import { TextField, ColorPicker } from "@/components/ui/fields";
 import { notify } from "@/components/ui/toaster";
 import { Button } from "@/components/ui/button";
 import { EVENT_FRAMES, textsFromEvent, eventColor, type EventDraft } from "@/lib/event";
-import { sampleSize } from "@/lib/samples";
+import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 import { DATE_TOKEN, FRAMES, initialTexts, longDate, type Field, type FrameId } from "@/lib/frames";
 import { errorMessage } from "@/lib/request";
 import { SampleStrip } from "./sample-strip";
@@ -117,11 +117,11 @@ export function EventForm({
                   className="group grid shrink-0 snap-start content-start justify-items-center gap-1.5 rounded-sm text-sm font-semibold text-charcoal aria-pressed:font-extrabold aria-pressed:text-ink"
                 >
                   <Image
-                    src={`/samples/${id}.webp`}
+                    src={samplePath(id)}
                     alt=""
                     width={size.w}
                     height={size.h}
-                    unoptimized
+                    sizes={sampleSizes(id, 120, 136)}
                     className="h-30 w-auto max-w-none outline-3 outline-offset-3 outline-transparent transition-[outline-color] group-hover:outline-silver group-aria-pressed:outline-ink md:h-34"
                   />
                   {FRAMES[id].name}

@@ -8,6 +8,7 @@ import { Header } from "@/components/site/header";
 import { Faq } from "@/components/site/faq";
 import { LinkButton } from "@/components/ui/button";
 import { EVENT_DAYS, MAX_STRIPS, type EventInfo, type EventStrip } from "@/lib/event";
+import { samplePath } from "@/lib/samples";
 import { SITE_URL } from "@/lib/site";
 import { HEADLINES, tableCard, CARD_SIZE } from "@/lib/art/cards";
 import { PENJOR_BOX, penjor } from "@/lib/art/janur";
@@ -161,11 +162,11 @@ export default function Page() {
             <li>
               <div className="relative aspect-4/3 overflow-hidden bg-ivory md:aspect-square">
                 <Image
-                  src="/samples/hajatan.webp"
+                  src={samplePath("hajatan")}
                   alt=""
                   width={480}
                   height={1440}
-                  unoptimized
+                  sizes="(min-width: 48rem) 14vw, 44vw"
                   className="absolute top-[34%] left-1/2 h-auto w-[44%] -translate-x-1/2 rotate-3 shadow-[0_10px_24px_rgb(20_20_20/.2)]"
                 />
                 <p className="absolute top-[8%] left-1/2 w-[72%] -translate-x-1/2 rounded-md border-2 border-ink bg-white px-4 py-3 text-lg font-semibold">

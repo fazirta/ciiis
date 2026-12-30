@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FRAME_LIST } from "@/lib/frames";
-import { sampleSize } from "@/lib/samples";
+import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 
 const PEG_COLORS = ["#DB1514", "#0090FF", "#FFC414", "#141414"];
 
@@ -25,11 +25,11 @@ export function Clothesline() {
                     style={{ background: PEG_COLORS[i % 4] }}
                   />
                   <Image
-                    src={`/samples/${f.id}.webp`}
+                    src={samplePath(f.id)}
                     alt={`Contoh frame ${f.name}`}
                     width={w}
                     height={h}
-                    unoptimized
+                    sizes={sampleSizes(f.id, 312, 440)}
                     className="h-78 w-auto shadow-[0_6px_14px_rgb(20_20_20/.16)] md:h-110"
                   />
                 </span>

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { TryFrame } from "@/components/frame/try-frame";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
-import { sampleSize } from "@/lib/samples";
+import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 import { findFrame, FRAME_LIST } from "@/lib/frames";
 import { THEMES } from "@/lib/themes";
 
@@ -81,11 +81,11 @@ async function Content({ params }: Pick<PageProps<"/frame/[id]">, "params">) {
             <li key={x.id} className="shrink-0">
               <Link href={`/frame/${x.id}`} className="group block rounded-sm">
                 <Image
-                  src={`/samples/${x.id}.webp`}
+                  src={samplePath(x.id)}
                   alt={`Contoh frame ${x.name}`}
                   width={480}
                   height={1440}
-                  unoptimized
+                  sizes={sampleSizes(x.id, 320, 420)}
                   className="h-80 w-auto transition-[rotate] duration-300 ease-bounce group-hover:-rotate-2 md:h-105"
                 />
                 <span className="mt-3 block font-heading text-lg font-extrabold group-hover:underline">

@@ -6,6 +6,7 @@ import { Header } from "@/components/site/header";
 import { CopyMessage } from "@/components/site/copy-message";
 import { Faq } from "@/components/site/faq";
 import { LinkButton } from "@/components/ui/button";
+import { samplePath } from "@/lib/samples";
 
 export const metadata: Metadata = {
   title: "Photobox online yang bisa dicetak",
@@ -90,11 +91,11 @@ export default function Page() {
                   {[0, 1].map((i) => (
                     <Image
                       key={i}
-                      src="/samples/spanduk.webp"
+                      src={samplePath("spanduk")}
                       alt={i ? "" : "Contoh lembar 4R berisi dua strip spanduk pecel lele"}
                       width={480}
                       height={1440}
-                      unoptimized
+                      sizes="180px"
                       className="h-auto w-1/2"
                     />
                   ))}

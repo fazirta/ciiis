@@ -8,7 +8,7 @@ import { GalleryPicker } from "@/components/camera/gallery-picker";
 import { FrameField } from "@/components/frame/frame-field";
 import { ColorPicker } from "@/components/ui/fields";
 import { Button } from "@/components/ui/button";
-import { sampleSize } from "@/lib/samples";
+import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 import { FRAMES, initialTexts, longDate, type FrameId } from "@/lib/frames";
 import { cn } from "@/lib/cn";
 import { sampleContent } from "@/lib/render/sample-photos";
@@ -58,12 +58,12 @@ export function TryFrame({ id }: { id: FrameId }) {
             />
           ) : (
             <Image
-              src={`/samples/${id}.webp`}
+              src={samplePath(id)}
               alt={`Contoh strip dengan frame ${f.name}`}
               width={w}
               height={h}
               priority
-              unoptimized
+              sizes={w > h ? "(min-width: 48rem) 560px, 86vw" : sampleSizes(id, 500, 760)}
               className={className}
             />
           )}
