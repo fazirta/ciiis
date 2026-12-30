@@ -66,6 +66,7 @@ export function TryFrame({
 
   const gallery = useGallery({
     max: f.count,
+    onOpen: () => router.prefetch("/foto/hasil?new"),
     onPick: (photos) => {
       start(photos);
       track("photos_finished", { mode: "booth", theme: f.theme ?? "free", gallery: true });

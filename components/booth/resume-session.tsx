@@ -48,6 +48,7 @@ export function FromGallery() {
       max={MAX_SHOTS}
       variant="outline"
       size="large"
+      onOpen={() => router.prefetch("/foto/hasil?new")}
       onPick={(photos) => {
         const s = useSession.getState();
         s.startNew({ photos, theme: null, frame: "polos" });

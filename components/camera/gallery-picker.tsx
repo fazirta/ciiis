@@ -11,6 +11,7 @@ import { GallerySheet, type GalleryProgress } from "./gallery-sheet";
 
 type Options = {
   max: number;
+  onOpen?: () => void;
   onPick: (photos: Photo[]) => void;
   scene?: (i: number) => Photo["scene"];
 };
@@ -19,7 +20,7 @@ const LATE_CANCEL = 5000;
 const TIME_TO_PAINT = 40;
 const closed = (p: GalleryProgress) => ({ ...p, open: false });
 
-export function useGallery({ max, onPick, scene }: Options) {
+export function useGallery({ max, onOpen, onPick, scene }: Options) {
   const input = useRef<HTMLInputElement>(null);
   const request = useRef({ at: 0, stopped: false });
   const [progress, setProgress] = useState<GalleryProgress>({ open: false, photos: [], total: 0 });
@@ -46,6 +47,7 @@ export function useGallery({ max, onPick, scene }: Options) {
   }, []);
 
   const open = () => {
+    onOpen?.();
     request.current = { at: Date.now(), stopped: false };
     setProgress({ open: true, photos: [], total: 0 });
     input.current?.click();
@@ -106,13 +108,14 @@ export function useGallery({ max, onPick, scene }: Options) {
 
 export function GalleryPicker({
   max,
+  onOpen,
   onPick,
   scene,
   children,
   className,
   ...style
 }: ButtonStyle & Options & { children: ReactNode; className?: string }) {
-  const gallery = useGallery({ max, onPick, scene });
+  const gallery = useGallery({ max, onOpen, onPick, scene });
   return (
     <>
       <button type="button" onClick={gallery.open} className={buttonClass(style, className)}>

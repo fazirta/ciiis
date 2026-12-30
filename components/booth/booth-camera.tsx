@@ -23,6 +23,7 @@ export function BoothCamera() {
   const requested = query.get("theme") ?? query.get("frame");
   const done = useRef<string | null>(null);
 
+  useEffect(() => router.prefetch("/foto/hasil?new"), [router]);
   useEffect(() => {
     const s = useSession.getState();
     if (!requested) {
