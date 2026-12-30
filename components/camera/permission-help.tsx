@@ -1,7 +1,6 @@
 "use client";
 
 import { Copy, ExternalLink } from "lucide-react";
-import type { ReactNode } from "react";
 import { notify } from "@/components/ui/toaster";
 import { buttonClass, Button } from "@/components/ui/button";
 import { inAppBrowser, currentOs, browserLink } from "@/lib/browser";
@@ -37,12 +36,12 @@ export function PermissionHelp({
   status,
   onStart,
   note,
-  gallery,
+  onGallery,
 }: {
   status: Exclude<CameraStatus, "on">;
   onStart: () => void;
   note: string;
-  gallery: ReactNode;
+  onGallery: () => void;
 }) {
   const app = inAppBrowser();
   const os = currentOs();
@@ -90,11 +89,15 @@ export function PermissionHelp({
       {status === "requesting" ? null : (
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">
           {status === "http" ? null : (
-            <Button variant="light" size="large" onClick={onStart}>
-              {status === "idle" ? "Nyalakan kamera" : "Coba lagi"}
-            </Button>
+            <>
+              <Button variant="light" size="large" onClick={onStart}>
+                {status === "idle" ? "Nyalakan kamera" : "Coba lagi"}
+              </Button>
+              <Button variant="outline" size="large" onClick={onGallery}>
+                Pakai foto dari galeri
+              </Button>
+            </>
           )}
-          {gallery}
         </div>
       )}
     </CameraIntro>

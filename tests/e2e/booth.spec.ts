@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { fromGallery, fromCamera, SAVE_BUTTON, jpegSize, download } from "./helpers";
+import { fromGallery, fromCamera, SAMPLES, SAVE_BUTTON, jpegSize, download } from "./helpers";
 
 test("take four photos and save the strip", async ({ page }) => {
   await page.goto("/foto");
@@ -30,6 +30,62 @@ test("take four photos and save the strip", async ({ page }) => {
   await expect(page.getByText("Belum ada foto")).toBeVisible();
   await page.goto("/foto", { waitUntil: "networkidle" });
   await expect(page.getByText("Foto terakhir kamu masih ada")).toHaveCount(0);
+});
+
+test("waiting for the gallery is visible and can be cancelled", async ({ page }) => {
+  await page.goto("/foto");
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /Wisuda/ })
+    .click();
+  const waiting = page.getByRole("dialog", { name: "Nunggu foto dari galeri" });
+  const openGallery = async () => {
+    const chooser = page.waitForEvent("filechooser");
+    await page.getByRole("button", { name: "Pakai foto dari galeri" }).click();
+    await expect(waiting).toBeVisible();
+    return chooser;
+  };
+
+  const cancelled = await openGallery();
+  await cancelled.element().dispatchEvent("cancel");
+  await expect(waiting).toBeHidden();
+
+  await openGallery();
+  await page.goBack();
+  await page.waitForURL(/\/foto$/);
+  await page.goForward();
+
+  const ignored = await openGallery();
+  await waiting.getByRole("button", { name: "Tutup" }).click();
+  await expect(waiting).toBeHidden();
+  await ignored.setFiles(SAMPLES);
+
+  const chooser = await openGallery();
+  await chooser.setFiles(SAMPLES.slice(0, 3));
+  await expect(page.getByText("Kurang 1 foto lagi")).toBeVisible();
+  await expect(page).toHaveURL(/kamera/);
+});
+
+test("gallery photos stay on screen until the editor opens", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.goto("/foto");
+  await page.route(/\/foto\/hasil/, async (route) => {
+    await held;
+    await route.continue();
+  });
+
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Pilih dari galeri" }).click();
+  await (await chooser).setFiles(SAMPLES);
+  const progress = page.getByRole("dialog", { name: "Lagi nyiapin foto kamu" });
+  await expect(progress.getByRole("img")).toHaveCount(4);
+  await expect(progress).toContainText("Lagi buka hasilnya");
+
+  release();
+  await page.waitForURL(/hasil/);
+  await expect(page.getByRole("button", { name: "Simpan" })).toBeVisible();
+  await expect(progress).toBeHidden();
 });
 
 test("edit a strip made from gallery photos", async ({ page }) => {

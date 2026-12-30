@@ -198,6 +198,14 @@
     translate: 300% 0;
   }
 }
+@keyframes hop {
+  30% {
+    translate: 0 -14%;
+  }
+  60% {
+    translate: 0 0;
+  }
+}
 @keyframes pop {
   from {
     scale: 1.5;

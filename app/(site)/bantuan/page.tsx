@@ -108,7 +108,8 @@ const TOPICS: { id: string; title: string; items: Question[] }[] = [
         answer: (
           <p>
             Bisa. Klik Pilih dari galeri di <Link href="/foto">halaman foto</Link>. Frame, filter, dan
-            stikernya sama aja.
+            stikernya sama aja. Foto yang masih di iCloud atau Google Foto munculnya agak lama karena harus
+            di-download dulu.
           </p>
         ),
       },

@@ -9,6 +9,7 @@ import { buttonClass } from "./button";
 type Props = {
   open: boolean;
   onClose: () => void;
+  disablePointerDismissal?: boolean;
   title: string;
   description?: ReactNode;
   children: ReactNode;
@@ -16,9 +17,22 @@ type Props = {
   className?: string;
 };
 
-export function Sheet({ open, onClose, title, description, children, width = "narrow", className }: Props) {
+export function Sheet({
+  open,
+  onClose,
+  disablePointerDismissal,
+  title,
+  description,
+  children,
+  width = "narrow",
+  className,
+}: Props) {
   return (
-    <Dialog.Root open={open} onOpenChange={(b) => !b && onClose()}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(b) => !b && onClose()}
+      disablePointerDismissal={disablePointerDismissal}
+    >
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-40 bg-ink/55 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Dialog.Popup

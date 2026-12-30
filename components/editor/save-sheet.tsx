@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useBlobUrl } from "@/components/use-blob-url";
 import { ChoiceGroup } from "@/components/ui/fields";
 import { notify } from "@/components/ui/toaster";
+import { LoadingBar } from "@/components/ui/loading-bar";
 import { Sheet } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -170,17 +171,7 @@ export function SaveSheet({ design, onClose }: { design: Design; onClose: () => 
           </div>
         ) : !files ? (
           <div className="grid w-52 justify-items-center gap-3 text-center text-[15px] font-semibold">
-            <span className="h-2 w-full overflow-hidden rounded-full bg-silver">
-              <span
-                className={cn(
-                  "block h-full rounded-full bg-ink",
-                  format === "video"
-                    ? "transition-[width] duration-200"
-                    : "w-1/3 animate-[slide_1s_infinite]",
-                )}
-                style={format === "video" ? { width: `${Math.max(6, progress * 100)}%` } : undefined}
-              />
-            </span>
+            <LoadingBar value={format === "video" ? progress : undefined} className="w-full" />
             {format === "video" ? "Lagi bikin video, tunggu sebentar" : "Sebentar, lagi diproses"}
           </div>
         ) : files.length > 1 ? (

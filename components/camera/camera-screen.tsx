@@ -16,7 +16,7 @@ import type { Slot } from "@/lib/frames";
 import { speak, wakeAudio, beep, shutter, stopSpeaking } from "@/lib/sound";
 import { track, type Mode } from "@/lib/track";
 import { wait } from "@/lib/wait";
-import { GalleryPicker } from "./gallery-picker";
+import { useGallery } from "./gallery-picker";
 import { CameraSettings } from "./camera-settings";
 import { PermissionHelp } from "./permission-help";
 import { recordClip } from "./record-clip";
@@ -186,17 +186,11 @@ export function CameraScreen(p: Props) {
   const radius = viewArea.r
     ? `${(viewArea.r / viewArea.w) * 100}% / ${(viewArea.r / viewArea.h) * 100}%`
     : undefined;
-  const gallery = (size: "large" | "small") => (
-    <GalleryPicker
-      max={selected !== null ? 1 : emptySlots.length || 1}
-      scene={(n) => p.scene?.(selected ?? emptySlots[n] ?? 0) ?? null}
-      onPick={fromGallery}
-      variant="outline"
-      size={size}
-    >
-      Pakai foto dari galeri
-    </GalleryPicker>
-  );
+  const gallery = useGallery({
+    max: selected !== null ? 1 : emptySlots.length || 1,
+    scene: (n) => p.scene?.(selected ?? emptySlots[n] ?? 0) ?? null,
+    onPick: fromGallery,
+  });
 
   return (
     <main
@@ -309,7 +303,7 @@ export function CameraScreen(p: Props) {
                 void start();
               }}
               note={p.note}
-              gallery={status === "http" ? null : gallery("large")}
+              onGallery={gallery.open}
             />
           ) : null}
           <div
@@ -450,11 +444,9 @@ export function CameraScreen(p: Props) {
             })}
           </ol>
           <div className="mx-auto flex w-full max-w-90 items-center justify-between wide:max-w-46 wide:flex-wrap wide:justify-center wide:gap-x-8 wide:gap-y-3">
-            <GalleryPicker
-              plain
-              max={selected !== null ? 1 : emptySlots.length || 1}
-              scene={(n) => p.scene?.(selected ?? emptySlots[n] ?? 0) ?? null}
-              onPick={fromGallery}
+            <button
+              type="button"
+              onClick={gallery.open}
               className={cn(
                 "grid w-16 justify-items-center gap-1 rounded-md py-1 text-sm font-bold wide:order-2 [&_svg]:size-6.5",
                 phase !== "ready" && "invisible",
@@ -462,7 +454,7 @@ export function CameraScreen(p: Props) {
             >
               <ImagePlus />
               Galeri
-            </GalleryPicker>
+            </button>
             <ShutterButton
               expression={phase === "frozen" ? "snap" : phase === "countdown" ? "countdown" : "ready"}
               remaining={phase === "countdown" ? (count - 1) / settings.countdown : 1}
@@ -511,6 +503,7 @@ export function CameraScreen(p: Props) {
         onTorchChange={(b) => void camera.switchTorch(b)}
         sceneToggle={p.sceneToggle}
       />
+      {gallery.view}
     </main>
   );
 }

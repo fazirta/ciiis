@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CanvasThumb } from "@/components/editor/canvas-thumb";
-import { GalleryPicker } from "@/components/camera/gallery-picker";
+import { useGallery } from "@/components/camera/gallery-picker";
 import { FrameField } from "@/components/frame/frame-field";
 import { ColorPicker } from "@/components/ui/fields";
 import { Button } from "@/components/ui/button";
@@ -63,6 +63,15 @@ export function TryFrame({
     useSession.getState().startNew({ frame: id, theme: f.theme, photos, ...patch });
     track("theme_picked", { theme: f.theme ?? "free", frame: id, picked: "frame" });
   };
+
+  const gallery = useGallery({
+    max: f.count,
+    onPick: (photos) => {
+      start(photos);
+      track("photos_finished", { mode: "booth", theme: f.theme ?? "free", gallery: true });
+      router.push("/foto/hasil?new");
+    },
+  });
 
   const applyExample = (example: Record<string, string>) => {
     track("text_idea_used", { frame: id });
@@ -134,20 +143,12 @@ export function TryFrame({
               Pakai di foto terakhir
             </Button>
           ) : (
-            <GalleryPicker
-              max={f.count}
-              variant="outline"
-              size="large"
-              onPick={(photos) => {
-                start(photos);
-                track("photos_finished", { mode: "booth", theme: f.theme ?? "free", gallery: true });
-                router.push("/foto/hasil?new");
-              }}
-            >
+            <Button variant="outline" size="large" onClick={gallery.open}>
               Pilih dari galeri
-            </GalleryPicker>
+            </Button>
           )}
         </div>
+        {gallery.view}
         <div className="mt-10 grid gap-4 border-t-2 border-ink pt-7 sm:grid-cols-2">
           <h2 className="text-2xl sm:col-span-2">Ganti tulisan</h2>
           {f.fields.map((x) => (
