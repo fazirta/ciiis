@@ -2,7 +2,7 @@
 
 import { ImagePlus, RefreshCw, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PhotoThumb } from "@/components/photo-thumb";
 import { Drawing } from "@/components/drawing";
 import { notify } from "@/components/ui/toaster";
@@ -155,6 +155,14 @@ export function CameraScreen(p: Props) {
   };
 
   const ownRatio = viewArea.w / viewArea.h;
+  const thumbRatios = Array.from({ length: p.count }, (_, i) => {
+    const area = p.viewArea(i);
+    return Math.max(1, area.w / area.h);
+  });
+  const thumbLimits = {
+    "--column": `calc((100svh - 316px) / ${p.count} * ${Math.min(...thumbRatios)})`,
+    "--grid": `calc((100svh - 300px) * ${Math.min(...thumbRatios)})`,
+  } as CSSProperties;
   const radius = viewArea.r
     ? `${(viewArea.r / viewArea.w) * 100}% / ${(viewArea.r / viewArea.h) * 100}%`
     : undefined;
@@ -372,10 +380,12 @@ export function CameraScreen(p: Props) {
 
       {status === "on" ? (
         <div className="flex shrink-0 flex-col gap-4 px-4 pt-4 wide:row-start-2 wide:min-h-0 wide:justify-center wide:px-0 wide:pt-0 wide:pb-3 short:wide:gap-3">
-          <ol className="mx-auto flex w-full max-w-90 gap-1.5 wide:grid wide:max-w-46 wide:grid-cols-1 short:wide:max-w-32 short:wide:grid-cols-2">
-            {Array.from({ length: p.count }, (_, i) => {
+          <ol
+            style={thumbLimits}
+            className="mx-auto flex w-full max-w-90 gap-1.5 wide:grid wide:max-w-[min(11.5rem,var(--column))] wide:grid-cols-1 short:wide:max-w-[min(8rem,var(--grid))] short:wide:grid-cols-2"
+          >
+            {thumbRatios.map((aspectRatio, i) => {
               const photo = p.photos[i];
-              const area = p.viewArea(i);
               return (
                 <li key={i} className="min-w-0 flex-1">
                   <button
@@ -388,7 +398,7 @@ export function CameraScreen(p: Props) {
                       "relative mx-auto block w-full max-w-full overflow-hidden bg-current/15 outline-offset-2",
                       i === index && "outline-3 outline-yellow",
                     )}
-                    style={{ aspectRatio: Math.max(1, area.w / area.h) }}
+                    style={{ aspectRatio }}
                   >
                     {photo ? (
                       <span className="block size-full animate-[pop_.35s_var(--ease-bounce)]">

@@ -58,6 +58,15 @@ test("edit a strip made from gallery photos", async ({ page }) => {
   await expect(sticker).toHaveCount(1);
 });
 
+test("every camera button fits on a small laptop", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have their own layout");
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto("/foto/kamera?frame=pasfoto");
+  await page.getByRole("button", { name: "Nyalakan kamera" }).click();
+  for (const name of ["Jepret", "Galeri", "Putar", "Pengaturan kamera"])
+    await expect(page.getByRole("button", { name, exact: true }).first()).toBeInViewport({ ratio: 1 });
+});
+
 test("falls back to the gallery when the camera is blocked", async ({ browser }) => {
   const context = await browser.newContext({ permissions: [] });
   const page = await context.newPage();
