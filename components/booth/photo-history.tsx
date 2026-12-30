@@ -130,9 +130,8 @@ export function PhotoHistory() {
                 <Button
                   size="small"
                   className="bg-red hover:bg-red-dark"
-                  onClick={() => {
-                    void clearHistory();
-                    void forgetSession();
+                  onClick={async () => {
+                    await Promise.all([clearHistory(), forgetSession()]);
                     setItems([]);
                   }}
                 >
