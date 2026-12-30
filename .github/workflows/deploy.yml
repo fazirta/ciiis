@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  SITE_URL: https://ciiis.vercel.app
+  SITE_URL: https://ciiis.id
 
 jobs:
   production:

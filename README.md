@@ -2,7 +2,7 @@
 
 A photobooth that runs in your phone's browser. It's free and there's no sign-up.
 
-Live at [ciiis.vercel.app](https://ciiis.vercel.app). The site itself is in Indonesian.
+Live at [ciiis.id](https://ciiis.id). The site itself is in Indonesian.
 
 ![Photo strips made with Ciiis](app/opengraph-image.jpg)
 
@@ -56,7 +56,7 @@ Sebelahan and Hajatan need a private R2 bucket with this CORS policy:
 ```json
 [
   {
-    "AllowedOrigins": ["https://ciiis.vercel.app"],
+    "AllowedOrigins": ["https://ciiis.id"],
     "AllowedMethods": ["GET", "PUT"],
     "AllowedHeaders": ["content-type", "cache-control"],
     "MaxAgeSeconds": 3600
