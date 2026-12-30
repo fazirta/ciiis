@@ -108,3 +108,12 @@ test("falls back to the gallery when the camera is blocked", async ({ browser })
   await expect(page.getByText("Pakai foto dari galeri")).toBeVisible();
   await context.close();
 });
+
+test("a text idea lands on the strip", async ({ page }) => {
+  await page.goto("/frame/ultah");
+  const idea = page.getByRole("button", { name: /^BAPAK/ });
+  await idea.click();
+  await expect(idea).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Yang ulang tahun")).toHaveValue("BAPAK");
+  await expect(page.locator("main canvas")).toBeInViewport();
+});

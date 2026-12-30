@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { TryFrame } from "@/components/frame/try-frame";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { frameNote } from "@/lib/frame-notes";
 import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 import { findFrame, FRAME_LIST } from "@/lib/frames";
 import { THEMES } from "@/lib/themes";
@@ -38,6 +39,7 @@ async function Content({ params }: Pick<PageProps<"/frame/[id]">, "params">) {
   const f = findFrame((await params).id);
   if (!f) notFound();
   const theme = THEMES[f.theme];
+  const note = frameNote(f.id);
   const index = FRAME_LIST.findIndex((x) => x.id === f.id);
   const others = Array.from({ length: 7 }, (_, i) => FRAME_LIST[(index + i + 1) % FRAME_LIST.length]).filter(
     (x) => sampleSize(x.id).w === 480,
@@ -47,9 +49,19 @@ async function Content({ params }: Pick<PageProps<"/frame/[id]">, "params">) {
   return (
     <main>
       <div className="mx-auto md:grid md:max-w-none md:grid-cols-[1fr_1.1fr] md:gap-[5vw] md:pr-[5vw]">
-        <TryFrame id={f.id} />
+        <TryFrame id={f.id} alt={note.alt} examples={note.examples} />
         <div className="px-5 pt-12 pb-18 md:col-start-2 md:max-w-150 md:px-0 md:pb-28">
-          <h2 className="text-2xl">Arahan posenya</h2>
+          <h2 className="text-2xl">Tentang frame ini</h2>
+          <p className="mt-3 text-lg leading-snug text-charcoal">{note.about}</p>
+          {note.guide ? (
+            <Link
+              href={note.guide.href}
+              className="mt-3 inline-block text-lg font-bold underline underline-offset-4"
+            >
+              {note.guide.name}
+            </Link>
+          ) : null}
+          <h2 className="mt-12 text-2xl">Arahan posenya</h2>
           <ol className="mt-3 border-t-2 border-ink">
             {theme.scenes.slice(0, Math.max(3, f.count)).map((scene) => (
               <li key={scene.prompt} className="border-b-2 border-gray py-3 font-heading text-xl font-bold">
@@ -82,7 +94,7 @@ async function Content({ params }: Pick<PageProps<"/frame/[id]">, "params">) {
               <Link href={`/frame/${x.id}`} className="group block rounded-sm">
                 <Image
                   src={samplePath(x.id)}
-                  alt={`Contoh frame ${x.name}`}
+                  alt={frameNote(x.id).alt}
                   width={480}
                   height={1440}
                   sizes={sampleSizes(x.id, 320, 420)}

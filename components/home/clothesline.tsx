@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FRAME_LIST } from "@/lib/frames";
+import { frameNote } from "@/lib/frame-notes";
 import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 
 const PEG_COLORS = ["#DB1514", "#0090FF", "#FFC414", "#141414"];
@@ -26,7 +27,7 @@ export function Clothesline() {
                   />
                   <Image
                     src={samplePath(f.id)}
-                    alt={`Contoh frame ${f.name}`}
+                    alt={frameNote(f.id).alt}
                     width={w}
                     height={h}
                     sizes={sampleSizes(f.id, 312, 440)}

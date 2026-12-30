@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CanvasThumb } from "@/components/editor/canvas-thumb";
 import { GalleryPicker } from "@/components/camera/gallery-picker";
 import { FrameField } from "@/components/frame/frame-field";
@@ -23,13 +23,22 @@ const useToday = () =>
     () => "",
   );
 
-export function TryFrame({ id }: { id: FrameId }) {
+export function TryFrame({
+  id,
+  alt,
+  examples,
+}: {
+  id: FrameId;
+  alt: string;
+  examples: readonly Record<string, string>[];
+}) {
   const f = FRAMES[id];
   const router = useRouter();
   const [color, setColor] = useState(f.colors[0].id);
   const [texts, setTexts] = useState<Record<string, string>>({});
   const initial = initialTexts(f, useToday());
   const hasPhotos = useSession((s) => s.design.photos.length > 0);
+  const preview = useRef<HTMLDivElement>(null);
   useEffect(() => void useSession.getState().restore(), []);
 
   const { w, h } = sampleSize(id);
@@ -37,7 +46,9 @@ export function TryFrame({ id }: { id: FrameId }) {
   const patch = { color: { [id]: color }, texts: { [id]: texts } };
   const className = cn(
     "relative drop-shadow-[0_18px_30px_rgb(0_0_0/.3)]",
-    w > h ? "h-auto w-[min(86vw,560px)]" : "h-[min(58svh,560px)] w-auto md:h-[min(76svh,760px)]",
+    w > h
+      ? "h-auto w-[min(86vw,560px)] rounded-[3%_/_4.7%]"
+      : "h-[min(58svh,560px)] w-auto md:h-[min(76svh,760px)]",
   );
 
   const create = () => {
@@ -46,9 +57,20 @@ export function TryFrame({ id }: { id: FrameId }) {
     return composeStrip(sampleContent(f.draw(selectedColor, text, { watermark: true }), f), w > h ? 2.4 : 3);
   };
 
+  const applyExample = (example: Record<string, string>) => {
+    setTexts(example);
+    preview.current?.scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  };
+
   return (
     <>
-      <div className="relative grid place-items-center overflow-hidden bg-backdrop px-5 py-10 md:sticky md:top-0 md:row-span-2 md:h-svh md:py-0">
+      <div
+        ref={preview}
+        className="relative grid place-items-center overflow-hidden bg-backdrop px-5 py-10 md:sticky md:top-0 md:row-span-2 md:h-svh md:py-0"
+      >
         <div className="-rotate-2">
           {modified ? (
             <CanvasThumb
@@ -59,10 +81,11 @@ export function TryFrame({ id }: { id: FrameId }) {
           ) : (
             <Image
               src={samplePath(id)}
-              alt={`Contoh strip dengan frame ${f.name}`}
+              alt={alt}
               width={w}
               height={h}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes={w > h ? "(min-width: 48rem) 560px, 86vw" : sampleSizes(id, 500, 760)}
               className={className}
             />
@@ -127,6 +150,28 @@ export function TryFrame({ id }: { id: FrameId }) {
             />
           ))}
         </div>
+        <h3 className="mt-9 text-xl">Bingung mau nulis apa?</h3>
+        <p className="mt-1.5 text-charcoal">Klik salah satu, nanti langsung kepasang di contohnya.</p>
+        <ul className="-mx-5 mt-4 flex snap-x scroll-px-5 [scrollbar-width:none] gap-2.5 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-3 md:px-0">
+          {examples.map((example) => (
+            <li key={Object.values(example).join()} className="flex w-[62vw] shrink-0 snap-start md:w-auto">
+              <button
+                type="button"
+                aria-pressed={texts === example}
+                onClick={() => applyExample(example)}
+                className="flex flex-1 flex-col rounded-md border-2 border-silver px-4 py-3.5 text-left text-[15px] leading-snug transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-yellow"
+              >
+                {f.fields.map((x) =>
+                  example[x.id] ? (
+                    <span key={x.id} className="py-0.5 first:font-bold">
+                      {example[x.id]}
+                    </span>
+                  ) : null,
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );
