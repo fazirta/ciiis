@@ -71,4 +71,4 @@ To take down an event, delete its `events/<id>/` folder from the bucket. The ID 
 
 ## License
 
-No license. You're welcome to read the code, but please ask before using it somewhere else.
+Ciiis is licensed under the [AGPL-3.0](LICENSE). You can use and change the code, but if you put a modified version online, you have to share its source with the people using it.
