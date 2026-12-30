@@ -6,9 +6,11 @@ export const LOGO_BOX = "0 -60 334 160";
 
 export const logoArt = (expression = "") =>
   `<path d="M77 25.2A36.5 36.5 0 1 0 77 74.8" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round"/>${letterI(118, 5, 0, expression)}${letterI(165, -15, 0, expression)}${letterI(214, 9, 9, expression)}<path transform="translate(251 0)" d="M65 24C60 16.5 52.5 13.5 44 13.5H36.5A18.25 18.25 0 0 0 36.5 50H47A18.25 18.25 0 0 1 47 86.5H39C29.5 86.5 21 83 15.5 75.5" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`;
+const DOMAIN_ART = `<circle cx="355" cy="85" r="15" fill="currentColor"/>${letterI(399, 5)}<path d="M504.5 50A36.5 36.5 0 1 1 431.5 50A36.5 36.5 0 1 1 504.5 50ZM504.5 -40V86.5" transform="translate(12 0)" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round"/>`;
+const ADDRESS_WIDTH = 530;
 export function smallLogo(x: number, y: number, h: number, color: string) {
   const k = h / 160;
-  return `<g transform="translate(${round(x - 167 * k)} ${y}) scale(${round(k * 100) / 100}) translate(0 60)" color="${color}">${logoArt()}</g>`;
+  return `<g transform="translate(${round(x - (ADDRESS_WIDTH / 2) * k)} ${y}) scale(${Math.round(k * 10000) / 10000}) translate(0 60)" color="${color}">${logoArt()}${DOMAIN_ART}</g>`;
 }
 export const iconArt = (expression = true) =>
   `<rect width="50" height="100" fill="${C.red}"/><rect x="50" width="50" height="100" fill="${C.blue}"/><g transform="translate(-34.5 39) scale(.51)" color="#fff">${letterI(118, 30, -7, expression ? C.ink : "")}${letterI(165, 6, 0, expression ? C.ink : "")}${letterI(212, 30, 7, expression ? C.ink : "")}</g>`;
