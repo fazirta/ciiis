@@ -76,7 +76,10 @@ export function Hero() {
 
   return (
     <div className="relative mt-7 flex flex-1 flex-col justify-end pt-1 md:absolute md:inset-0 md:mt-0">
-      <span aria-hidden className="absolute inset-y-0 right-0 w-1/2 bg-opposite md:w-[43%]" />
+      <span
+        aria-hidden
+        className="absolute inset-y-0 right-0 w-1/2 bg-opposite lg:w-[40%] xl:w-[43%] md:max-lg:landscape:w-[34%]"
+      />
       <ol aria-hidden className="relative mx-5 mb-8 grid grid-cols-4 gap-1.5 bg-white p-1.5 md:hidden">
         {[0, 1, 2, 3].map((i) => (
           <li key={i} className="aspect-[176/120] overflow-hidden bg-gray">
@@ -85,7 +88,7 @@ export function Hero() {
         ))}
       </ol>
 
-      <div className="relative mx-auto w-full max-w-140 md:absolute md:bottom-0 md:left-[57%] md:w-[52vw] md:max-w-[min(860px,96svh)] md:-translate-x-1/2">
+      <div className="relative mx-auto w-full max-w-140 md:absolute md:bottom-0 md:left-1/2 md:w-[54vw] md:max-w-[min(860px,96svh)] md:-translate-x-1/2 lg:left-[60%] lg:w-[46vw] xl:left-[57%] xl:w-[52vw] md:max-lg:landscape:left-[66%] md:max-lg:landscape:w-[42vw]">
         <p
           aria-live="polite"
           className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-yellow px-5 py-2 text-center font-heading text-lg leading-tight font-extrabold whitespace-nowrap text-ink md:-top-5 md:px-7 md:py-3 md:text-2xl"
@@ -106,7 +109,7 @@ export function Hero() {
           {count === 0 ? (
             <span
               aria-hidden
-              className="absolute bottom-3 left-[calc(50%+54px)] rounded-full bg-white px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-ink md:bottom-9 md:left-[calc(50%+70px)] md:px-4 md:py-2 md:text-base"
+              className="absolute bottom-3 left-[calc(50%+54px)] rounded-full bg-white px-3.5 py-1.5 text-sm font-bold whitespace-nowrap text-ink md:bottom-9 md:left-[calc(50%+70px)] md:px-4 md:py-2 md:text-base md:max-lg:hidden"
             >
               Coba pencet
             </span>
@@ -155,7 +158,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-10 z-10 hidden items-center gap-2 md:flex">
+      <div className="absolute bottom-6 left-10 z-10 hidden items-center gap-2 xl:flex">
         {finished ? (
           <LinkButton href="/foto" variant="light" size="medium">
             Sekarang giliran kamu

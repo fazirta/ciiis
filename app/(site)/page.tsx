@@ -10,6 +10,7 @@ import { Header } from "@/components/site/header";
 import { Faq } from "@/components/site/faq";
 import { LinkButton } from "@/components/ui/button";
 import { FRAME_LIST } from "@/lib/frames";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -66,23 +67,36 @@ const QUESTIONS = [
   },
 ];
 
+const WEBSITE = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Ciiis",
+  alternateName: ["Ciiis Photobooth", "ciiis.id"],
+  url: SITE_URL,
+  inLanguage: "id",
+};
+
 export default function Page() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE) }} />
       <Header tone="split" />
       <main>
         <section className="relative flex min-h-svh flex-col overflow-hidden bg-backdrop pt-18 text-white md:h-svh md:max-h-240 md:min-h-160 md:pt-22">
           <div className="relative z-10 px-5 pt-3 md:pointer-events-none md:px-10 md:pt-[4svh] md:*:pointer-events-auto">
             <h1 className="text-[15.5vw] md:text-[min(7.6vw,14.5svh)]">
+              <span className="mb-[.55em] block text-[min(5.2vw,22px)] tracking-tight md:text-[clamp(18px,1.9vw,3.4svh)]">
+                Photobooth online gratis
+              </span>
               Satu, dua,
               <br />
               tiga, ciiis!
             </h1>
             <p className="mt-4 max-w-88 text-[17px] leading-snug font-semibold text-on-backdrop md:mt-5 md:max-w-92 md:text-lg">
-              Photobooth online gratis, langsung dari browser HP. Pilih tema, ikuti arahan posenya, terus
-              simpan hasilnya. Nggak perlu daftar.
+              Langsung dari browser HP, nggak perlu daftar. Pilih tema, ikuti arahan posenya, terus simpan
+              hasilnya.
             </p>
-            <div className="mt-5 flex gap-2.5 md:mt-6">
+            <div className="mt-5 flex flex-wrap gap-2.5 md:mt-6">
               <LinkButton href="/foto" variant="light" size="large">
                 Mulai foto
               </LinkButton>
@@ -115,7 +129,13 @@ export default function Page() {
                 Dari struk belanja, spanduk pecel lele, kaleng kerupuk, sampai rapor. Tulisannya bisa kamu
                 ganti sendiri.
               </p>
-              <LinkButton href="/frame" className="mt-4">
+              <p className="mt-3 text-lg leading-snug text-charcoal [&_a]:font-bold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4">
+                Lagi nyari ide foto buat <Link href="/photobooth-bukber">bukber</Link>,{" "}
+                <Link href="/photobooth-wisuda">wisuda</Link>,{" "}
+                <Link href="/photobooth-ulang-tahun">ulang tahun</Link>, atau{" "}
+                <Link href="/photobooth-nikahan">nikahan</Link>? Ada juga.
+              </p>
+              <LinkButton href="/frame" className="mt-5">
                 Lihat semua frame
               </LinkButton>
             </div>
