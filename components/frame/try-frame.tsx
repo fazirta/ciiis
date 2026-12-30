@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CanvasThumb } from "@/components/editor/canvas-thumb";
 import { GalleryPicker } from "@/components/camera/gallery-picker";
-import { TextField, ColorPicker } from "@/components/ui/fields";
+import { FrameField } from "@/components/frame/frame-field";
+import { ColorPicker } from "@/components/ui/fields";
 import { Button } from "@/components/ui/button";
 import { sampleSize } from "@/lib/samples";
-import { DATE_TOKEN, FRAMES, initialTexts, longDate, type FrameId } from "@/lib/frames";
+import { FRAMES, initialTexts, longDate, type FrameId } from "@/lib/frames";
 import { cn } from "@/lib/cn";
 import { sampleContent } from "@/lib/render/sample-photos";
 import { composeStrip } from "@/lib/render/strip";
@@ -27,7 +28,7 @@ export function TryFrame({ id }: { id: FrameId }) {
   const router = useRouter();
   const [color, setColor] = useState(f.colors[0].id);
   const [texts, setTexts] = useState<Record<string, string>>({});
-  const today = useToday();
+  const initial = initialTexts(f, useToday());
   const hasPhotos = useSession((s) => s.design.photos.length > 0);
   useEffect(() => void useSession.getState().restore(), []);
 
@@ -118,13 +119,11 @@ export function TryFrame({ id }: { id: FrameId }) {
         <div className="mt-10 grid gap-4 border-t-2 border-ink pt-7 sm:grid-cols-2">
           <h2 className="text-2xl sm:col-span-2">Ganti tulisan</h2>
           {f.fields.map((x) => (
-            <TextField
+            <FrameField
               key={x.id}
-              label={x.label}
-              maxLength={x.max}
-              autoComplete="off"
-              value={texts[x.id] ?? x.initial.replace(DATE_TOKEN, today)}
-              onChange={(e) => setTexts((all) => ({ ...all, [x.id]: e.target.value }))}
+              field={x}
+              value={texts[x.id] ?? initial[x.id]}
+              onChange={(text) => setTexts((all) => ({ ...all, [x.id]: text }))}
             />
           ))}
         </div>

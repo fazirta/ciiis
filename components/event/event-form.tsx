@@ -2,15 +2,20 @@
 
 import Image from "next/image";
 import { useDeferredValue, useState, type ReactNode } from "react";
+import { FrameField } from "@/components/frame/frame-field";
 import { TextField, ColorPicker } from "@/components/ui/fields";
 import { notify } from "@/components/ui/toaster";
 import { Button } from "@/components/ui/button";
 import { EVENT_FRAMES, textsFromEvent, eventColor, type EventDraft } from "@/lib/event";
 import { sampleSize } from "@/lib/samples";
-import { DATE_TOKEN, FRAMES, type FrameId } from "@/lib/frames";
+import { DATE_TOKEN, FRAMES, initialTexts, longDate, type Field, type FrameId } from "@/lib/frames";
 import { errorMessage } from "@/lib/request";
 import { SampleStrip } from "./sample-strip";
 
+const initialText = (field: Field) => {
+  if (field.choices) return initialTexts({ fields: [field] }, longDate())[field.id];
+  return field.initial === DATE_TOKEN ? "" : field.initial;
+};
 const changedFields = (a: Record<string, string>, b: Record<string, string>) =>
   Object.fromEntries(Object.entries(a).filter(([k, v]) => b[k] !== v));
 
@@ -150,14 +155,12 @@ export function EventForm({
         <h2 className="text-2xl">Tulisan di frame</h2>
         <div className="mt-3 grid gap-4 lg:grid-cols-2">
           {f.fields.map((x) => (
-            <TextField
+            <FrameField
               key={frame + x.id}
-              label={x.label}
-              maxLength={x.max}
-              autoComplete="off"
+              field={x}
               placeholder={x.initial === DATE_TOKEN ? "Tanggal foto" : undefined}
-              value={texts[x.id] ?? (x.initial === DATE_TOKEN ? "" : x.initial)}
-              onChange={(e) => setEdits((u) => ({ ...u, [frame]: { ...u[frame], [x.id]: e.target.value } }))}
+              value={texts[x.id] ?? initialText(x)}
+              onChange={(text) => setEdits((u) => ({ ...u, [frame]: { ...u[frame], [x.id]: text } }))}
             />
           ))}
         </div>

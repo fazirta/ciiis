@@ -2,6 +2,7 @@
 
 import { Slider } from "@base-ui/react/slider";
 import { Switch } from "@base-ui/react/switch";
+import { ChevronDown } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import type { FrameColor } from "@/lib/frames";
 import { cn } from "@/lib/cn";
@@ -32,6 +33,34 @@ export function TextField({
           {error || hint}
         </p>
       ) : null}
+    </div>
+  );
+}
+
+export function SelectField({
+  label,
+  choices,
+  className,
+  ...rest
+}: ComponentProps<"select"> & { label: string; choices: readonly string[] }) {
+  const id = useId();
+  return (
+    <div className={cn("grid gap-1.5", className)}>
+      <label htmlFor={id} className="text-[15px] font-bold">
+        {label}
+      </label>
+      <div className="relative">
+        <select
+          id={id}
+          className="h-12 w-full appearance-none rounded-md border-2 border-silver bg-white pr-11 pl-4 text-base font-semibold transition-colors outline-none focus:border-ink focus:shadow-none focus-visible:outline-none"
+          {...rest}
+        >
+          {choices.map((choice) => (
+            <option key={choice}>{choice}</option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 size-5 -translate-y-1/2" />
+      </div>
     </div>
   );
 }

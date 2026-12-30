@@ -1,5 +1,6 @@
 "use client";
 
+import { FrameField } from "@/components/frame/frame-field";
 import { TextField, Toggle } from "@/components/ui/fields";
 import { FRAMES } from "@/lib/frames";
 import { frameTexts } from "@/lib/design";
@@ -32,17 +33,12 @@ export function TextTab() {
         ) : null
       ) : (
         FRAMES[id].fields.map((f) => (
-          <TextField
+          <FrameField
             key={id + f.id}
-            label={f.label}
+            field={f}
             value={(value as Record<string, string>)[f.id]}
-            maxLength={f.max}
-            autoComplete="off"
-            onChange={(e) =>
-              update(
-                { texts: { ...design.texts, [id]: { ...value, [f.id]: e.target.value } } },
-                `text-${id}-${f.id}`,
-              )
+            onChange={(text) =>
+              update({ texts: { ...design.texts, [id]: { ...value, [f.id]: text } } }, `text-${id}-${f.id}`)
             }
           />
         ))

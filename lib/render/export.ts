@@ -1,4 +1,4 @@
-import type { FrameArt } from "../frames";
+import type { FrameArt, Slot } from "../frames";
 import { activeFilter, drawFrame, photoCount, slotProp, type Design } from "../design";
 import { C } from "../art/base";
 import { smallLogo } from "../art/logo";
@@ -131,7 +131,7 @@ export async function printJpeg(design: Design) {
   return jpegWithDpi(await toBlob(el, "image/jpeg", 0.94), 300);
 }
 
-export type Piece = { w: number; h: number; r: number; photos: number[]; content: StripContent };
+export type Piece = Pick<Slot, "w" | "h" | "r" | "shape"> & { photos: number[]; content: StripContent };
 
 export function splitPieces(
   design: Pick<Design, "frame">,
@@ -151,7 +151,7 @@ export function splitPieces(
     return {
       w,
       h,
-      r: perSheet === 1 ? (sources[0].r ?? 0) : 0,
+      ...(perSheet === 1 ? { r: sources[0].r, shape: sources[0].shape } : {}),
       photos: sources.map((s) => s.photo),
       content: {
         frame: {
@@ -164,6 +164,8 @@ export function splitPieces(
             x: s.x - x0 + margin,
             y: s.y - y0 + margin,
             r: margin ? s.r : 0,
+            shape: margin ? s.shape : undefined,
+            tilt: 0,
             photo: n,
           })),
         },

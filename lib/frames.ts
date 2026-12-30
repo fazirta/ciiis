@@ -1,5 +1,20 @@
 import { C, T, round, place, line } from "./art/base";
+import {
+  LEAF,
+  STAR,
+  airmail,
+  chatBubble,
+  chatPaper,
+  daisies,
+  gingham,
+  lyric,
+  postmark,
+  stamp,
+  ticks,
+} from "./art/frame-art";
 import { smallLogo } from "./art/logo";
+import { barcode, circle, flowerPath, rect, times, twoLines, zigzag } from "./art/shapes";
+import { CALENDAR_MONTHS, WEEKDAYS, calendarDays, calendarMonth, shortDate } from "./calendar";
 import { PROP } from "./art/props";
 import type { CrewName } from "./art/people";
 import type { ThemeId } from "./themes";
@@ -11,14 +26,16 @@ export type Slot = {
   w: number;
   h: number;
   r?: number;
+  shape?: "flower";
+  tilt?: number;
   photo: number;
 };
 
-export const isRound = (s: Slot) => (s.r ?? 0) >= 40;
+export const isRound = (s: Slot) => !!s.shape || (s.r ?? 0) >= 40;
 
 export type FrameArt = { w: number; h: number; back: string; slots: Slot[]; front: string };
 export type FrameColor = { id: string; name: string } & Record<string, string>;
-export type Field = { id: string; label: string; initial: string; max: number };
+export type Field = { id: string; label: string; initial: string; max: number; choices?: readonly string[] };
 
 export type FrameId =
   | "polos"
@@ -38,6 +55,12 @@ export type FrameId =
   | "imlek"
   | "merdeka"
   | "hajatan"
+  | "kalender"
+  | "film"
+  | "bunga"
+  | "perangko"
+  | "karaoke"
+  | "grup"
   | "duo";
 
 export type Frame = {
@@ -54,28 +77,11 @@ export type Frame = {
   draw: (color: FrameColor, t: Record<string, string>, o: { watermark: boolean }) => FrameArt;
 };
 
-const rect = (x: number, y: number, w: number, h: number, color: string, rest = "") =>
-  `<rect x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" fill="${color}"${rest}/>`;
-const times = <R>(n: number, f: (i: number) => R) => Array.from({ length: n }, (_, i) => f(i));
 const column = (n: number, x: number, y: number, w: number, h: number, gap: number, r?: number): Slot[] =>
   times(n, (i) => ({ x, y: y + i * (h + gap), w, h, photo: i, ...(r ? { r } : {}) }));
 const G = "Gabarito" as const;
 export const DATE_TOKEN = "{date}";
-const barcode = (x: number, y: number, h: number, k = 2.4, color: string = C.ink) => {
-  let px = 0;
-  let s = "";
-  [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 4, 1, 2, 2, 1, 3, 1, 1, 2].forEach((v, i) => {
-    if (i % 2 === 0) s += rect(x + px, y, v * k, h, color);
-    px += v * k;
-  });
-  return s;
-};
-const zigzag = (w: number, h: number, n: number, color: string) => {
-  const step = w / n / 2;
-  const topEdge = times(n, () => `l${round(step)} 6l${round(step)} -6`).join("");
-  const bottomEdge = times(n, () => `l${round(-step)} 6l${round(-step)} -6`).join("");
-  return `<path d="M0 0${topEdge}V${h - 6}${bottomEdge}Z" fill="${color}"/>`;
-};
+const MONTH_TOKEN = "{month}";
 
 const CATFISH = `<path d="M-30 0C-24 -11 -6 -12 6 -8C16 -5 22 -3 30 -9C28 -3 28 3 30 9C22 3 16 5 6 8C-6 12 -24 11 -30 0Z" fill="#3B4A54"/><path d="M-26 4C-16 10 -2 9 8 6C-2 12 -20 13 -26 4Z" fill="#9FB3BE"/><circle cx="-21" cy="-3" r="1.8" fill="#fff"/><path d="M-29 1C-36 2 -38 8 -37 12M-28 3C-32 7 -31 12 -29 15M-29 -1C-36 -4 -39 -8 -38 -12" fill="none" stroke="#3B4A54" stroke-width="1.6" stroke-linecap="round"/><path d="M-4 -10L6 -15L10 -8Z" fill="#3B4A54"/>`;
 const CHICKEN = `<path d="M-14 -2C-20 -12 -16 -22 -9 -23C-5 -23 -4 -18 -3 -14C2 -8 10 -10 13 -20C22 -18 22 0 12 8C4 14 -10 12 -14 -2Z" fill="#C8501E"/><path d="M13 -20C18 -26 28 -22 26 -12C25 -4 20 0 16 2C20 -8 18 -14 13 -20Z" fill="${C.green}"/><path d="M-13 -22C-17 -29 -12 -29 -11 -26C-11 -31 -6 -31 -6 -26C-3 -29 -2 -24 -5 -22Z" fill="${C.red}"/><path d="M-16 -17L-23 -14L-15 -13Z" fill="${C.yellow}"/><path d="M-14 -12Q-17 -6 -12 -7Z" fill="${C.red}"/><circle cx="-11" cy="-17" r="1.4" fill="${C.ink}"/><path d="M-3 11V20M5 10V20M-7 20H0M1 20H8" fill="none" stroke="${C.yellow}" stroke-width="2.2" stroke-linecap="round"/>`;
@@ -174,8 +180,8 @@ export const FRAMES: Record<FrameId, Frame> = {
             .join(""),
         slots,
         front:
-          T(18, 588, t.bottom, 11, { a: "start", c: color.text, max: o.watermark ? 300 : 364 }) +
-          (o.watermark ? smallLogo(359, 570, 23, color.text) : ""),
+          T(18, 588, t.bottom, 11, { a: "start", c: color.text, max: o.watermark ? 280 : 364 }) +
+          (o.watermark ? smallLogo(347, 571, 21, color.text) : ""),
       };
     },
   },
@@ -276,9 +282,9 @@ export const FRAMES: Record<FrameId, Frame> = {
       front:
         T(14, 54, t.title, 27, { f: G, w: 900, c: color.text, a: "start", max: 126 }) +
         T(14, 70, t.sub, 11, { c: color.accent, a: "start", w: 700, max: 136 }) +
-        T(14, 564, t.footer1, 9, { c: color.text, w: 600, a: "start", max: o.watermark ? 128 : 172 }) +
-        T(14, 578, t.footer2, 9, { c: color.text, w: 600, a: "start", max: o.watermark ? 128 : 172 }) +
-        (o.watermark ? smallLogo(166, 556, 24, color.text) : ""),
+        T(14, 564, t.footer1, 9, { c: color.text, w: 600, a: "start", max: o.watermark ? 108 : 172 }) +
+        T(14, 578, t.footer2, 9, { c: color.text, w: 600, a: "start", max: o.watermark ? 108 : 172 }) +
+        (o.watermark ? smallLogo(156, 560, 18, color.text) : ""),
     }),
   },
 
@@ -386,7 +392,7 @@ export const FRAMES: Record<FrameId, Frame> = {
         T(14, 549, t.luggage, 10, { w: 700, c: color.text, a: "start", max: 172 }) +
         barcode(14, 562, 22, o.watermark ? 1.9 : 3.3, color.text) +
         T(14, 593, t.time, 6.6, { f: "Mono", w: 500, c: color.text, a: "start", max: 110 }) +
-        (o.watermark ? smallLogo(162, 562, 25, color.primary) : ""),
+        (o.watermark ? smallLogo(154, 565, 19, color.primary) : ""),
     }),
   },
 
@@ -465,10 +471,10 @@ export const FRAMES: Record<FrameId, Frame> = {
       front:
         T(100, 35, t.title, 25, { f: G, w: 900, c: color.title, max: 172 }) +
         T(16, 527, "KATEGORI", 7, { a: "start", c: color.muted, w: 700 }) +
-        T(16, 543, t.category, 13.5, { a: "start", c: color.text, w: 800, max: o.watermark ? 118 : 168 }) +
+        T(16, 543, t.category, 13.5, { a: "start", c: color.text, w: 800, max: 168 }) +
         T(16, 563, "KURSI", 7, { a: "start", c: color.muted, w: 700 }) +
-        T(16, 579, t.seat, 13.5, { a: "start", c: color.text, w: 800, max: o.watermark ? 118 : 168 }) +
-        (o.watermark ? smallLogo(161, 556, 26, color.title) : ""),
+        T(16, 579, t.seat, 13.5, { a: "start", c: color.text, w: 800, max: o.watermark ? 98 : 168 }) +
+        (o.watermark ? smallLogo(155, 562, 18, color.title) : ""),
     }),
   },
 
@@ -753,7 +759,7 @@ export const FRAMES: Record<FrameId, Frame> = {
           T(200, 536, t.content, 11.5, { w: 700, c: color.text, max: 364 }) +
           textLines(18, 546, 7, 112) +
           textLines(144, 546, 7, 112) +
-          (o.watermark ? smallLogo(326, 545, 42, color.text) : textLines(270, 546, 7, 112)),
+          (o.watermark ? smallLogo(324, 547, 34, color.text) : textLines(270, 546, 7, 112)),
       };
     },
   },
@@ -810,8 +816,8 @@ export const FRAMES: Record<FrameId, Frame> = {
             )
             .join("") +
           T(18, 553, "Catatan wali kelas", 10.5, { a: "start", w: 800, c: color.text }) +
-          T(18, 572, t.note, 13, { a: "start", w: 500, c: color.text, max: o.watermark ? 270 : 364 }) +
-          (o.watermark ? smallLogo(346, 546, 34, color.text) : ""),
+          T(18, 572, t.note, 13, { a: "start", w: 500, c: color.text, max: o.watermark ? 266 : 364 }) +
+          (o.watermark ? smallLogo(340, 552, 25, color.text) : ""),
       };
     },
   },
@@ -1075,6 +1081,549 @@ export const FRAMES: Record<FrameId, Frame> = {
       };
     },
   },
+  kalender: {
+    id: "kalender",
+    name: "Kalender 2027",
+    story: "Foto kamu jadi kalender toko, lengkap sama tanggal merah dan pasarannya.",
+    count: 1,
+    theme: "keluarga",
+    crew: "lebaran",
+    sampleBackdrops: ["#5DB7E8"],
+    colors: [
+      {
+        id: "red",
+        name: "Merah",
+        paper: "#FFFFFF",
+        title: "#D11A17",
+        bar: "#26407A",
+        text: C.ink,
+        off: "#D11A17",
+        muted: "#6A6A6A",
+        head: "#FFFFFF",
+      },
+      {
+        id: "green",
+        name: "Hijau",
+        paper: "#FFFFFF",
+        title: "#0E7A47",
+        bar: "#0E7A47",
+        text: C.ink,
+        off: "#D11A17",
+        muted: "#6A6A6A",
+        head: "#FFFFFF",
+      },
+      {
+        id: "yellow",
+        name: "Kuning",
+        paper: "#FFF3C4",
+        title: "#C4121A",
+        bar: "#C4121A",
+        text: C.ink,
+        off: "#C4121A",
+        muted: "#7A6A3A",
+        head: "#FFFFFF",
+      },
+      {
+        id: "pink",
+        name: "Pink",
+        paper: "#FFE3EA",
+        title: "#B3204A",
+        bar: "#B3204A",
+        text: "#3A1420",
+        off: "#D11A17",
+        muted: "#8A5A68",
+        head: "#FFFFFF",
+      },
+    ],
+    fields: [
+      { id: "shop", label: "Nama toko", initial: "TOKO BAHAGIA", max: 22 },
+      { id: "slogan", label: "Bawah nama toko", initial: "Sedia kenangan eceran dan grosir", max: 48 },
+      { id: "month", label: "Bulan", initial: MONTH_TOKEN, max: 14, choices: CALENDAR_MONTHS },
+    ],
+    draw: (color, t, o) => {
+      const page = calendarDays(t.month);
+      const rows = page.days[page.days.length - 1].row + 1;
+      const pitch = rows > 5 ? 28.6 : 34;
+      const x = (column: number) => 46 + column * 51.4;
+      return {
+        w: 400,
+        h: 600,
+        back:
+          rect(0, 0, 400, 600, color.paper) +
+          rect(0, 0, 400, 13, "#B9BEC5") +
+          rect(0, 3, 400, 2.4, "#E4E7EA") +
+          `<path d="M186 13a14 10 0 0 0 28 0Z" fill="#8D949C"/>` +
+          rect(18.5, 80.5, 363, 253, color.title),
+        slots: [{ x: 20, y: 82, w: 360, h: 250, photo: 0 }],
+        front:
+          T(200, 53, t.shop, 34, { f: G, w: 900, c: color.title, max: 364 }) +
+          T(200, 70, t.slogan, 11, { w: 700, c: color.bar, max: 364 }) +
+          T(22, 369, page.month, 33, { f: G, w: 900, c: color.bar, a: "start" }) +
+          T(379, 369, page.year, 33, { f: G, w: 900, c: color.title, a: "end" }) +
+          rect(20, 378, 360, 17, color.bar) +
+          WEEKDAYS.map((name, i) => T(x(i), 390.2, name, 10, { w: 800, c: i ? color.head : C.yellow })).join(
+            "",
+          ) +
+          page.days
+            .map(({ day, row, column, market, off }) => {
+              const y = 417 + row * pitch;
+              return (
+                T(x(column), y, String(day), 20, { f: G, w: 900, c: off ? color.off : color.text }) +
+                T(x(column), y + 8.4, market, 6.4, { w: 600, c: off ? color.off : color.muted })
+              );
+            })
+            .join("") +
+          T(20, 590, page.legend.join("  ·  "), 8.4, {
+            a: "start",
+            w: 700,
+            c: color.off,
+            max: o.watermark ? 258 : 360,
+          }) +
+          (o.watermark ? smallLogo(337, 571, 26, color.title) : ""),
+      };
+    },
+  },
+
+  film: {
+    id: "film",
+    name: "Rol film",
+    story: "Fotonya jadi hitam putih kayak klise film. Lingkaran merahnya buat foto favorit.",
+    count: 4,
+    theme: "pasfoto",
+    crew: "campus",
+    sampleBackdrops: ["#C9D3DC", "#E9E4DA", "#B9C4CE", "#DCD6CB"],
+    filter: "mono",
+    colors: [
+      { id: "black", name: "Hitam", paper: "#17120F", inner: "#0F0C0A", text: "#F2A23A", pen: "#E5231F" },
+      { id: "brown", name: "Cokelat", paper: "#6B3216", inner: "#4F2410", text: "#FFC27A", pen: "#FFFFFF" },
+      { id: "blue", name: "Biru tua", paper: "#122A52", inner: "#0C1D3B", text: "#9CC8FF", pen: "#FF5A4F" },
+    ],
+    fields: [
+      { id: "brand", label: "Merek film", initial: "CIIIS 400", max: 14 },
+      { id: "note", label: "Tulisan tangan", initial: "yang ini!", max: 16 },
+    ],
+    draw: (color, t, o) => {
+      const slots = column(4, 24, 22, 152, 113, 18, 2);
+      const y = slots[1].y;
+      return {
+        w: 200,
+        h: 600,
+        back:
+          rect(0, 0, 200, 600, color.paper) +
+          times(40, (i) =>
+            [6.5, 184].map((x) => rect(x, 5 + i * 15, 9.5, 6.6, "#FFFFFF", ` rx="1.8"`)).join(""),
+          ).join("") +
+          rect(22, 0, 156, 600, color.inner),
+        slots,
+        front:
+          slots
+            .map((s, i) => {
+              const mono = { f: "Mono", w: 700, c: color.text } as const;
+              const base = s.y + s.h + 8.5;
+              return (
+                T(26, base, t.brand.toUpperCase(), 6.8, { ...mono, a: "start", max: 60 }) +
+                T(100, base, String(12 + i), 6.8, mono) +
+                `<path d="M157 ${base - 5}l4 2.5l-4 2.5Z" fill="${color.text}"/>` +
+                T(174, base, `${12 + i}A`, 6.8, { ...mono, a: "end" })
+              );
+            })
+            .join("") +
+          line(
+            `M34 ${y + 14}C70 ${y - 9} 152 ${y - 8} 172 ${y + 26}C190 ${y + 68} 168 ${y + 112} 108 ${y + 118}C46 ${y + 122} 14 ${y + 96} 20 ${y + 52}C23 ${y + 28} 40 ${y + 8} 74 ${y - 1}`,
+            4.2,
+            color.pen,
+          ) +
+          place(118, y + 106, 1, T(0, 0, t.note, 18, { f: "Marker", w: 400, c: color.pen, max: 92 }), -6) +
+          (o.watermark ? smallLogo(100, 553, 32, color.text) : ""),
+      };
+    },
+  },
+
+  bunga: {
+    id: "bunga",
+    name: "Bunga",
+    story: "Jendela fotonya bentuk bunga. Tulisan di pitanya bisa diganti.",
+    count: 3,
+    theme: "berdua",
+    crew: "besties",
+    sampleBackdrops: ["#FFC414", "#8ED1FF", "#FFB3C1"],
+    colors: [
+      {
+        id: "pink",
+        name: "Pink",
+        paper: "#FFF3F5",
+        check: "#F0617F",
+        line: "#C81E3A",
+        petal: "#FFFFFF",
+        core: C.yellow,
+      },
+      {
+        id: "blue",
+        name: "Biru",
+        paper: "#F1F8FF",
+        check: "#4AA8F0",
+        line: "#0B5CAD",
+        petal: "#FFFFFF",
+        core: C.yellow,
+      },
+      {
+        id: "yellow",
+        name: "Kuning",
+        paper: "#FFFBE6",
+        check: "#FFC414",
+        line: "#B8560A",
+        petal: "#FFFFFF",
+        core: "#F08A24",
+      },
+      {
+        id: "green",
+        name: "Hijau",
+        paper: "#F3FAEC",
+        check: "#7DBB5B",
+        line: "#22683C",
+        petal: "#FFFFFF",
+        core: C.yellow,
+      },
+    ],
+    fields: [{ id: "ribbon", label: "Tulisan di pita", initial: "Lagi mekar-mekarnya", max: 30 }],
+    draw: (color, t, o) => {
+      const [size, x] = [145, 27.5];
+      const slots = times(3, (i): Slot => ({
+        x,
+        y: 19.5 + i * 165,
+        w: size,
+        h: size,
+        shape: "flower",
+        photo: i,
+      }));
+      const petals = (grow: number, fill: string) =>
+        slots
+          .map(
+            (s) =>
+              `<path d="${flowerPath(s.x - grow, s.y - grow, s.w + grow * 2, s.h + grow * 2)}" fill="${fill}"/>`,
+          )
+          .join("");
+      return {
+        w: 200,
+        h: 600,
+        back:
+          gingham(200, 600, 12.5, color.paper, color.check) +
+          [176, 341].map((y) => place(150, y, 1, LEAF, 18) + place(50, y, 1, LEAF, 162)).join("") +
+          petals(11, color.line) +
+          petals(7, "#FFFFFF"),
+        slots,
+        front:
+          daisies(
+            [
+              [26, 176, 1.15, 10],
+              [174, 174, 0.95, 30],
+              [28, 340, 0.9, 0],
+              [173, 342, 1.2, 15],
+              [20, 20, 0.8, 8],
+              [182, 22, 0.9, 20],
+            ],
+            color.line,
+            color.petal,
+            color.core,
+          ) +
+          `<path d="M20 515H180L172 531L180 547H20L28 531Z" fill="${color.line}"/>` +
+          T(100, 535.8, t.ribbon, 14, { f: G, w: 800, c: "#FFFFFF", max: 132 }) +
+          (o.watermark ? smallLogo(100, 557, 31, color.line) : ""),
+      };
+    },
+  },
+
+  perangko: {
+    id: "perangko",
+    name: "Perangko",
+    story: "Tiga foto jadi perangko di amplop surat. Cocok buat yang lagi LDR.",
+    count: 3,
+    theme: "berdua",
+    crew: "couple",
+    sampleBackdrops: [C.red, C.yellow, C.blue],
+    colors: [
+      {
+        id: "sky",
+        name: "Biru muda",
+        paper: "#E6F0FA",
+        ink: "#26407A",
+        rule: "#9DB4D6",
+        text: C.ink,
+        first: C.red,
+        second: C.blue,
+      },
+      {
+        id: "kraft",
+        name: "Cokelat",
+        paper: "#E3C493",
+        ink: "#5A3413",
+        rule: "#B28A53",
+        text: "#2E1A08",
+        first: C.red,
+        second: "#26407A",
+      },
+      {
+        id: "pink",
+        name: "Pink",
+        paper: "#FFE3EA",
+        ink: "#8A1F43",
+        rule: "#E5A9BB",
+        text: "#3A1420",
+        first: "#F0617F",
+        second: "#8A1F43",
+      },
+    ],
+    fields: [
+      { id: "from", label: "Dari", initial: "Rani, Jakarta", max: 26 },
+      { id: "to", label: "Buat", initial: "Dimas, Jogja", max: 26 },
+      { id: "note", label: "Tulisan bawah", initial: "Jangan dilipat, isinya kangen", max: 40 },
+      { id: "time", label: "Tanggal cap pos", initial: DATE_TOKEN, max: 30 },
+    ],
+    draw: (color, t, o) => {
+      const tilts = [-2.2, 1.8, -1.4];
+      const top = (i: number) => 18 + i * 144;
+      const city = (text: string) => (text.split(",")[1] ?? "KANTOR POS").trim().toUpperCase();
+      const address = (y: number, label: string, value: string) =>
+        T(20, y - 2, label, 7.5, { a: "start", w: 700, c: color.ink }) +
+        T(44, y, value, 13, { f: "Marker", a: "start", w: 400, c: color.text, max: 136 }) +
+        line(`M20 ${y + 6}H180`, 0.9, color.rule);
+      return {
+        w: 200,
+        h: 600,
+        back:
+          airmail(200, 600, [color.first, color.second]) +
+          rect(8, 8, 184, 584, color.paper, ` rx="2"`) +
+          tilts
+            .map((tilt, i) =>
+              place(
+                100,
+                top(i) + 69,
+                1,
+                stamp(152, 138, color.text) +
+                  T(-66, 58, "CIIIS", 9, { f: G, w: 900, a: "start", c: color.ink }) +
+                  T(66, 58.5, ["Rp300", "Rp500", "Rp700"][i], 11, { f: G, w: 900, a: "end", c: C.red }),
+                tilt,
+              ),
+            )
+            .join(""),
+        slots: tilts.map((tilt, i) => ({ x: 34, y: top(i) + 10, w: 132, h: 103, tilt, photo: i })),
+        front:
+          place(91, 160, 1, postmark(city(t.from), shortDate(t.time), color.ink), -12) +
+          place(89, 304, 1, postmark(city(t.to), shortDate(t.time), color.ink), 9) +
+          address(478, "Dari", t.from) +
+          address(505, "Buat", t.to) +
+          T(100, 534, t.note, 8.6, { w: 700, c: color.ink, max: 164 }) +
+          (o.watermark ? smallLogo(100, 545, 30, color.id === "sky" ? C.red : color.ink) : ""),
+      };
+    },
+  },
+
+  karaoke: {
+    id: "karaoke",
+    name: "Karaoke",
+    story: "Tiap foto jadi layar karaoke. Judul, lirik, dan nilainya bisa kamu tulis sendiri.",
+    count: 4,
+    theme: "konser",
+    crew: "besties",
+    sampleBackdrops: ["#FF7A59", "#7C4DFF", "#00A6A6", "#FF4FA3"],
+    colors: [
+      {
+        id: "purple",
+        name: "Ungu",
+        paper: "#1D1150",
+        screen: "#0E0830",
+        glow: "#FF4FA3",
+        title: C.yellow,
+        sung: "#43D6FF",
+        muted: "#D9D0FF",
+      },
+      {
+        id: "red",
+        name: "Merah",
+        paper: "#5A0A1E",
+        screen: "#2E0410",
+        glow: "#FF7A2F",
+        title: C.yellow,
+        sung: "#FFD45C",
+        muted: "#FFD3DC",
+      },
+      {
+        id: "blue",
+        name: "Biru",
+        paper: "#062C56",
+        screen: "#03172F",
+        glow: "#00A9C9",
+        title: "#FFFFFF",
+        sung: "#7CF0C8",
+        muted: "#C7DFFA",
+      },
+      {
+        id: "black",
+        name: "Hitam",
+        paper: "#161616",
+        screen: "#000000",
+        glow: "#DB1514",
+        title: C.yellow,
+        sung: C.yellow,
+        muted: "#D5D5D5",
+      },
+    ],
+    fields: [
+      { id: "song", label: "Judul lagu", initial: "Fotonya Blur, ciptaan kita", max: 40 },
+      { id: "lyric1", label: "Lirik foto 1", initial: "Satu, dua, tiga", max: 28 },
+      { id: "lyric2", label: "Lirik foto 2", initial: "jangan merem dulu", max: 28 },
+      { id: "lyric3", label: "Lirik foto 3", initial: "yang di belakang maju", max: 28 },
+      { id: "lyric4", label: "Lirik foto 4", initial: "semua bilang ciiis", max: 28 },
+      { id: "score", label: "Nilai", initial: "97", max: 3 },
+      { id: "comment", label: "Komentar", initial: "Fals dikit, gaya total", max: 30 },
+    ],
+    draw: (color, t, o) => {
+      const slots = column(4, 12, 58, 176, 100, 6, 5);
+      const lyrics = [t.lyric1, t.lyric2, t.lyric3, t.lyric4];
+      const [first, second] = twoLines(t.comment);
+      const spots = [
+        [10, 16, 15, color.glow],
+        [186, 44, 20, color.sung],
+        [30, 58, 9, color.title],
+        [176, 6, 9, color.title],
+        [8, 520, 20, color.sung],
+        [104, 590, 26, color.glow],
+        [192, 500, 14, color.title],
+      ] as const;
+      const shadow = (x: number, y: number, text: string, size: number, d: number, max: number) =>
+        T(x + d, y + d, text, size, { f: G, w: 900, c: color.glow, max }) +
+        T(x, y, text, size, { f: G, w: 900, c: color.title, max });
+      return {
+        w: 200,
+        h: 600,
+        back:
+          rect(0, 0, 200, 600, color.paper) +
+          spots.map(([x, y, r, fill]) => circle(x, y, r, fill, ` opacity=".2"`)).join("") +
+          slots.map((s) => rect(s.x - 3, s.y - 3, s.w + 6, s.h + 6, color.screen, ` rx="7"`)).join(""),
+        slots,
+        front:
+          shadow(100, 34.5, "KARAOKE", 34, 2, 180) +
+          T(100, 49, t.song, 8.4, { w: 700, c: color.muted, max: 176 }) +
+          slots
+            .map(
+              (s, i) =>
+                (lyrics[i].trim() ? rect(s.x, s.y + 74, s.w, 26, color.screen, ` opacity=".42"`) : "") +
+                lyric(100, s.y + 91.5, lyrics[i], { sung: color.sung, rest: "#FFFFFF", edge: color.screen }),
+            )
+            .join("") +
+          T(56, 503, "NILAI KAMU", 8.5, { f: G, w: 800, c: color.muted }) +
+          shadow(56, 560, t.score, 66, 2, 84) +
+          times(
+            5,
+            (i) =>
+              `<path transform="translate(${26 + i * 15} 580) scale(.62)" d="${STAR}" fill="${color.title}"/>`,
+          ).join("") +
+          T(144, second ? 522 : 530, first, 11.5, { f: G, w: 800, c: "#FFFFFF", max: 84 }) +
+          T(144, 536, second, 11.5, { f: G, w: 800, c: "#FFFFFF", max: 84 }) +
+          (o.watermark ? smallLogo(144, 549, 27, "#FFFFFF") : ""),
+      };
+    },
+  },
+
+  grup: {
+    id: "grup",
+    name: "Grup keluarga",
+    story: "Modelnya kayak chat di grup keluarga. Komentarnya bisa kamu ganti.",
+    count: 3,
+    theme: "keluarga",
+    crew: "lebaran",
+    sampleBackdrops: [C.red, C.yellow, C.blue],
+    colors: [
+      {
+        id: "blue",
+        name: "Biru",
+        paper: "#0B4FA0",
+        chat: "#E9F1F8",
+        mark: "#CFDFEC",
+        mine: "#CBE4FF",
+        bubble: "#FFFFFF",
+        text: "#1B2430",
+        muted: "#6B7785",
+        soft: "#CFE2F8",
+      },
+      {
+        id: "green",
+        name: "Hijau",
+        paper: "#0F6B4A",
+        chat: "#EFEAE0",
+        mark: "#DDD4C4",
+        mine: "#D3F2C8",
+        bubble: "#FFFFFF",
+        text: "#1B2430",
+        muted: "#6B7785",
+        soft: "#CFEBDD",
+      },
+      {
+        id: "pink",
+        name: "Pink",
+        paper: "#B3204A",
+        chat: "#FFEFF3",
+        mark: "#F7D3DD",
+        mine: "#FFD0DC",
+        bubble: "#FFFFFF",
+        text: "#3A1420",
+        muted: "#8A5A68",
+        soft: "#FFD9E3",
+      },
+    ],
+    fields: [
+      { id: "group", label: "Nama grup", initial: "Keluarga Besar", max: 24 },
+      { id: "members", label: "Anggota", initial: "Ibu, Bapak, Om Dedi, +14", max: 40 },
+      { id: "chat1", label: "Komentar 1", initial: "Ibu: Cakep semua anak Ibu", max: 44 },
+      { id: "chat2", label: "Komentar 2", initial: "Bapak: Itu di mana?", max: 44 },
+      { id: "chat3", label: "Komentar 3", initial: "Om Dedi: Kok Om nggak diajak", max: 44 },
+      { id: "chat4", label: "Komentar 4", initial: "Ibu: Nanti dicetak ya", max: 44 },
+    ],
+    draw: (color, t, o) => {
+      const tops = [53, 204, 355];
+      const chats = [t.chat1, t.chat2, t.chat3, t.chat4];
+      const senders = Array.from(new Set(chats.map((chat) => chat.split(":")[0].trim())));
+      const senderColors = [C.red, "#1E8A5A", "#B05A00", "#6B3FD4"];
+      return {
+        w: 200,
+        h: 600,
+        back:
+          chatPaper(color.chat, color.mark) +
+          rect(0, 0, 200, 46, color.paper) +
+          circle(35, 23, 14.5, "#FFFFFF") +
+          tops.map((y) => rect(52, y, 140, 113, color.mine, ` rx="9"`)).join(""),
+        slots: [
+          ...tops.map((y, photo) => ({ x: 56, y: y + 4, w: 132, h: 94, r: 6, photo })),
+          { x: 22, y: 10, w: 26, h: 26, r: 13, photo: 0 },
+        ],
+        front:
+          line("M13 17l-6 6l6 6", 2.4, "#FFFFFF") +
+          T(56, 21, t.group, 13.5, { f: G, w: 800, a: "start", c: "#FFFFFF", max: 134 }) +
+          T(56, 33, t.members, 7.4, { w: 600, a: "start", c: color.soft, max: 134 }) +
+          tops
+            .map(
+              (y, i) =>
+                T(172, y + 108.4, ["19.02", "19.03", "19.03"][i], 6.6, { a: "end", w: 600, c: color.muted }) +
+                ticks(176, y + 105.6, C.blue),
+            )
+            .join("") +
+          chats
+            .map((chat, i) =>
+              chatBubble([171, 322, 473, 507][i], chat, {
+                bubble: color.bubble,
+                text: color.text,
+                name: senderColors[senders.indexOf(chat.split(":")[0].trim()) % senderColors.length],
+              }),
+            )
+            .join("") +
+          rect(8, 544, 150, 26, color.bubble, ` rx="13"`) +
+          T(22, 560.4, "Ketik pesan", 9, { a: "start", w: 600, c: color.muted }) +
+          circle(177, 557, 13, C.red) +
+          `<path d="M171.5 551.5l12 5.5l-12 5.5l2 -5.5Z" fill="#FFFFFF"/>` +
+          (o.watermark ? smallLogo(100, 575, 19, color.paper) : ""),
+      };
+    },
+  },
   duo: {
     id: "duo",
     name: "Sebelahan",
@@ -1095,15 +1644,21 @@ export const FRAMES: Record<FrameId, Frame> = {
 export const FRAME_LIST: readonly Frame[] = (
   [
     "polos",
-    "bukber",
+    "kalender",
+    "film",
+    "bunga",
     "struk",
+    "perangko",
+    "bukber",
+    "karaoke",
     "lebaran",
+    "grup",
     "spanduk",
-    "kaleng",
     "wisuda",
+    "kaleng",
+    "ultah",
     "mudik",
     "konser",
-    "ultah",
     "koran",
     "rapor",
     "ktp",
@@ -1119,5 +1674,10 @@ export const findFrame = (id: string | null | undefined): Frame | null =>
 export const longDate = (d = new Date()) =>
   new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(d);
 export function initialTexts(frame: { fields: readonly Field[] }, date: string): Record<string, string> {
-  return Object.fromEntries(frame.fields.map((field) => [field.id, field.initial.replace(DATE_TOKEN, date)]));
+  return Object.fromEntries(
+    frame.fields.map((field) => [
+      field.id,
+      field.initial.replace(DATE_TOKEN, date).replace(MONTH_TOKEN, calendarMonth(date)),
+    ]),
+  );
 }

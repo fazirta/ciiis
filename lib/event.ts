@@ -34,6 +34,8 @@ export type AlbumUpdate = { version: string; strips?: EventStrip[] };
 type FieldMap = { name?: string; details?: string };
 const EVENT_FIELDS = {
   hajatan: { name: "name", details: "time" },
+  bunga: { name: "ribbon" },
+  kalender: { name: "shop", details: "slogan" },
   ultah: { name: "name" },
   wisuda: { name: "name" },
   bukber: { name: "footer1", details: "footer2" },

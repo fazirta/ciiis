@@ -1,6 +1,6 @@
 import { describe, expect, it, test } from "vitest";
 import { EVENT_FRAMES, textsFromEvent } from "@/lib/event";
-import { DATE_TOKEN, FRAME_LIST, FRAMES, initialTexts, type Frame } from "@/lib/frames";
+import { FRAME_LIST, FRAMES, initialTexts, type Frame } from "@/lib/frames";
 import { drawCustomFrame, customPhotoCount, newCustomFrame, LAYOUTS, type Layout } from "@/lib/custom-frame";
 
 const DATE = "29 Desember 2026";
@@ -30,8 +30,14 @@ describe.each(all.map((f) => [f.id, f] as const))("frame %s", (_, f) => {
   });
 
   test("default texts fit their fields", () => {
-    for (const field of f.fields)
-      expect(field.initial.replace(DATE_TOKEN, DATE).length).toBeLessThanOrEqual(field.max);
+    const texts = initialTexts(f, DATE);
+    for (const field of f.fields) expect(texts[field.id].length).toBeLessThanOrEqual(field.max);
+  });
+
+  test("survives empty texts", () => {
+    const empty = Object.fromEntries(f.fields.map((field) => [field.id, ""]));
+    const art = f.draw(f.colors[0], empty, { watermark: false });
+    expect(art.back + art.front).not.toMatch(/undefined|NaN/);
   });
 });
 

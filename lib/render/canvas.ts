@@ -125,7 +125,8 @@ function paintText(ctx: Ctx, node: SvgNode, style: PaintStyle) {
     attrs["text-anchor"] === "middle" ? "center" : attrs["text-anchor"] === "end" ? "right" : "left";
   ctx.textBaseline = "alphabetic";
   const max = toNumber(attrs["data-max-width"], Infinity) * PRECISION;
-  const width = ctx.measureText(node.text).width;
+  const text = node.text + node.children.map((child) => child.text).join("");
+  const width = ctx.measureText(text).width;
   if (width > max) ctx.font = fontAt((size * max) / width);
   const x = toNumber(attrs.x) * PRECISION;
   const y = toNumber(attrs.y) * PRECISION;
@@ -134,11 +135,20 @@ function paintText(ctx: Ctx, node: SvgNode, style: PaintStyle) {
     ctx.lineWidth = style.weight * PRECISION;
     ctx.lineJoin = "round";
     ctx.strokeStyle = style.stroke;
-    ctx.strokeText(node.text, x, y);
+    ctx.strokeText(text, x, y);
   }
-  if (style.fill !== "none") {
+  if (node.children.length) {
+    const start = { left: 0, center: 0.5, right: 1 }[ctx.textAlign as "left" | "center" | "right"];
+    let at = x - ctx.measureText(text).width * start;
+    ctx.textAlign = "left";
+    for (const span of node.children) {
+      ctx.fillStyle = span.attr.fill ?? style.fill;
+      ctx.fillText(span.text, at, y);
+      at += ctx.measureText(span.text).width;
+    }
+  } else if (style.fill !== "none") {
     ctx.fillStyle = style.fill;
-    ctx.fillText(node.text, x, y);
+    ctx.fillText(text, x, y);
   }
 }
 

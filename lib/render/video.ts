@@ -12,21 +12,20 @@ import {
   type BackgroundId,
 } from "./export";
 import { canvas, fontFamilyOf, paint, type Ctx } from "./canvas";
-import { cropArea, composeStrip, CENTERED } from "./strip";
+import { cropArea, composeStrip, outlinePath, CENTERED, type Outline } from "./strip";
 
 const [WIDTH, HEIGHT, FPS, BITRATE] = [1080, 1920, 30, 7_000_000];
 const [MAX_CLIP_FRAMES, CLIP_INTERVAL, FREEZE, NO_CLIP, OUTRO] = [12, 0.1, 0.8, 1.15, 2.6];
 const CENTER_Y = 890;
 const MARGIN = 0.16;
 
-type View = { x: number; y: number; w: number; h: number; r: number };
 type Segment = {
   start: number;
   shutter: number;
   end: number;
   clips: ImageBitmap[];
   mirror: boolean;
-  view: View;
+  view: Outline;
   edge: number;
   frozen: HTMLCanvasElement;
   prompt: string;
@@ -95,7 +94,14 @@ async function prepareFilm(design: Design, background: BackgroundId): Promise<Fi
       end,
       clips,
       mirror: source.mirror,
-      view: { x: (WIDTH - w) / 2, y: CENTER_Y - h / 2, w, h, r: piece.r * scale },
+      view: {
+        x: (WIDTH - w) / 2,
+        y: CENTER_Y - h / 2,
+        w,
+        h,
+        r: (piece.r ?? 0) * scale,
+        shape: piece.shape,
+      },
       edge: h * MARGIN,
       frozen,
       prompt: single ? photoPrompt(source) : "",
@@ -137,9 +143,7 @@ async function prepareFilm(design: Design, background: BackgroundId): Promise<Fi
         segment.clips[Math.min(segment.clips.length - 1, Math.floor((now - segment.start) / CLIP_INTERVAL))];
       const a = cropArea(image.width, image.height, view.w, view.h, CENTERED);
       ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(view.x, view.y, view.w, view.h, Math.min(view.r, view.w / 2, view.h / 2));
-      ctx.clip();
+      ctx.clip(outlinePath(view));
       if (segment.mirror) {
         ctx.translate(WIDTH, 0);
         ctx.scale(-1, 1);
@@ -153,9 +157,7 @@ async function prepareFilm(design: Design, background: BackgroundId): Promise<Fi
         ctx.save();
         ctx.globalAlpha = flash;
         ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.roundRect(view.x, view.y, view.w, view.h, Math.min(view.r, view.w / 2, view.h / 2));
-        ctx.fill();
+        ctx.fill(outlinePath(view));
         ctx.restore();
       }
     }

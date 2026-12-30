@@ -10,7 +10,9 @@ import { buttonClass } from "@/components/ui/button";
 import { COUNTDOWNS, useSettings } from "@/lib/settings";
 import { cn } from "@/lib/cn";
 import { createPhoto } from "@/lib/render/photo";
+import { flowerPath } from "@/lib/art/shapes";
 import type { Photo } from "@/lib/design";
+import type { Slot } from "@/lib/frames";
 import { speak, wakeAudio, beep, shutter, stopSpeaking } from "@/lib/sound";
 import { wait } from "@/lib/wait";
 import { GalleryPicker } from "./gallery-picker";
@@ -20,7 +22,7 @@ import { recordClip } from "./record-clip";
 import { ShutterButton } from "./shutter-button";
 import { useCamera } from "./use-camera";
 
-export type ViewArea = { w: number; h: number; r?: number };
+export type ViewArea = Pick<Slot, "w" | "h" | "r" | "shape">;
 export type SidePanel = { position: "left" | "right"; content: (i: number) => ReactNode };
 type Props = {
   title: string;
@@ -329,6 +331,21 @@ export function CameraScreen(p: Props) {
                 className={cn("size-full object-cover", mirror && "-scale-x-100")}
               />
             </div>
+            {viewArea.shape === "flower" ? (
+              <svg
+                viewBox={`0 0 ${viewArea.w} ${viewArea.h}`}
+                aria-hidden
+                className={cn(
+                  "absolute inset-0 size-full overflow-visible",
+                  screenLight ? "fill-white" : "fill-ink",
+                )}
+              >
+                <path
+                  fillRule="evenodd"
+                  d={`M-1 -1H${viewArea.w + 1}V${viewArea.h + 1}H-1Z${flowerPath(0, 0, viewArea.w, viewArea.h)}`}
+                />
+              </svg>
+            ) : null}
             {side ? (
               <div
                 className="absolute inset-y-0 overflow-hidden"

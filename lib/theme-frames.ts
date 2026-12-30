@@ -7,11 +7,11 @@ export const THEME_FRAMES: Record<ThemeId, FrameId> = {
   wisuda: "wisuda",
   nongkrong: "spanduk",
   lebaran: "lebaran",
-  berdua: "polos",
+  berdua: "bunga",
   konser: "konser",
   ultah: "ultah",
   kantor: "struk",
   kos: "kaleng",
   sendiri: "pasfoto",
-  keluarga: "polos",
+  keluarga: "grup",
 };

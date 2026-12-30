@@ -125,7 +125,8 @@ export function PhotoLayer({
             top: s.y * scale,
             width: s.w * scale,
             height: s.h * scale,
-            borderRadius: (s.r ?? 0) * scale,
+            borderRadius: s.shape ? "50%" : (s.r ?? 0) * scale,
+            transform: s.tilt ? `rotate(${s.tilt}deg)` : undefined,
           }}
         />
       ))}

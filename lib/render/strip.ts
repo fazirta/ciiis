@@ -1,5 +1,6 @@
 import { isRound, type FrameArt, type Slot } from "../frames";
 import { sceneWidth } from "../art/people";
+import { flowerPath } from "../art/shapes";
 import { drawSticker, type Sticker } from "../art/stickers";
 import { canvas, paint, loadFonts, type Ctx } from "./canvas";
 
@@ -24,15 +25,19 @@ export function cropArea(iw: number, ih: number, sw: number, sh: number, crop: C
   return { x: ((iw - w) / 2) * (1 + crop.x), y: ((ih - h) / 2) * (1 + crop.y), w, h };
 }
 
+export type Outline = Omit<Slot, "photo" | "tilt">;
+export function outlinePath({ x, y, w, h, r = 0, shape }: Outline) {
+  if (shape === "flower") return new Path2D(flowerPath(x, y, w, h));
+  const path = new Path2D();
+  if (r) path.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2));
+  else path.rect(x, y, w, h);
+  return path;
+}
+
 function paintPhoto(ctx: Ctx, s: Slot, photo: PreparedPhoto | null, prop: string, empty: string) {
-  const clip = () => {
-    ctx.beginPath();
-    if (s.r) ctx.roundRect(s.x, s.y, s.w, s.h, Math.min(s.r, s.w / 2, s.h / 2));
-    else ctx.rect(s.x, s.y, s.w, s.h);
-    ctx.clip();
-  };
+  const outline = outlinePath(s);
   ctx.save();
-  clip();
+  ctx.clip(outline);
   if (photo) {
     const area = cropArea(
       photo.w,
@@ -53,7 +58,7 @@ function paintPhoto(ctx: Ctx, s: Slot, photo: PreparedPhoto | null, prop: string
   ctx.restore();
   if (!prop) return;
   ctx.save();
-  if (!isRound(s)) clip();
+  if (!isRound(s)) ctx.clip(outline);
   ctx.translate(s.x, s.y);
   ctx.scale(s.h / 120, s.h / 120);
   paint(ctx, prop);
@@ -73,8 +78,17 @@ export function paintStrip(ctx: Ctx, content: StripContent, scale: number) {
   paint(ctx, frame.back);
   if (backImage) paintFull(ctx, backImage, frame.w, frame.h);
   const n = photos.length;
-  for (const s of frame.slots)
+  for (const s of frame.slots) {
+    ctx.save();
+    if (s.tilt) {
+      const [cx, cy] = [s.x + s.w / 2, s.y + s.h / 2];
+      ctx.translate(cx, cy);
+      ctx.rotate((s.tilt * Math.PI) / 180);
+      ctx.translate(-cx, -cy);
+    }
     paintPhoto(ctx, s, n ? photos[s.photo % n] : null, prop?.(s) ?? "", emptyBackground?.(s) ?? "");
+    ctx.restore();
+  }
   if (frontImage) ctx.drawImage(frontImage, 0, 0, frame.w, frame.h);
   paint(ctx, frame.front);
   for (const sticker of stickers) {
