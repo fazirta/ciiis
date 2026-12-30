@@ -3,7 +3,10 @@ import { fromGallery, fromCamera, SAVE_BUTTON, jpegSize, download } from "./help
 
 test("take four photos and save the strip", async ({ page }) => {
   await page.goto("/foto");
-  await page.getByRole("link", { name: /Bukber/ }).click();
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /Bukber/ })
+    .click();
   await fromCamera(page);
   await expect(page.getByText("Lemes nunggu magrib")).toBeVisible();
   await page.waitForURL(/hasil/, { timeout: 40_000 });
