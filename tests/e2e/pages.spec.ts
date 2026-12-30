@@ -12,6 +12,10 @@ const PAGES = [
   "/sebelahan/foto",
   "/hajatan",
   "/hajatan/buat",
+  "/photobooth-bukber",
+  "/photobooth-wisuda",
+  "/photobooth-ulang-tahun",
+  "/photobooth-nikahan",
   "/photobox-online",
   "/photobooth-ldr",
   "/riwayat",
@@ -48,7 +52,15 @@ for (const url of PAGES) {
   });
 }
 
-for (const url of ["/", "/sebelahan", "/frame/bukber", "/photobox-online", "/photobooth-ldr"]) {
+for (const url of [
+  "/",
+  "/sebelahan",
+  "/frame/bukber",
+  "/photobooth-wisuda",
+  "/photobooth-ulang-tahun",
+  "/photobox-online",
+  "/photobooth-ldr",
+]) {
   test(`${url} is readable on blue`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("ciiis-backdrop", "blue"));
     await page.goto(url, { waitUntil: "networkidle" });

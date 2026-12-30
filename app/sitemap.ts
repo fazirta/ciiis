@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { FRAME_LIST } from "@/lib/frames";
+import { sampleSize } from "@/lib/samples";
 
 const PAGES = [
   "",
@@ -9,6 +10,10 @@ const PAGES = [
   "/frame/buat",
   "/sebelahan",
   "/hajatan",
+  "/photobooth-bukber",
+  "/photobooth-wisuda",
+  "/photobooth-ulang-tahun",
+  "/photobooth-nikahan",
   "/photobooth-ldr",
   "/photobox-online",
   "/bantuan",
@@ -17,5 +22,11 @@ const PAGES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...PAGES, ...FRAME_LIST.map((f) => `/frame/${f.id}`)].map((x) => ({ url: SITE_URL + x }));
+  return [
+    ...PAGES.map((path) => ({ url: SITE_URL + path })),
+    ...FRAME_LIST.map((f) => ({
+      url: `${SITE_URL}/frame/${f.id}`,
+      images: [`${SITE_URL}/samples/${sampleSize(f.id).w}/${f.id}.webp`],
+    })),
+  ];
 }

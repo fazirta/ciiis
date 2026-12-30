@@ -16,21 +16,38 @@ const MENU = [
   { href: "/riwayat", name: "Fotoku" },
 ] as const;
 
-export function Header({ tone = "white" }: { tone?: "white" | "split" | "backdrop" | "maroon" }) {
+const TONES = {
+  white: "bg-white text-ink",
+  split: "text-white",
+  backdrop: "text-white",
+  maroon: "text-ivory",
+  night: "text-white",
+  yellow: "text-ink",
+  ivory: "text-maroon",
+};
+const FACES: Partial<Record<keyof typeof TONES, string>> = {
+  maroon: "var(--color-maroon)",
+  night: "var(--color-night)",
+  yellow: "var(--color-yellow)",
+  ivory: "var(--color-ivory)",
+};
+
+export function Header({ tone = "white" }: { tone?: keyof typeof TONES }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   const colored = tone !== "white";
+  const dark = colored && tone !== "yellow" && tone !== "ivory";
   return (
     <header
       className={cn(
         "z-30 w-full pt-[env(safe-area-inset-top)]",
-        colored ? "absolute inset-x-0 top-0 text-white" : "bg-white text-ink",
-        tone === "maroon" && "text-ivory",
+        colored && "absolute inset-x-0 top-0",
+        TONES[tone],
       )}
     >
       <div className="mx-auto flex h-18 max-w-360 items-center gap-2 px-5 md:h-22 md:px-10">
         <Link href="/" aria-label="Ciiis, ke beranda" className="-ml-1 rounded-sm p-1">
-          <Logo expression={tone === "maroon" ? "var(--color-maroon)" : undefined} className="h-10 md:h-12" />
+          <Logo expression={FACES[tone]} className="h-10 md:h-12" />
         </Link>
         <nav
           aria-label="Menu utama"
@@ -53,7 +70,7 @@ export function Header({ tone = "white" }: { tone?: "white" | "split" | "backdro
         </nav>
         <LinkButton
           href="/foto"
-          variant={colored ? "light" : "primary"}
+          variant={dark ? "light" : "primary"}
           size="small"
           className="ml-auto md:ml-3 md:h-12 md:px-6 md:text-base"
         >

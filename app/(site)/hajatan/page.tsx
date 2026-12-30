@@ -247,6 +247,12 @@ export default function Page() {
         <section className="mx-auto grid max-w-360 gap-8 px-5 py-18 md:grid-cols-[1fr_1.4fr] md:gap-16 md:px-10 md:py-30">
           <div>
             <h2 className="text-[13vw] md:text-[min(5vw,72px)]">Sering ditanyain</h2>
+            <p className="mt-4 max-w-80 text-lg leading-snug text-charcoal">
+              Buat nikahan?{" "}
+              <Link href="/photobooth-nikahan" className="font-bold text-ink underline underline-offset-4">
+                Lihat persiapannya dari H-7
+              </Link>
+            </p>
             <LinkButton href="/hajatan/buat" size="large" className="mt-6">
               Buat acara
             </LinkButton>

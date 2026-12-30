@@ -25,6 +25,15 @@ const LINKS = [
     ],
   },
   {
+    title: "Buat acara",
+    links: [
+      ["/photobooth-bukber", "Bukber"],
+      ["/photobooth-wisuda", "Wisuda"],
+      ["/photobooth-ulang-tahun", "Ulang tahun"],
+      ["/photobooth-nikahan", "Nikahan"],
+    ],
+  },
+  {
     title: "Info",
     links: [
       ["/bantuan", "Bantuan"],
@@ -39,7 +48,7 @@ const PORTRAIT = personArt({ style: "short", skin: SKIN.b, shirt: "#22304A", mot
 export function Footer() {
   return (
     <footer className="overflow-hidden bg-ink text-white">
-      <div className="mx-auto grid max-w-360 gap-12 px-5 pt-16 md:grid-cols-[1.1fr_1.6fr] md:px-10 md:pt-22">
+      <div className="mx-auto grid max-w-360 gap-12 px-5 pt-16 md:grid-cols-[1fr_1.3fr] md:px-10 md:pt-22 xl:grid-cols-[1fr_2fr]">
         <div className="max-w-90">
           <p className="font-heading text-3xl leading-[1.05] font-extrabold tracking-tight">
             Tahun lahir kamu ganjil atau genap?
@@ -50,7 +59,7 @@ export function Footer() {
           </p>
           <BackdropPicker className="mt-5 text-ink" />
         </div>
-        <nav aria-label="Menu footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <nav aria-label="Menu footer" className="grid grid-cols-2 gap-x-6 gap-y-10 xl:grid-cols-4">
           {LINKS.map((column) => (
             <div key={column.title}>
               <h2 className="text-lg tracking-normal">{column.title}</h2>
