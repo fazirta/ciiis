@@ -13,6 +13,7 @@ import { findFilter, type FilterId } from "./render/filters";
 import type { Crop } from "./render/strip";
 import type { Stroke } from "./art/doodle";
 import type { Sticker } from "./art/stickers";
+import type { StripInfo } from "./track";
 import { sceneWidth } from "./art/people";
 
 export type Clip = { w: number; h: number; images: Blob[] };
@@ -91,6 +92,20 @@ export const MAX_SHOTS = 4;
 export const requiredPhotos = (design: Pick<Design, "frame" | "custom" | "event">) =>
   design.event ? Math.min(MAX_SHOTS, photoCount(design)) : MAX_SHOTS;
 export const isDuo = (design: Pick<Design, "frame">) => design.frame === "duo";
+
+export function describeStrip(design: Design): StripInfo {
+  const scene = design.photos.find((photo) => photo.scene)?.scene;
+  return {
+    mode: design.event ? "event" : isDuo(design) ? "duo" : "booth",
+    theme: scene && "duoTheme" in scene ? scene.duoTheme : (design.theme ?? "free"),
+    frame: design.frame,
+    color: design.frame === "custom" ? "custom" : frameColor(design, design.frame).id,
+    filter: activeFilter(design).id,
+    stickers: design.stickers.length,
+    doodled: design.strokes.length > 0,
+    address: design.watermark,
+  };
+}
 
 export const activeFilter = (design: Pick<Design, "frame" | "filter">) =>
   findFilter(

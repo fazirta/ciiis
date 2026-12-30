@@ -8,8 +8,9 @@ import { Sheet } from "@/components/ui/sheet";
 import { LinkButton, Button } from "@/components/ui/button";
 import { MAX_NOTE } from "@/lib/event";
 import { sendStrip } from "@/lib/event-client";
-import { errorMessage } from "@/lib/request";
-import type { Design } from "@/lib/design";
+import { errorCode, errorMessage } from "@/lib/request";
+import { describeStrip, type Design } from "@/lib/design";
+import { track } from "@/lib/track";
 
 export function SendToAlbum({
   design,
@@ -31,8 +32,10 @@ export function SendToAlbum({
     setProgress(0);
     try {
       await sendStrip(event.id, design, { name, note }, setProgress);
+      track("strip_sent", describeStrip(design));
       setDone(true);
     } catch (e) {
+      track("send_failed", { mode: "event", error: errorCode(e) });
       notify(errorMessage(e));
     } finally {
       setProgress(null);

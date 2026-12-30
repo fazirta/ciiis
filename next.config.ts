@@ -9,6 +9,10 @@ if (process.env.VERCEL)
   for (const [name, format] of Object.entries(REQUIRED))
     if (!format.test(process.env[name] ?? "")) throw new Error(`${name} is missing or invalid`);
 
+const posthog = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+if (posthog && !/^phc_\w+$/.test(posthog))
+  throw new Error("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN has to be the project token, which starts with phc_");
+
 const dev = process.env.NODE_ENV !== "production";
 const r2 = process.env.R2_ACCOUNT_ID ? ` https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : "";
 
@@ -49,6 +53,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  rewrites: async () =>
+    posthog ? [{ source: "/api/tally", destination: "https://eu.i.posthog.com/i/v1/analytics/events" }] : [],
   headers: async () => [
     {
       source: "/:path*",

@@ -10,6 +10,7 @@ import { THEME_FRAMES } from "@/lib/theme-frames";
 import { drawFrame, requiredPhotos, type Photo } from "@/lib/design";
 import { sceneWidth } from "@/lib/art/people";
 import { useSession } from "@/lib/session";
+import { track } from "@/lib/track";
 
 export function BoothCamera() {
   const router = useRouter();
@@ -32,8 +33,15 @@ export function BoothCamera() {
     done.current = requested;
     const theme = findTheme(query.get("theme"));
     const f = findFrame(query.get("frame"));
-    if (f) s.startNew({ frame: f.id, theme: f.theme });
-    else s.startNew({ frame: theme ? THEME_FRAMES[theme.id] : "polos", theme: theme?.id ?? null });
+    const start = f
+      ? { frame: f.id, theme: f.theme }
+      : { frame: theme ? THEME_FRAMES[theme.id] : ("polos" as const), theme: theme?.id ?? null };
+    s.startNew(start);
+    track("theme_picked", {
+      theme: start.theme ?? "free",
+      frame: start.frame,
+      picked: f ? "frame" : "theme",
+    });
     router.replace("/foto/kamera");
   }, [query, requested, router]);
 
@@ -71,6 +79,7 @@ export function BoothCamera() {
       note={
         design.event ? "Foto baru masuk album setelah kamu kirim." : "Foto kamu nggak di-upload ke mana-mana."
       }
+      activity={{ mode: design.event ? "event" : "booth", theme: design.theme ?? "free" }}
       onSave={save}
       onDone={() => router.push(only === undefined ? "/foto/hasil?new" : "/foto/hasil")}
     />

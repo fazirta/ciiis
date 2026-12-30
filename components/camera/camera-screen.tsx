@@ -14,6 +14,7 @@ import { flowerPath } from "@/lib/art/shapes";
 import type { Photo } from "@/lib/design";
 import type { Slot } from "@/lib/frames";
 import { speak, wakeAudio, beep, shutter, stopSpeaking } from "@/lib/sound";
+import { track, type Mode } from "@/lib/track";
 import { wait } from "@/lib/wait";
 import { GalleryPicker } from "./gallery-picker";
 import { CameraSettings } from "./camera-settings";
@@ -37,6 +38,7 @@ type Props = {
   sceneToggle?: { active: boolean; onChange: (b: boolean) => void };
   side?: SidePanel;
   note: string;
+  activity: { mode: Mode; theme: string };
   onSave: (i: number, photo: Photo) => void;
   onDone: () => void;
 };
@@ -57,6 +59,8 @@ export function CameraScreen(p: Props) {
   const [flash, setFlash] = useState(0);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const controller = useRef<AbortController | null>(null);
+  const cameraReported = useRef(false);
+  const usedGallery = useRef(false);
 
   const index = phase === "ready" ? (selected ?? emptySlots[0] ?? p.count - 1) : active;
   const viewArea = p.viewArea(index);
@@ -65,6 +69,7 @@ export function CameraScreen(p: Props) {
   const screenLight = settings.screenLight && camera.front && status === "on";
   const filled = emptySlots.length === 0;
   const { side } = p;
+  const { mode, theme } = p.activity;
 
   useEffect(() => {
     void useSettings.persist.rehydrate();
@@ -87,6 +92,18 @@ export function CameraScreen(p: Props) {
   useEffect(() => {
     if (status === "on") useSettings.getState().update({ cameraAllowed: true });
   }, [status]);
+
+  useEffect(() => {
+    if (status === "idle" || status === "requesting") return;
+    if (status !== "on") return track("camera_failed", { mode, theme, reason: status });
+    if (!cameraReported.current) track("camera_ready", { mode, theme });
+    cameraReported.current = true;
+  }, [status, mode, theme]);
+
+  const finish = () => {
+    if (p.only === undefined) track("photos_finished", { mode, theme, gallery: usedGallery.current });
+    p.onDone();
+  };
 
   const snap = async (i: number, signal: AbortSignal) => {
     const v = video.current;
@@ -130,14 +147,14 @@ export function CameraScreen(p: Props) {
       return;
     }
     wakeAudio();
-    if (filled && selected === null) return p.onDone();
+    if (filled && selected === null) return finish();
     const c = new AbortController();
     controller.current = c;
     const order = selected !== null ? [selected] : settings.continuous ? emptySlots : emptySlots.slice(0, 1);
     const remaining = emptySlots.filter((i) => !order.includes(i)).length;
     try {
       for (const i of order) await snap(i, c.signal);
-      if (p.only !== undefined || remaining === 0) p.onDone();
+      if (p.only !== undefined || remaining === 0) finish();
       else setSelected(null);
     } catch (e) {
       if ((e as Error).name !== "AbortError") notify("Foto gagal diambil. Coba lagi ya.");
@@ -152,7 +169,8 @@ export function CameraScreen(p: Props) {
     const targets = selected !== null ? [selected] : emptySlots;
     photos.slice(0, targets.length).forEach((photo, n) => p.onSave(targets[n], photo));
     setSelected(null);
-    if (p.only !== undefined || photos.length >= emptySlots.length) p.onDone();
+    usedGallery.current = true;
+    if (p.only !== undefined || photos.length >= emptySlots.length) finish();
     else notify(`Kurang ${emptySlots.length - photos.length} foto lagi`);
   };
 

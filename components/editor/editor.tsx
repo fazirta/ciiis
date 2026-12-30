@@ -20,11 +20,12 @@ import { SendToAlbum } from "@/components/event/send-to-album";
 import { TabBar } from "@/components/ui/tabs";
 import { buttonClass, LinkButton, Button } from "@/components/ui/button";
 import { FRAME_LIST } from "@/lib/frames";
-import { isDuo, photoCount } from "@/lib/design";
+import { describeStrip, isDuo, photoCount } from "@/lib/design";
 import { PEN_SIZES } from "@/lib/art/doodle";
 import { personArt } from "@/lib/art/people";
 import { useSession } from "@/lib/session";
 import { whir } from "@/lib/sound";
+import { track } from "@/lib/track";
 import { DoodleLayer } from "./doodle-layer";
 import { DoodleTab, INITIAL_BRUSH } from "./doodle-tab";
 import { PhotoLayer } from "./photo-layer";
@@ -113,6 +114,10 @@ export function Editor() {
   const tab = pickedTab ?? (event ? "filter" : "frame");
   const selectedPhoto = Math.min(photo, design.photos.length - 1);
   const inUse = selectedPhoto < photoCount(design);
+  const openSave = () => {
+    track("save_opened", describeStrip(design));
+    setSheet("save");
+  };
   const shuffle = () => {
     const f = pickRandom(FRAME_LIST.filter((x) => x.id !== design.frame));
     selectFrame(f.id, {
@@ -148,7 +153,7 @@ export function Editor() {
             <button
               type="button"
               aria-label="Simpan ke HP"
-              onClick={() => setSheet("save")}
+              onClick={openSave}
               className={buttonClass({ variant: "plain", size: "icon" }, "md:w-auto md:gap-2 md:px-4")}
             >
               <Download />
@@ -168,7 +173,7 @@ export function Editor() {
           <Button
             variant="yellow"
             className="mr-1 ml-1 h-11 md:mr-0 md:h-12"
-            onClick={() => setSheet(event ? "album" : "save")}
+            onClick={event ? () => setSheet("album") : openSave}
           >
             {event ? <Send /> : <Download />}
             {event ? "Kirim ke album" : "Simpan"}
@@ -266,11 +271,7 @@ export function Editor() {
 
       {sheet === "save" ? <SaveSheet design={design} onClose={() => setSheet(undefined)} /> : null}
       {sheet === "album" && event ? (
-        <SendToAlbum
-          design={{ ...design, event }}
-          onClose={() => setSheet(undefined)}
-          onSave={() => setSheet("save")}
-        />
+        <SendToAlbum design={{ ...design, event }} onClose={() => setSheet(undefined)} onSave={openSave} />
       ) : null}
     </main>
   );

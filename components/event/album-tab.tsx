@@ -12,6 +12,7 @@ import { fetchImage, deleteStrip, setStripHidden, downloadAll } from "@/lib/even
 import { errorMessage } from "@/lib/request";
 import { personArt } from "@/lib/art/people";
 import { downloadFiles } from "@/lib/download";
+import { track } from "@/lib/track";
 import { StripList } from "./strip-list";
 
 const VIEWS = [
@@ -68,6 +69,7 @@ export function AlbumTab({
     try {
       const zip = await downloadAll(strips, setProgress);
       await downloadFiles([new File([zip], `album ${event.name}.zip`)], "album.zip");
+      track("album_downloaded", { strips: strips.length });
     } catch {
       notify("Download terputus. Coba lagi.");
     } finally {

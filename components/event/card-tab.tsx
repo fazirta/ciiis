@@ -11,6 +11,7 @@ import { shareLink, copyLink } from "@/lib/share";
 import { FRAMES } from "@/lib/frames";
 import { HEADLINES, tableCard, CARD_SIZE } from "@/lib/art/cards";
 import { downloadFiles } from "@/lib/download";
+import { track } from "@/lib/track";
 
 export function CardTab({ event, link }: { event: EventInfo; link: string }) {
   const color = eventColor(event);
@@ -50,6 +51,7 @@ export function CardTab({ event, link }: { event: EventInfo; link: string }) {
               { type: "application/pdf" },
             );
       await downloadFiles([file], "kartu.zip");
+      track("card_downloaded", { kind: kind === "image" ? "image" : `${kind} per page` });
     } catch {
       notify("File gagal dibuat. Coba lagi.");
     } finally {

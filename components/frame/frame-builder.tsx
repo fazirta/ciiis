@@ -23,6 +23,7 @@ import { readOverlay } from "@/lib/render/holes";
 import { C } from "@/lib/art/base";
 import { useSession } from "@/lib/session";
 import { listCustomFrames, saveCustomFrame } from "@/lib/storage";
+import { track } from "@/lib/track";
 import { textColorOn, patternShade } from "@/lib/color";
 
 const TABS = [
@@ -191,6 +192,7 @@ export function FrameBuilder() {
     const ready = { ...frame, name: frame.name.trim() || "Frame buatanku" };
     if (!(await saveCustomFrame(ready)))
       notify("Frame nggak bisa disimpan di browser ini, tapi masih bisa dipakai sekarang.");
+    track("custom_frame_saved", { kind: ready.kind });
     useSession.getState().selectCustomFrame(ready);
     if (toResult) router.push("/foto/hasil");
     else {

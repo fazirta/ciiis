@@ -17,6 +17,41 @@ export const detectOs = (ua: string, touchPoints = 0): "ios" | "android" | "othe
       ? "android"
       : "other";
 
+const BROWSERS: readonly [RegExp, string][] = [
+  [/Edg(?:A|iOS)?\/(\d+)/, "Microsoft Edge"],
+  [/(?:OPR|OPT|OPiOS)\/(\d+)/, "Opera"],
+  [/SamsungBrowser\/(\d+)/, "Samsung Internet"],
+  [/MiuiBrowser\/(\d+)/, "Mi Browser"],
+  [/HeyTapBrowser\/(\d+)/, "HeyTap Browser"],
+  [/VivoBrowser\/(\d+)/, "Vivo Browser"],
+  [/UCBrowser\/(\d+)/, "UC Browser"],
+  [/CriOS\/(\d+)/, "Chrome iOS"],
+  [/FxiOS\/(\d+)/, "Firefox iOS"],
+  [/Firefox\/(\d+)/, "Firefox"],
+  [/Chrome\/(\d+)/, "Chrome"],
+  [/Version\/(\d+).*Mobile\/.*Safari/, "Mobile Safari"],
+  [/Version\/(\d+).*Safari/, "Safari"],
+];
+const DESKTOPS: readonly [RegExp, string][] = [
+  [/Windows/, "Windows"],
+  [/Macintosh/, "Mac OS X"],
+  [/CrOS/, "Chrome OS"],
+  [/Linux/, "Linux"],
+];
+
+export function describeBrowser(ua: string, touchPoints = 0) {
+  const os = detectOs(ua, touchPoints);
+  const browser = BROWSERS.find(([p]) => p.test(ua));
+  const tablet = os === "ios" ? !/iPhone|iPod/.test(ua) : os === "android" && !/Mobile/.test(ua);
+  return {
+    $browser: browser?.[1] ?? "WebView",
+    $browser_version: browser && Number(browser[0].exec(ua)![1]),
+    $os: { ios: "iOS", android: "Android", other: DESKTOPS.find(([p]) => p.test(ua))?.[1] ?? "Other" }[os],
+    $device_type: os === "other" ? "Desktop" : tablet ? "Tablet" : "Mobile",
+    in_app: detectApp(ua) ?? undefined,
+  };
+}
+
 export const inAppBrowser = () => detectApp(navigator.userAgent);
 export const currentOs = () => detectOs(navigator.userAgent, navigator.maxTouchPoints);
 

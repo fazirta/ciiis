@@ -10,8 +10,9 @@ import { TextField } from "@/components/ui/fields";
 import { notify } from "@/components/ui/toaster";
 import { Button } from "@/components/ui/button";
 import { DUO_BOX, longDate } from "@/lib/frames";
-import { errorMessage } from "@/lib/request";
+import { errorCode, errorMessage } from "@/lib/request";
 import { DUO_THEMES, type DuoThemeId } from "@/lib/themes";
+import { track } from "@/lib/track";
 import type { Photo } from "@/lib/design";
 import type { Part } from "@/lib/duo-client";
 import { C } from "@/lib/art/base";
@@ -73,6 +74,7 @@ export function TakePart({
             ),
         }}
         note="Foto dienkripsi sebelum dikirim, dan linknya cuma aktif 24 jam."
+        activity={{ mode: "duo", theme: duoTheme }}
         onSave={(i, photo) => setPhotos((x) => Object.assign(x.slice(), { [i]: photo }))}
         onDone={() => {
           setRetake(undefined);
@@ -86,7 +88,9 @@ export function TakePart({
     setProgress(0);
     try {
       await onSend(part, setProgress);
+      track("duo_sent", { theme: duoTheme, side: side ? "second" : "first" });
     } catch (e) {
+      track("send_failed", { mode: "duo", error: errorCode(e) });
       notify(errorMessage(e));
       setProgress(null);
     }

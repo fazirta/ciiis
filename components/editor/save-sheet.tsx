@@ -20,12 +20,14 @@ import {
 } from "@/lib/render/export";
 import { THEMES } from "@/lib/themes";
 import { inAppBrowser, currentOs } from "@/lib/browser";
-import { drawFrame, type Design } from "@/lib/design";
+import { describeStrip, drawFrame, type Design } from "@/lib/design";
+import { errorCode } from "@/lib/request";
 import { useSession } from "@/lib/session";
 import { saveHistory } from "@/lib/storage";
 import { copyImage, downloadFiles } from "@/lib/download";
 import { shareLink } from "@/lib/share";
 import { SITE_URL } from "@/lib/site";
+import { track } from "@/lib/track";
 
 const FORMATS = [
   { id: "strip", name: "Strip", details: "Strip utuh, cocok buat dikirim di chat." },
@@ -58,6 +60,7 @@ export function SaveSheet({ design, onClose }: { design: Design; onClose: () => 
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
   const recorded = useRef(false);
+  const stickersReported = useRef(false);
   const os = useMemo(() => currentOs(), []);
   const key = hasBackground(format) ? `${format}-${background}` : format;
   const files = output[key];
@@ -87,8 +90,10 @@ export function SaveSheet({ design, onClose }: { design: Design; onClose: () => 
       .then((f) => {
         if (!controller.signal.aborted) setOutput((x) => ({ ...x, [key]: f }));
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setFailed(key);
+      .catch((e) => {
+        if (controller.signal.aborted) return;
+        track("save_failed", { ...describeStrip(design), format, error: errorCode(e) });
+        setFailed(key);
       });
     return () => controller.abort();
   }, [files, format, key, background, design]);
@@ -107,23 +112,38 @@ export function SaveSheet({ design, onClose }: { design: Design; onClose: () => 
     void saveHistory({ id, createdAt, title, image: strip, w: art.w, h: art.h }, design);
   }, [output, design]);
 
+  const reportSaved = (method: "share" | "download" | "copy") => {
+    const strip = describeStrip(design);
+    track("strip_saved", { ...strip, format, method });
+    if (stickersReported.current) return;
+    stickersReported.current = true;
+    for (const sticker of new Set(design.stickers.map((s) => s.kind)))
+      track("sticker_used", { mode: strip.mode, sticker });
+  };
   const send = async () => {
     const withLink = { files, text: `Foto di ${SITE_URL}` };
     try {
       await navigator.share(os !== "ios" && navigator.canShare(withLink) ? withLink : { files });
+      reportSaved("share");
       setDone(true);
     } catch (e) {
-      if ((e as Error).name !== "AbortError") notify("Menu share nggak bisa dibuka. Download aja dulu.");
+      if ((e as Error).name === "AbortError") return;
+      track("save_failed", { ...describeStrip(design), format, error: errorCode(e) });
+      notify("Menu share nggak bisa dibuka. Download aja dulu.");
     }
   };
   const download = async () => {
     await downloadFiles(files, `${baseName(design)}.zip`);
+    reportSaved("download");
     setDone(true);
     notify(os === "other" ? "Tersimpan di folder Download." : "Tersimpan! Cek galeri atau folder Download.");
   };
   const copy = () =>
     copyImage(files[0])
-      .then(() => notify("Gambar disalin, tinggal paste di chat."))
+      .then(() => {
+        reportSaved("copy");
+        notify("Gambar disalin, tinggal paste di chat.");
+      })
       .catch(() => notify("Browser ini nggak bisa salin gambar."));
 
   const shareFirst = os === "ios" && canShare;

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Logo } from "@/components/drawing";
 import { createEvent } from "@/lib/event-client";
 import { saveLink } from "@/lib/storage";
+import { track } from "@/lib/track";
 import { EventForm } from "./event-form";
 
 export function CreateEvent() {
@@ -25,6 +26,7 @@ export function CreateEvent() {
       submitLabel="Buat acara"
       onSend={async (draft) => {
         const { event, key } = await createEvent(draft);
+        track("event_created", { frame: draft.frame, color: draft.color });
         const url = `/h/${event.id}/kelola#${key}`;
         await saveLink({
           key: event.id,

@@ -7,6 +7,7 @@ import { GalleryPicker } from "@/components/camera/gallery-picker";
 import { LinkButton, Button } from "@/components/ui/button";
 import { MAX_SHOTS, requiredPhotos } from "@/lib/design";
 import { useSession } from "@/lib/session";
+import { track } from "@/lib/track";
 
 export function ResumeSession() {
   const restore = useSession((s) => s.restore);
@@ -50,6 +51,7 @@ export function FromGallery() {
       onPick={(photos) => {
         const s = useSession.getState();
         s.startNew({ photos, theme: null, frame: "polos" });
+        track("photos_finished", { mode: "booth", theme: "free", gallery: true });
         router.push("/foto/hasil?new");
       }}
     >

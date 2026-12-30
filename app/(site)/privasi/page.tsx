@@ -16,6 +16,37 @@ const SUMMARY = [
   { what: "Hajatan", who: "Pemilik acara, tamu, dan pengelola Ciiis", until: "Sekitar sebulan" },
 ];
 
+const USAGE_STATS = {
+  id: "statistik",
+  title: "Statistik pemakaian fitur",
+  content: (
+    <>
+      <p>
+        Kami memakai PostHog dengan server di Uni Eropa untuk mengetahui fitur mana yang dipakai dan di bagian
+        mana orang mengalami kendala.
+      </p>
+      <p>
+        Yang dicatat adalah halaman yang dibuka, situs asal kunjungan, jenis perangkat dan browser, zona
+        waktu, serta langkah yang dilakukan. Contohnya tema dan frame yang dipilih, kamera yang gagal menyala,
+        filter dan stiker yang dipakai, atau format file yang disimpan.
+      </p>
+      <p>
+        Foto, nama, tulisan di strip, ucapan, dan link acara atau link Sebelahan kamu tidak pernah dikirim ke
+        PostHog.
+      </p>
+      <p>
+        PostHog juga tidak memakai cookie. Untuk menghitung jumlah pengunjung, alamat IP dan jenis browser
+        diubah menjadi kode acak yang berganti setiap hari, lalu alamat IP-nya dibuang. Kode itu tidak bisa
+        dipakai untuk mengenali kamu.
+      </p>
+      <p>
+        Kalau browser kamu mengirim sinyal Do Not Track atau Global Privacy Control, statistik ini tidak
+        dicatat sama sekali.
+      </p>
+    </>
+  ),
+};
+
 const SECTIONS: Section[] = [
   {
     id: "biasa",
@@ -110,6 +141,7 @@ const SECTIONS: Section[] = [
       </>
     ),
   },
+  ...(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN ? [USAGE_STATS] : []),
   {
     id: "anak",
     title: "Pengguna di bawah 18 tahun",
@@ -148,7 +180,7 @@ export default function Page() {
     <Article
       title="Kebijakan privasi"
       intro="Foto biasa tidak pernah dikirim ke server. Foto Sebelahan dan Hajatan disimpan sementara di server supaya bisa dilihat orang lain, lalu dihapus otomatis."
-      date="29 Desember 2026"
+      date="30 Desember 2026"
       sections={SECTIONS}
     >
       <table className="mt-10 w-full max-w-260 text-left md:mt-14 md:text-xl">

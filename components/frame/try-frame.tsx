@@ -11,9 +11,11 @@ import { Button } from "@/components/ui/button";
 import { samplePath, sampleSize, sampleSizes } from "@/lib/samples";
 import { FRAMES, initialTexts, longDate, type FrameId } from "@/lib/frames";
 import { cn } from "@/lib/cn";
+import type { Photo } from "@/lib/design";
 import { sampleContent } from "@/lib/render/sample-photos";
 import { composeStrip } from "@/lib/render/strip";
 import { useSession } from "@/lib/session";
+import { track } from "@/lib/track";
 
 const subscribeNever = () => () => {};
 const useToday = () =>
@@ -57,7 +59,13 @@ export function TryFrame({
     return composeStrip(sampleContent(f.draw(selectedColor, text, { watermark: true }), f), w > h ? 2.4 : 3);
   };
 
+  const start = (photos: Photo[] = []) => {
+    useSession.getState().startNew({ frame: id, theme: f.theme, photos, ...patch });
+    track("theme_picked", { theme: f.theme ?? "free", frame: id, picked: "frame" });
+  };
+
   const applyExample = (example: Record<string, string>) => {
+    track("text_idea_used", { frame: id });
     setTexts(example);
     preview.current?.scrollIntoView({
       block: "nearest",
@@ -108,7 +116,7 @@ export function TryFrame({
           <Button
             size="large"
             onClick={() => {
-              useSession.getState().startNew({ frame: id, theme: f.theme, ...patch });
+              start();
               router.push("/foto/kamera");
             }}
           >
@@ -131,7 +139,8 @@ export function TryFrame({
               variant="outline"
               size="large"
               onPick={(photos) => {
-                useSession.getState().startNew({ frame: id, theme: f.theme, photos, ...patch });
+                start(photos);
+                track("photos_finished", { mode: "booth", theme: f.theme ?? "free", gallery: true });
                 router.push("/foto/hasil?new");
               }}
             >

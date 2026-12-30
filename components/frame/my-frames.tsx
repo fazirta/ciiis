@@ -10,6 +10,7 @@ import type { CustomFrame } from "@/lib/custom-frame";
 import { customSample } from "@/lib/render/custom-sample";
 import { useSession } from "@/lib/session";
 import { listCustomFrames, deleteCustomFrame } from "@/lib/storage";
+import { track } from "@/lib/track";
 
 export function MyFrames() {
   const router = useRouter();
@@ -27,6 +28,7 @@ export function MyFrames() {
               aria-label={`Foto pakai ${frame.name}`}
               onClick={() => {
                 useSession.getState().startNew({ frame: "custom", custom: frame, theme: null });
+                track("theme_picked", { theme: "free", frame: "custom", picked: "own frame" });
                 router.push("/foto/kamera");
               }}
               className="block transition-[rotate] duration-300 ease-bounce hover:-rotate-2"

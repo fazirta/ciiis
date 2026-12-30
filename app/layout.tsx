@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { PageViews } from "@/components/site/page-views";
 import { VisitStats } from "@/components/site/visit-stats";
 import { Toaster } from "@/components/ui/toaster";
 import { fontClasses } from "@/lib/fonts";
@@ -33,6 +35,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Toaster />
         {process.env.VERCEL ? <VisitStats /> : null}
+        {process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN ? (
+          <Suspense>
+            <PageViews />
+          </Suspense>
+        ) : null}
       </body>
     </html>
   );

@@ -66,5 +66,12 @@ export const download = (url: string) =>
     return blob;
   });
 
+export const errorCode = (e: unknown) =>
+  e instanceof RequestError
+    ? `request ${e.status}`
+    : e instanceof Error
+      ? `${e.name}: ${e.message}`.slice(0, 120)
+      : "unknown";
+
 export const errorMessage = (e: unknown) =>
   e instanceof RequestError ? e.message : "Ada yang error. Coba lagi ya.";

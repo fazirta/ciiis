@@ -21,6 +21,7 @@ There are three ways to use it:
 - [Cloudflare R2](https://developers.cloudflare.com/r2/) for the Sebelahan and Hajatan photos
 - [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev) for the tests
 - Vercel for hosting, with Web Analytics and Speed Insights
+- [PostHog](https://posthog.com) to see which features get used, without cookies
 
 ## Running it locally
 
@@ -45,7 +46,7 @@ Themes and their poses are in `lib/themes.ts`, frames are in `lib/frames.ts`. Af
 
 Photos from the regular booth never leave the phone. Sebelahan photos are encrypted in the browser before they're uploaded, and the key is in the part of the link after the `#`, which browsers don't send to the server. Hajatan photos are only uploaded when a guest agrees to share them. The album closes after 30 days, and each photo is deleted about a month after it was uploaded.
 
-Event IDs, Sebelahan codes and keys are stripped from page addresses before they reach Vercel's analytics.
+Event IDs, Sebelahan codes and keys are stripped from page addresses before they reach any analytics. PostHog is told things like which theme or frame was picked and whether the camera started. It never gets photos, names or the text on a strip. The events are listed in `lib/track.ts`.
 
 ## Deployment
 
