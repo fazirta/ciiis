@@ -86,6 +86,14 @@ test("pages in the sitemap name themselves as canonical", async ({ request }) =>
   }
 });
 
+test("search engines can load the site icon", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const icons = [...html.matchAll(/<link rel="icon" href="([^"]+)"/g)].map((m) => m[1]);
+  expect(icons).toHaveLength(2);
+  for (const url of ["/favicon.ico", ...icons])
+    expect((await request.get(url)).headers()["content-type"], url).toMatch(/^image\//);
+});
+
 test("the terms link to the open source licenses", async ({ request }) => {
   expect(await (await request.get("/licenses.txt")).text()).toContain("github.com/Vanilagy/mediabunny");
 });

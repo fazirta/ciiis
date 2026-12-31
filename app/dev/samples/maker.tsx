@@ -65,11 +65,30 @@ async function duoStrip(id: keyof typeof DUO_THEMES, scale: number) {
   );
 }
 
-function icon(size: number) {
+function icon(size: number, faces = true) {
   const [el, ctx] = canvas(size, size);
   ctx.scale(size / 100, size / 100);
-  paint(ctx, iconArt(size > 64));
+  paint(ctx, iconArt(faces));
   return el;
+}
+
+async function ico(sizes: number[]) {
+  const images = await Promise.all(sizes.map((size) => toBlob(icon(size, false), "image/png")));
+  const header = new DataView(new ArrayBuffer(6 + sizes.length * 16));
+  header.setUint16(2, 1, true);
+  header.setUint16(4, sizes.length, true);
+  let offset = header.byteLength;
+  images.forEach((image, i) => {
+    const entry = 6 + i * 16;
+    header.setUint8(entry, sizes[i]);
+    header.setUint8(entry + 1, sizes[i]);
+    header.setUint16(entry + 4, 1, true);
+    header.setUint16(entry + 6, 32, true);
+    header.setUint32(entry + 8, image.size, true);
+    header.setUint32(entry + 12, offset, true);
+    offset += image.size;
+  });
+  return new Blob([header, ...images], { type: "image/x-icon" });
 }
 
 async function shareCard() {
@@ -113,19 +132,21 @@ function shrink(source: HTMLCanvasElement, width: number) {
   return el;
 }
 
-const dataUrl = async (el: HTMLCanvasElement, type: string, quality?: number) => {
-  const blob = await toBlob(el, type, quality);
-  return new Promise<string>((resolve) => {
+const readBlob = (blob: Blob) =>
+  new Promise<string>((resolve) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
     reader.readAsDataURL(blob);
   });
-};
+
+const dataUrl = async (el: HTMLCanvasElement, type: string, quality?: number) =>
+  readBlob(await toBlob(el, type, quality));
 
 export function SampleMaker() {
   useEffect(() => {
     const jobs: Record<string, () => Promise<string>> = {
-      "app/icon.png": async () => dataUrl(icon(64), "image/png"),
+      "app/favicon.ico": async () => readBlob(await ico([16, 32, 48])),
+      "app/icon.png": async () => dataUrl(icon(192, false), "image/png"),
       "app/apple-icon.png": async () => dataUrl(icon(180), "image/png"),
       "public/icon-192.png": async () => dataUrl(icon(192), "image/png"),
       "public/icon-512.png": async () => dataUrl(icon(512), "image/png"),
