@@ -61,6 +61,11 @@ const QUESTIONS = [
     answer: "Nggak harus. Pilih Gaya bebas kalau mau pose sendiri, fotonya tetap 4 kali.",
   },
   {
+    question: "Kenapa namanya Ciiis?",
+    answer:
+      "Dari “satu, dua, tiga, ciiis!” yang biasa diucapin pas mau difoto. Huruf i-nya ada tiga, kayak orang lagi foto bareng, jadi alamatnya ciiis.id.",
+  },
+  {
     question: "Kenapa warnanya merah biru?",
     answer:
       "Dari warna latar pas foto. Tahun lahir ganjil pakai merah, genap pakai biru. Warnanya bisa kamu ganti di bagian paling bawah halaman.",
