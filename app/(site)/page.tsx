@@ -67,19 +67,25 @@ const QUESTIONS = [
   },
 ];
 
-const WEBSITE = {
+const NAMES = { name: "Ciiis", alternateName: ["Ciiis Photobooth", "ciiis.id"], url: SITE_URL };
+const SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Ciiis",
-  alternateName: ["Ciiis Photobooth", "ciiis.id"],
-  url: SITE_URL,
-  inLanguage: "id",
+  "@graph": [
+    { "@type": "WebSite", ...NAMES, inLanguage: "id" },
+    {
+      "@type": "Organization",
+      ...NAMES,
+      description: "Photobooth online gratis dari browser HP.",
+      logo: `${SITE_URL}/icon-512.png`,
+      sameAs: ["https://www.tiktok.com/@ciiis.id", "https://github.com/fazirta/ciiis"],
+    },
+  ],
 };
 
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <Header tone="split" />
       <main>
         <section className="relative flex min-h-svh flex-col overflow-hidden bg-backdrop pt-18 text-white md:h-svh md:max-h-240 md:min-h-160 md:pt-22">
