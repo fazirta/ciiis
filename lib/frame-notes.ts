@@ -140,13 +140,13 @@ const NOTES: Record<Exclude<FrameId, "duo">, Note> = {
     ],
   },
   halalbihalal: {
-    alt: "Strip foto halal bihalal warna hijau dengan ketupat dan ucapan mohon maaf lahir batin",
+    alt: "Strip foto halal bihalal dengan gambar dua tangan saling bersalaman",
     about:
-      "Dibikin buat acara halal bihalal keluarga, kantor, atau komunitas. Judul, nama acara, dan tahunnya bisa diganti. Pasangan sama tema Halal bihalal, jadi fotonya ikut arahan pose salaman sampai nyomot nastar.",
+      "Dibikin buat acara silaturahmi keluarga, kantor, atau komunitas. Judul, nama acara, tempat, dan tanggalnya bisa diganti. Pasangan sama tema Halal bihalal, jadi fotonya ikut arahan pose salaman sampai ngobrol seru.",
     examples: [
-      { title1: "Mohon maaf", title2: "lahir & batin", family: "Halal Bihalal RT 05", year: "Syawal 1448 H" },
-      { title1: "Maaf ya,", title2: "yang kemarin", family: "Divisi Lembur", year: "Halal Bihalal Kantor" },
-      { title1: "Minal aidin", title2: "wal faizin", family: "Sepupu Pihak Ibu", year: "Lebaran ke-8" },
+      { title: "HALAL BIHALAL", event: "Keluarga Besar H. Ciiis", place: "Bandung", date: "12 April 2027" },
+      { title: "SILATURAHMI", event: "Divisi Lembur", place: "Kantor", date: "Jumat, 9 Mei 2027" },
+      { title: "REUNI AKBAR", event: "Sepupu Pihak Ibu", place: "Rumah Nenek", date: "Minggu depan" },
     ],
     guide: { href: "/photobooth-halal-bihalal", name: "Ide foto buat halal bihalal" },
   },

@@ -40,7 +40,7 @@ const EVENT_FIELDS = {
   wisuda: { name: "name" },
   bukber: { name: "footer1", details: "footer2" },
   lebaran: { name: "family" },
-  halalbihalal: { name: "family", details: "year" },
+  halalbihalal: { name: "event", details: "place" },
   merdeka: { name: "winner" },
   imlek: { name: "bottom" },
   polos: { name: "bottom" },

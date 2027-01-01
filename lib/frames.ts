@@ -1628,7 +1628,7 @@ export const FRAMES: Record<FrameId, Frame> = {
   halalbihalal: {
     id: "halalbihalal",
     name: "Halal bihalal",
-    story: "Ucapan mohon maaf lahir batin buat acara halal bihalal keluarga atau kantor.",
+    story: "Buat acara halal bihalal keluarga atau kantor, lengkap sama gambar salaman.",
     count: 3,
     theme: "halalbihalal",
     crew: "lebaran",
@@ -1638,7 +1638,7 @@ export const FRAMES: Record<FrameId, Frame> = {
         id: "green",
         name: "Hijau",
         paper: "#0F5B3E",
-        border: "#F6D44B",
+        accent: "#F6D44B",
         text: "#FFF3C9",
         muted: "#CBE3CF",
       },
@@ -1646,7 +1646,7 @@ export const FRAMES: Record<FrameId, Frame> = {
         id: "yellow",
         name: "Kuning",
         paper: "#F6D44B",
-        border: "#0F5B3E",
+        accent: "#0F5B3E",
         text: "#0F3D2A",
         muted: "#2B5B41",
       },
@@ -1654,7 +1654,7 @@ export const FRAMES: Record<FrameId, Frame> = {
         id: "cream",
         name: "Krem",
         paper: "#FFF7DF",
-        border: "#C99A1A",
+        accent: "#C99A1A",
         text: "#7A2230",
         muted: "#A5796A",
       },
@@ -1662,34 +1662,42 @@ export const FRAMES: Record<FrameId, Frame> = {
         id: "navy",
         name: "Biru tua",
         paper: "#123E7C",
-        border: "#FFE08A",
+        accent: "#FFE08A",
         text: "#FFF3C9",
         muted: "#BFD3F2",
       },
     ],
     fields: [
-      { id: "title1", label: "Judul baris 1", initial: "Mohon maaf", max: 16 },
-      { id: "title2", label: "Judul baris 2", initial: "lahir & batin", max: 16 },
-      { id: "family", label: "Nama acara", initial: "Halal Bihalal Keluarga", max: 34 },
-      { id: "year", label: "Tahun", initial: "Syawal 1448 H", max: 30 },
+      { id: "title", label: "Judul", initial: "HALAL BIHALAL", max: 22 },
+      { id: "event", label: "Nama acara", initial: "Keluarga Besar H. Ciiis", max: 36 },
+      { id: "place", label: "Tempat", initial: "Bandung", max: 24 },
+      { id: "date", label: "Tanggal", initial: DATE_TOKEN, max: 30 },
     ],
     draw: (color, t, o) => {
-      const slots = column(3, 17, 80, 166, 138, 14, 69);
+      const slots = column(3, 17, 82, 166, 138, 12);
+      const shake =
+        `<path d="M64 40q10 -2 18 2" fill="none" stroke="${color.text}" stroke-width="3.4" stroke-linecap="round"/>` +
+        `<path d="M136 40q-10 -2 -18 2" fill="none" stroke="${color.text}" stroke-width="3.4" stroke-linecap="round"/>` +
+        `<path d="M82 36q-6 6 0 12t6 6" fill="none" stroke="${color.text}" stroke-width="3.2" stroke-linecap="round"/>` +
+        `<path d="M118 36q6 6 0 12t-6 6" fill="none" stroke="${color.text}" stroke-width="3.2" stroke-linecap="round"/>` +
+        `<circle cx="100" cy="44" r="5" fill="${color.text}"/>`;
       return {
         w: 200,
         h: 600,
         back:
           rect(0, 0, 200, 600, color.paper) +
-          place(25, 33, 0.62, PROP.ketupat("#F6D44B", "#8CBF3F"), 0) +
-          place(175, 33, 0.62, PROP.ketupat("#F6D44B", "#8CBF3F"), 0) +
-          slots.map((s) => rect(s.x - 4, s.y - 4, s.w + 8, s.h + 8, color.border, ` rx="73"`)).join(""),
+          slots.map((s) => rect(s.x - 4, s.y - 4, s.w + 8, s.h + 8, color.accent, ` rx="6"`)).join(""),
         slots,
         front:
-          T(100, 34, t.title1, 17, { f: G, w: 800, c: color.text, max: 104 }) +
-          T(100, 53, t.title2, 17, { f: G, w: 800, c: color.text, max: 104 }) +
-          T(100, o.watermark ? 555 : 562, t.family, 11, { w: 700, c: color.text, max: 172 }) +
-          T(100, o.watermark ? 568 : 577, t.year, 9.5, { w: 500, c: color.muted, max: 172 }) +
-          (o.watermark ? smallLogo(100, 574, 17, color.muted) : ""),
+          T(100, 30, t.title, 21, { f: G, w: 900, c: color.text, max: 172 }) +
+          place(100, 60, 1, shake) +
+          T(100, o.watermark ? 558 : 566, t.event, 11, { w: 700, c: color.text, max: 172 }) +
+          T(100, o.watermark ? 572 : 581, `${t.place} \u00b7 ${t.date}`, 8.5, {
+            w: 600,
+            c: color.muted,
+            max: 172,
+          }) +
+          (o.watermark ? smallLogo(100, 580, 16, color.muted) : ""),
       };
     },
   },

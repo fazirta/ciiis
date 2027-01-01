@@ -31,6 +31,7 @@ const LINKS = [
       ["/photobooth-wisuda", "Wisuda"],
       ["/photobooth-ulang-tahun", "Ulang tahun"],
       ["/photobooth-nikahan", "Nikahan"],
+      ["/photobooth-halal-bihalal", "Halal bihalal"],
     ],
   },
   {

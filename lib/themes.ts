@@ -710,45 +710,48 @@ export const THEMES: Record<ThemeId, Theme> = {
   halalbihalal: {
     id: "halalbihalal",
     name: "Halal bihalal",
-    audience: "Salaman sama keluarga besar",
+    audience: "Silaturahmi, kumpul keluarga atau temen",
     crew: "lebaran",
     scenes: [
       {
-        prompt: "Capek salaman terus",
-        background: "#EAF4E4",
-        poses: [
-          [0, 4, -7, "tired"],
-          [0, 0, 3, "calm"],
-          [0, 4, 6, "tired"],
-        ],
-        prop: scaled((W, k) =>
-          k < 1
-            ? bubble(25, 13, 46, "Mohon maaf ya", -1, 5.6) + bubble(W - 24, 27, 44, "Sama-sama, Om", 1, 5.2)
-            : bubble(38, 15, 70, "Mohon maaf ya", -1, 8) + bubble(W - 39, 19, 74, "Sama-sama, Om", 1, 7.4),
-        ),
-      },
-      {
         prompt: "Salam-salaman dulu",
-        background: "#BFE3D0",
+        background: "#EAF4E4",
         poses: [
           [4, 0, 7, "calm"],
           [0, -5, 0, "smile"],
           [-4, 0, -7, "touched"],
         ],
-        prop: scaled((W, k) => placeOutlined(W / 2, 30, 1.05 * k, PROP.ketupat(), -6)),
+        prop: scaled(
+          (W, _k) =>
+            bubble(25, 13, 46, "Apa kabar?", -1, 5.6) + bubble(W - 24, 27, 44, "Baik, alhamdulillah", 1, 5.2),
+        ),
       },
       {
-        prompt: "Nyomot nastar dulu",
+        prompt: "Lama nggak ketemu",
+        background: "#BFE3D0",
+        poses: [
+          [3, 2, 6, "touched"],
+          [0, -5, 0, "laugh"],
+          [-3, 2, -6, "surprised"],
+        ],
+        prop: scaled((W, k) => placeOutlined(W / 2, 30, 1.05 * k, PROP.sparkle(), -6)),
+      },
+      {
+        prompt: "Ngobrol seru",
         background: "#FFE9A8",
         poses: [
-          [3, 0, 7, "drooling"],
-          [0, -5, 0, "tongueOut"],
-          [-3, 0, -6, "drooling"],
+          [2, 0, 5, "laugh"],
+          [0, -5, 0, "bigLaugh"],
+          [-2, 0, -5, "smile"],
         ],
-        prop: scaled((W, k) => placeOutlined(W / 2, 121, 0.98 * k, PROP.pineappleTart())),
+        prop: scaled(
+          (W, _k) =>
+            bubble(30, 14, 50, "Inget nggak dulu...", -1, 6) +
+            bubble(W - 30, 24, 46, "Jangan diulang!", 1, 6),
+        ),
       },
       {
-        prompt: "Merapat, senyum!",
+        prompt: "Merapat, foto bareng!",
         background: "#EAF4E4",
         poses: [
           [6, 3, 9, "laugh"],
@@ -757,8 +760,8 @@ export const THEMES: Record<ThemeId, Theme> = {
         ],
         prop: scaled(
           (W, k) =>
-            placeOutlined(23 * k, 28 * k, 0.72 * k, PROP.ketupat(), -6) +
-            placeOutlined(W - 23 * k, 28 * k, 0.72 * k, PROP.ketupat("#FFE08A", "#7CB342"), 6),
+            placeOutlined(23 * k, 28 * k, 0.72 * k, PROP.sparkle("#fff"), -6) +
+            placeOutlined(W - 23 * k, 28 * k, 0.72 * k, PROP.sparkle(), 6),
         ),
       },
     ],

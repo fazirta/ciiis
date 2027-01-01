@@ -15,7 +15,7 @@ import { THEMES } from "@/lib/themes";
 export const metadata: Metadata = {
   title: "Photobooth online buat halal bihalal",
   description:
-    "Frame halal bihalal gratis dengan ucapan mohon maaf lahir batin. Ada pose salaman sampai nyomot nastar, dan satu album buat semua keluarga.",
+    "Frame halal bihalal gratis buat acara silaturahmi. Ada pose salaman sampai ngobrol seru, dan satu album buat semua keluarga.",
   alternates: { canonical: "/photobooth-halal-bihalal" },
 };
 
@@ -28,10 +28,10 @@ const STRIPS = [
       color: "green",
       theme: "halalbihalal",
       texts: {
-        title1: "Mohon maaf",
-        title2: "lahir & batin",
-        family: "Keluarga Besar H. Ciiis",
-        year: "Syawal 1448 H",
+        title: "HALAL BIHALAL",
+        event: "Keluarga Besar H. Ciiis",
+        place: "Bandung",
+        date: "12 April 2027",
       },
     }),
   },
@@ -46,23 +46,23 @@ const STRIPS = [
         { style: "short", glasses: true, shirt: "#F4F1EA", skin: SKIN.b },
       ],
       texts: {
-        title1: "Maaf ya,",
-        title2: "yang kemarin",
-        family: "Divisi Lembur",
-        year: "Halal Bihalal Kantor",
+        title: "SILATURAHMI",
+        event: "Divisi Lembur",
+        place: "Kantor",
+        date: "Jumat, 9 Mei 2027",
       },
     }),
   },
   {
-    caption: "Buat ucapan di medsos",
-    strip: frameStripSvg("ucapan", "halalbihalal", {
+    caption: "Buat reunian",
+    strip: frameStripSvg("reuni", "halalbihalal", {
       color: "yellow",
       theme: "halalbihalal",
       texts: {
-        title1: "Minal aidin",
-        title2: "wal faizin",
-        family: "Sepupu Pihak Ibu",
-        year: "Lebaran ke-8",
+        title: "REUNI AKBAR",
+        event: "Sepupu Pihak Ibu",
+        place: "Rumah Nenek",
+        date: "Minggu depan",
       },
     }),
   },
@@ -70,17 +70,17 @@ const STRIPS = [
 
 const QUESTIONS = [
   {
-    question: "Halal bihalal sama Lebaran bedanya apa?",
+    question: "Halal bihalal bisa diadain kapan aja?",
     answer: (
       <>
-        Lebaran buat hari raya-nya, halal bihalal buat acara kumpul dan salaman setelahnya, bisa sampai
-        berbulan-bulan. Framenya mirip, tapi nama acaranya bisa ditulis sendiri di{" "}
+        Bisa, nggak harus pas Lebaran. Halal bihalal itu acara silaturahmi buat kumpul keluarga atau temen,
+        jadi cocok buat reuni, kumpul RT, atau syukuran. Framenya ada di{" "}
         <Link href="/frame/halalbihalal">frame Halal bihalal</Link>.
       </>
     ),
   },
   {
-    question: "Bisa dipakai buat acara kantor atau RT?",
+    question: "Bisa dipakai buat acara kantor atau komunitas?",
     answer:
       "Bisa. Tulis nama acaranya di frame, terus bikin Hajatan biar foto semua orang masuk ke satu album yang bisa di-download sekaligus.",
   },
@@ -103,7 +103,7 @@ export default function Page() {
             </h1>
             <div className="mt-5 md:mt-0 md:pb-3">
               <p className="max-w-96 text-[17px] leading-snug font-semibold md:text-xl">
-                Mumpung keluarga besar lagi kumpul. Salaman dulu, foto bareng, terus kirim stripnya ke grup.
+                Mumpung lagi silaturahmi. Salaman dulu, ngobrol seru, terus foto bareng buat kenang-kenangan.
               </p>
               <LinkButton
                 href="/foto/kamera?theme=halalbihalal"
@@ -141,14 +141,14 @@ export default function Page() {
         <section className="bg-gray">
           <div className="mx-auto max-w-360 px-5 py-18 md:px-10 md:py-28">
             <div className="md:grid md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12">
-              <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Ucapannya bebas</h2>
+              <h2 className="text-[13vw] md:text-[min(6.4vw,92px)]">Tulisannya bebas</h2>
               <div className="mt-4 md:mt-0 md:pb-2">
                 <p className="max-w-105 text-lg leading-snug text-charcoal">
-                  Judul, nama acara, dan tahunnya bisa diganti. Warnanya ada empat, tinggal pilih yang paling
-                  mirip dekorasi.
+                  Judul, nama acara, tempat, dan tanggalnya bisa diganti. Warnanya ada empat, tinggal pilih
+                  yang paling mirip dekorasi.
                 </p>
                 <LinkButton href="/frame/halalbihalal" className="mt-4">
-                  Tulis ucapan sendiri
+                  Tulis nama acara sendiri
                 </LinkButton>
               </div>
             </div>
@@ -198,10 +198,10 @@ export default function Page() {
             <div className="mt-8 md:mt-14">
               <FrameRow
                 items={[
-                  ["halalbihalal", "Ucapan mohon maaf lahir batin."],
-                  ["lebaran", "Kalau dipakai pas hari raya."],
-                  ["grup", "Buat halal bihalal di rumah bareng sepupu."],
+                  ["halalbihalal", "Gambar salaman, tulis nama acaranya."],
+                  ["grup", "Buat kumpul di rumah bareng sepupu."],
                   ["hajatan", "Kalau sekalian ngadain syukuran."],
+                  ["polos", "Kalau mau yang simpel dan netral."],
                 ]}
               />
             </div>
