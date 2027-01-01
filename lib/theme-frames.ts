@@ -14,4 +14,5 @@ export const THEME_FRAMES: Record<ThemeId, FrameId> = {
   kos: "kaleng",
   sendiri: "pasfoto",
   keluarga: "grup",
+  halalbihalal: "halalbihalal",
 };

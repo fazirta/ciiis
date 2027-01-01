@@ -61,7 +61,8 @@ const QUESTIONS = [
     answer: (
       <>
         Bisa. Judul di <Link href="/frame/bukber">frame Bukber</Link> bisa diganti jadi SAHUR. Buat
-        halalbihalal ada <Link href="/frame/lebaran">frame Lebaran</Link>, buat di jalan ada{" "}
+        halalbihalal ada <Link href="/frame/halalbihalal">frame Halal bihalal</Link> (atau{" "}
+        <Link href="/frame/lebaran">frame Lebaran</Link> kalau dipakai pas hari raya), buat di jalan ada{" "}
         <Link href="/frame/mudik">Karcis mudik</Link>.
       </>
     ),

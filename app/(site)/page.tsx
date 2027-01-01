@@ -143,8 +143,9 @@ export default function Page() {
               <p className="mt-3 text-lg leading-snug text-charcoal [&_a]:font-bold [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4">
                 Lagi nyari ide foto buat <Link href="/photobooth-bukber">bukber</Link>,{" "}
                 <Link href="/photobooth-wisuda">wisuda</Link>,{" "}
-                <Link href="/photobooth-ulang-tahun">ulang tahun</Link>, atau{" "}
-                <Link href="/photobooth-nikahan">nikahan</Link>? Ada juga.
+                <Link href="/photobooth-ulang-tahun">ulang tahun</Link>,{" "}
+                <Link href="/photobooth-nikahan">nikahan</Link>, atau{" "}
+                <Link href="/photobooth-halal-bihalal">halal bihalal</Link>? Ada juga.
               </p>
               <LinkButton href="/frame" className="mt-5">
                 Lihat semua frame

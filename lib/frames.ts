@@ -61,6 +61,7 @@ export type FrameId =
   | "perangko"
   | "karaoke"
   | "grup"
+  | "halalbihalal"
   | "duo";
 
 export type Frame = {
@@ -1624,6 +1625,74 @@ export const FRAMES: Record<FrameId, Frame> = {
       };
     },
   },
+  halalbihalal: {
+    id: "halalbihalal",
+    name: "Halal bihalal",
+    story: "Ucapan mohon maaf lahir batin buat acara halal bihalal keluarga atau kantor.",
+    count: 3,
+    theme: "halalbihalal",
+    crew: "lebaran",
+    sampleBackdrops: ["#EAF4E4", "#FFE9A8", "#BFE3D0"],
+    colors: [
+      {
+        id: "green",
+        name: "Hijau",
+        paper: "#0F5B3E",
+        border: "#F6D44B",
+        text: "#FFF3C9",
+        muted: "#CBE3CF",
+      },
+      {
+        id: "yellow",
+        name: "Kuning",
+        paper: "#F6D44B",
+        border: "#0F5B3E",
+        text: "#0F3D2A",
+        muted: "#2B5B41",
+      },
+      {
+        id: "cream",
+        name: "Krem",
+        paper: "#FFF7DF",
+        border: "#C99A1A",
+        text: "#7A2230",
+        muted: "#A5796A",
+      },
+      {
+        id: "navy",
+        name: "Biru tua",
+        paper: "#123E7C",
+        border: "#FFE08A",
+        text: "#FFF3C9",
+        muted: "#BFD3F2",
+      },
+    ],
+    fields: [
+      { id: "title1", label: "Judul baris 1", initial: "Mohon maaf", max: 16 },
+      { id: "title2", label: "Judul baris 2", initial: "lahir & batin", max: 16 },
+      { id: "family", label: "Nama acara", initial: "Halal Bihalal Keluarga", max: 34 },
+      { id: "year", label: "Tahun", initial: "Syawal 1448 H", max: 30 },
+    ],
+    draw: (color, t, o) => {
+      const slots = column(3, 17, 80, 166, 138, 14, 69);
+      return {
+        w: 200,
+        h: 600,
+        back:
+          rect(0, 0, 200, 600, color.paper) +
+          place(25, 33, 0.62, PROP.ketupat("#F6D44B", "#8CBF3F"), 0) +
+          place(175, 33, 0.62, PROP.ketupat("#F6D44B", "#8CBF3F"), 0) +
+          slots.map((s) => rect(s.x - 4, s.y - 4, s.w + 8, s.h + 8, color.border, ` rx="73"`)).join(""),
+        slots,
+        front:
+          T(100, 34, t.title1, 17, { f: G, w: 800, c: color.text, max: 104 }) +
+          T(100, 53, t.title2, 17, { f: G, w: 800, c: color.text, max: 104 }) +
+          T(100, o.watermark ? 555 : 562, t.family, 11, { w: 700, c: color.text, max: 172 }) +
+          T(100, o.watermark ? 568 : 577, t.year, 9.5, { w: 500, c: color.muted, max: 172 }) +
+          (o.watermark ? smallLogo(100, 574, 17, color.muted) : ""),
+      };
+    },
+  },
   duo: {
     id: "duo",
     name: "Sebelahan",
@@ -1665,6 +1734,7 @@ export const FRAME_LIST: readonly Frame[] = (
     "pasfoto",
     "imlek",
     "hajatan",
+    "halalbihalal",
     "merdeka",
   ] as const
 ).map((id) => FRAMES[id]);

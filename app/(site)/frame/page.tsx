@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const OCCASIONS: { name: string; frames: FrameId[]; guide?: { href: string; name: string } }[] = [
   {
     name: "Ramadan dan Lebaran",
-    frames: ["bukber", "lebaran", "mudik"],
+    frames: ["bukber", "lebaran", "mudik", "halalbihalal"],
     guide: { href: "/photobooth-bukber", name: "Ide foto buat bukber" },
   },
   {
